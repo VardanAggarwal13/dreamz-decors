@@ -109,7 +109,7 @@ export default function Navbar() {
     >
       <div className="container-page relative flex h-20 items-center justify-between gap-6 lg:gap-8">
         <button
-          className="text-ink lg:hidden"
+          className="-m-2 p-2 text-ink lg:hidden"
           onClick={() => {
             if (!open) setMenuTop(headerRef.current?.getBoundingClientRect().bottom ?? 0);
             setOpen((value) => !value);

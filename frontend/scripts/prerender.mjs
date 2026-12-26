@@ -1,114 +1,262 @@
 /**
- * Post-build prerender for crawler-complete HTML on a static host (Vercel).
+ * Runs after `vite build`. Writes one static HTML file per public page (title,
+ * description, canonical, structured data and readable content) plus
+ * sitemap.xml, so crawlers don't depend on running the app. React replaces the
+ * content of #root when it loads. No browser needed, so it works on Vercel.
  *
- * Serves the freshly-built dist/ with an in-memory SPA fallback, drives a
- * headless Chromium (Playwright) to each content-stable route, waits for React
- * to paint, and writes the rendered HTML back to dist/<route>/index.html.
+ * Unknown routes are served dist/app.html (see vercel.json): the untouched shell.
  *
- * Design for free-tier (Vercel build + Render API that may be cold):
- *   - NON-FATAL: any failure (no Chromium, API asleep, timeout) logs a warning
- *     and exits 0 so a deploy never breaks over prerendering.
- *   - API-INDEPENDENT: only static marketing routes are prerendered. Product
- *     pages stay JS-rendered (Google renders them; they have Product JSON-LD +
- *     are in the sitemap), so the build never waits on a cold backend.
+ * Env: SEO_API_URL or VITE_API_URL (default: the production API), VITE_SITE_URL.
+ * New products and price changes appear here on the next deploy.
  */
-import http from 'node:http';
-import { readFile, writeFile, mkdir, stat } from 'node:fs/promises';
-import { createReadStream } from 'node:fs';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  SITE_URL,
+  SITE_NAME,
+  DEFAULT_OG_IMAGE,
+  absoluteUrl,
+  organizationSchema,
+  websiteSchema,
+  breadcrumbSchema,
+  collectionSchema,
+  productSchema,
+  faqSchema,
+} from '../src/lib/seo.js';
+import { HOME_META, SHOP_META, PAGE_META, categoryMeta, productMeta } from '../src/lib/seoContent.js';
+import { listUrl } from '../src/lib/pageData.js';
+import { contentPages, homeContent } from '../src/lib/siteContent.js';
+import { DESKTOP_QUERY, HERO_FALLBACK_IMAGE, heroMobile, heroDesktop, productMain } from '../src/lib/imageSets.js';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DIST = path.resolve(__dirname, '../dist');
-const PORT = 4178;
+const DIST = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../dist');
+const API = (process.env.SEO_API_URL || process.env.VITE_API_URL || 'https://api.dreamdecords.com/api').replace(/\/$/, '');
 
-// Content-stable routes worth baking into static HTML.
-const ROUTES = [
-  '/',
-  '/shop',
-  '/religious',
-  '/wall-art',
-  '/gallery-sets',
-  '/about',
-  '/shipping',
-  '/faq',
-  '/contact',
-  '/terms',
-];
+const esc = (value = '') =>
+  String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-const MIME = {
-  '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css',
-  '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg',
-  '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon',
-  '.webp': 'image/webp', '.woff': 'font/woff', '.woff2': 'font/woff2',
-  '.txt': 'text/plain', '.xml': 'application/xml', '.webmanifest': 'application/manifest+json',
-};
+async function getJson(endpoint) {
+  // The API may be waking from sleep, so allow it time.
+  const res = await fetch(`${API}${endpoint}`, { signal: AbortSignal.timeout(90_000) });
+  if (!res.ok) throw new Error(`HTTP ${res.status} for ${endpoint}`);
+  return res.json();
+}
 
-async function startServer(template) {
-  const server = http.createServer(async (req, res) => {
-    try {
-      const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
-      // Real asset on disk? stream it.
-      if (path.extname(urlPath)) {
-        const filePath = path.join(DIST, urlPath);
-        const s = await stat(filePath).catch(() => null);
-        if (s?.isFile()) {
-          res.writeHead(200, { 'Content-Type': MIME[path.extname(filePath)] || 'application/octet-stream' });
-          createReadStream(filePath).pipe(res);
-          return;
-        }
-        res.writeHead(404); res.end(); return;
-      }
-      // Any route → the original SPA shell (served from memory so route writes
-      // don't change what the fallback returns).
-      res.writeHead(200, { 'Content-Type': 'text/html' });
-      res.end(template);
-    } catch {
-      res.writeHead(500); res.end();
-    }
-  });
-  await new Promise((resolve) => server.listen(PORT, resolve));
-  return server;
+async function allProducts() {
+  const items = [];
+  for (let page = 1; ; page += 1) {
+    const json = await getJson(`/products?limit=50&page=${page}`);
+    items.push(...json.data);
+    if (page >= (json.pages || 1)) return items;
+  }
+}
+
+const preload = ({ srcSet, sizes }, media) =>
+  srcSet
+    ? `<link rel="preload" as="image" fetchpriority="high" imagesrcset="${esc(srcSet)}" imagesizes="${esc(sizes)}"${media ? ` media="${media}"` : ''} />`
+    : '';
+
+const link = (href, text) => `<li><a href="${esc(href)}">${esc(text)}</a></li>`;
+
+function render(template, { route, title, description, image, type = 'website', schema = [], heading, body = '', preloads = [], data }) {
+  const url = absoluteUrl(route);
+  const ogImage = absoluteUrl(image || DEFAULT_OG_IMAGE);
+  const meta = (attr, name, content) =>
+    (html) => html.replace(new RegExp(`(<meta ${attr}="${name}" content=")[^"]*(")`), (_, a, b) => a + esc(content) + b);
+
+  const head = [
+    ...preloads.filter(Boolean),
+    `<link rel="canonical" href="${esc(url)}" />`,
+    ...schema.filter(Boolean).map(
+      (block) =>
+        `<script type="application/ld+json" data-seo="true">${JSON.stringify(block).replace(/</g, '\\u003c')}</script>`
+    ),
+    ...(data ? [`<script type="application/json" id="page-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`] : []),
+  ].join('\n    ');
+
+  const content = `<main class="container-page py-10"><h1 class="font-display text-3xl text-ink">${esc(heading)}</h1><p class="mt-3 text-ink-soft">${esc(description)}</p>${body}</main>`;
+
+  return [
+    meta('name', 'description', description),
+    meta('property', 'og:type', type),
+    meta('property', 'og:title', title),
+    meta('property', 'og:description', description),
+    meta('property', 'og:url', url),
+    meta('property', 'og:image', ogImage),
+    meta('name', 'twitter:title', title),
+    meta('name', 'twitter:description', description),
+    meta('name', 'twitter:image', ogImage),
+    (html) => html.replace(/<title>[^<]*<\/title>/, () => `<title>${esc(title)}</title>`),
+    (html) => html.replace('</head>', () => `  ${head}\n  </head>`),
+    (html) => html.replace('<div id="root"></div>', () => `<div id="root">${content}</div>`),
+  ].reduce((html, apply) => apply(html), template);
 }
 
 async function main() {
   const template = await readFile(path.join(DIST, 'index.html'), 'utf8');
-  const server = await startServer(template);
+  await writeFile(path.join(DIST, 'app.html'), template);
 
-  // Lazy import so a missing dependency degrades gracefully.
-  const { chromium } = await import('playwright');
-  const browser = await chromium.launch();
-  const page = await browser.newPage();
-
-  let done = 0;
-  for (const route of ROUTES) {
-    const url = `http://localhost:${PORT}${route}`;
-    try {
-      await page.goto(url, { waitUntil: 'networkidle', timeout: 20000 }).catch(() => {});
-      // Ensure React actually painted into #root.
-      await page.waitForFunction(() => document.querySelector('#root')?.children.length > 0, { timeout: 8000 }).catch(() => {});
-      const html = '<!doctype html>\n' + (await page.content()).replace(/^<!doctype html>/i, '').trimStart();
-
-      const outPath = route === '/'
-        ? path.join(DIST, 'index.html')
-        : path.join(DIST, route, 'index.html');
-      await mkdir(path.dirname(outPath), { recursive: true });
-      await writeFile(outPath, html, 'utf8');
-      done += 1;
-      console.log(`[prerender] ${route} → ${path.relative(DIST, outPath)}`);
-    } catch (err) {
-      console.warn(`[prerender] skipped ${route}: ${err.message}`);
-    }
+  let products = [];
+  let categories = [];
+  try {
+    [products, categories] = await Promise.all([allProducts(), getJson('/categories').then((j) => j.data)]);
+    categories = categories.filter((c) => c.isActive !== false);
+  } catch (err) {
+    console.warn(`[seo] API unavailable (${err.message}): building the fixed pages only. Redeploy to add products.`);
   }
 
-  await browser.close();
-  await new Promise((resolve) => server.close(resolve));
-  console.log(`[prerender] done — ${done}/${ROUTES.length} routes baked to static HTML`);
+  const override = async (key) => (await getJson(`/content/${key}`).catch(() => null))?.data;
+  const categoryLinks = `<ul>${categories.map((c) => link(`/${c.slug}`, c.title)).join('')}</ul>`;
+  const productList = (items) => `<ul class="mt-6">${items.map((p) => link(`/product/${p.slug}`, p.title)).join('')}</ul>`;
+
+  const listData = async (category) => {
+    const url = listUrl({ category });
+    const body = await getJson(url).catch(() => null);
+    return body && { url, body };
+  };
+
+  const heroImage = (await override('home'))?.hero?.image || homeContent.hero.image || HERO_FALLBACK_IMAGE;
+
+  const pages = [
+    {
+      route: '/',
+      preloads: [
+        preload(heroMobile(heroImage), `not all and ${DESKTOP_QUERY}`),
+        preload(heroDesktop(heroImage), DESKTOP_QUERY),
+      ],
+      ...HOME_META,
+      schema: [organizationSchema(), websiteSchema()],
+      body: categoryLinks + productList(products.slice(0, 12)),
+    },
+    {
+      route: '/shop',
+      data: await listData(),
+      ...SHOP_META,
+      schema: [collectionSchema({ name: SHOP_META.title, path: '/shop', products })],
+      body: categoryLinks + productList(products),
+    },
+  ];
+
+  for (const category of categories) {
+    const items = products.filter((p) => p.category?.slug === category.slug);
+    if (!items.length) continue;
+    const meta = categoryMeta(category);
+    const route = `/${category.slug}`;
+    pages.push({
+      route,
+      ...meta,
+      data: await listData(category.slug),
+      image: category.image?.url,
+      schema: [
+        breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Shop', path: '/shop' }, { name: category.title, path: route }]),
+        collectionSchema({ name: meta.title, path: route, products: items }),
+      ],
+      body: productList(items),
+    });
+  }
+
+  for (const [key, meta] of Object.entries(PAGE_META)) {
+    const page = (await override(key)) || contentPages[key];
+    const faqs = key === 'faq' ? (page.sections || []).flatMap((s) => s.faqs || []) : [];
+    pages.push({
+      route: `/${key}`,
+      ...meta,
+      heading: page.title || meta.title.split(' | ')[0],
+      schema: faqs.length ? [faqSchema(faqs)] : [],
+      body: faqs.map((f) => `<h2 class="mt-6">${esc(f.question)}</h2><p>${esc(f.answer)}</p>`).join(''),
+    });
+  }
+
+  for (const p of products) {
+    const route = `/product/${p.slug}`;
+    const category = p.category?.slug;
+    const image = p.images?.[0]?.url;
+    // Same response the product page asks for (it has more fields than the list).
+    const detail = await getJson(`/products/${p.slug}`).catch(() => null);
+    pages.push({
+      route,
+      data: detail && { url: `/products/${p.slug}`, body: detail },
+      ...productMeta(p),
+      heading: p.title,
+      type: 'product',
+      image,
+      preloads: image ? [preload(productMain(image))] : [],
+      schema: [
+        productSchema({ ...p, category, categoryTitle: p.category?.title }),
+        breadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Shop', path: '/shop' },
+          ...(category ? [{ name: p.category.title, path: `/${category}` }] : []),
+          { name: p.title, path: route },
+        ]),
+      ],
+      body:
+        (image
+          ? `<img src="${esc(productMain(image).src)}" srcset="${esc(productMain(image).srcSet || '')}" sizes="${productMain(image).sizes}" alt="${esc(p.title)}" />`
+          : '') +
+        `<p>${esc(p.description || '')}</p><p>From ₹${Number(p.price).toLocaleString('en-IN')}</p>` +
+        (category ? `<ul>${link(`/${category}`, `More ${p.category.title}`)}</ul>` : ''),
+    });
+  }
+
+  for (const page of pages) {
+    const file = path.join(DIST, page.route, 'index.html');
+    await mkdir(path.dirname(file), { recursive: true });
+    await writeFile(file, render(template, page));
+  }
+
+  const today = new Date().toISOString().slice(0, 10);
+  const sitemap = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
+    ...pages.map((page) => {
+      const product = products.find((p) => `/product/${p.slug}` === page.route);
+      const images = (product?.images || [])
+        .map((i) => `<image:image><image:loc>${esc(i.url)}</image:loc></image:image>`)
+        .join('');
+      const modified = product?.updatedAt?.slice(0, 10) || today;
+      return `  <url><loc>${esc(SITE_URL + page.route)}</loc><lastmod>${modified}</lastmod>${images}</url>`;
+    }),
+    '</urlset>',
+    '',
+  ].join('\n');
+  await writeFile(path.join(DIST, 'sitemap.xml'), sitemap);
+
+  // Product feed for Google Merchant Center. The price is the smallest unframed
+  // size, which is what the product page shows first.
+  const feed = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">',
+    '<channel>',
+    `<title>${esc(SITE_NAME)}</title><link>${esc(SITE_URL)}</link><description>${esc(HOME_META.description)}</description>`,
+    ...products
+      .filter((p) => p.images?.[0]?.url)
+      .map((p) =>
+        [
+          '<item>',
+          `<g:id>${esc(p._id)}</g:id>`,
+          `<g:title>${esc(p.title)}</g:title>`,
+          `<g:description>${esc(p.description || p.title)}</g:description>`,
+          `<g:link>${esc(`${SITE_URL}/product/${p.slug}`)}</g:link>`,
+          `<g:image_link>${esc(p.images[0].url)}</g:image_link>`,
+          `<g:availability>${p.stock > 0 ? 'in_stock' : 'out_of_stock'}</g:availability>`,
+          `<g:price>${Number(p.price).toFixed(2)} INR</g:price>`,
+          '<g:condition>new</g:condition>',
+          `<g:brand>${esc(SITE_NAME)}</g:brand>`,
+          '<g:identifier_exists>no</g:identifier_exists>',
+          p.category?.title ? `<g:product_type>${esc(p.category.title)}</g:product_type>` : '',
+          '<g:shipping><g:country>IN</g:country><g:price>0.00 INR</g:price></g:shipping>',
+          '</item>',
+        ].join('')
+      ),
+    '</channel>',
+    '</rss>',
+    '',
+  ].join('\n');
+  await writeFile(path.join(DIST, 'product-feed.xml'), feed);
+
+  console.log(`[seo] ${SITE_NAME}: ${pages.length} pages and sitemap.xml written (${products.length} products).`);
 }
 
-main().catch((err) => {
-  // Never fail the deploy over prerendering.
-  console.warn(`[prerender] skipped (non-fatal): ${err.message}`);
-  console.warn('[prerender] tip: ensure Chromium is installed — `npx playwright install chromium`');
-  process.exit(0);
-});
+// A failed SEO step must not block a deploy, but it must be visible in the log.
+main().catch((err) => console.error(`[seo] FAILED: ${err.stack}`));

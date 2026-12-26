@@ -65,7 +65,7 @@ export default function Cart() {
       .forEach((i) => {
         api
           .get(`/products/${i.slug}`)
-          .then((res) => patchItem(i.key, { description: res.data?.data?.description || '' }))
+          .then((res) => patchItem(i.key, { description: res.data?.description || '' }))
           .catch(() => patchItem(i.key, { description: '' }));
       });
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -82,7 +82,7 @@ export default function Cart() {
   const WHY_SHOP = [
     { Icon: ShieldCheck, title: 'Secure Payments', text: '100% encrypted & safe checkout' },
     { Icon: Package, title: 'Premium Packaging', text: 'Each piece carefully wrapped & boxed' },
-    { Icon: RotateCcw, title: 'Easy Returns', text: '7-day hassle-free return policy' },
+    { Icon: RotateCcw, title: 'Damage Replacement', text: 'Free replacement if damaged in transit' },
     { Icon: Truck, title: 'Insured Delivery', text: 'Safe & tracked pan-India delivery' },
   ];
 

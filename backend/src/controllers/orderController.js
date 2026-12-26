@@ -6,7 +6,9 @@ import Product from '../models/Product.js';
 import ProductReview from '../models/ProductReview.js';
 import { buildPagination, buildPaginationMeta, paginationPresets, escapeRegex } from '../utils/query.js';
 import { notify, notifyAdmins } from '../services/notificationService.js';
-import { initiateRefund } from '../services/paymentService.js';
+import { initiateRefund, releaseOrderStock } from '../services/paymentService.js';
+import { resolveLine, findShortage, takeStock, returnStock } from '../services/catalogService.js';
+import { createOptionsFingerprint } from '../utils/query.js';
 import { normalizeOrigin } from '../services/emailTemplates.js';
 
 const inr = (n) => `₹${Number(n || 0).toLocaleString('en-IN')}`;
@@ -40,13 +42,18 @@ const LEGACY_TO_ORDER_STATUS = {
 
 const FULFILLMENT_FOR = { shipped: 'shipped', delivered: 'delivered' };
 
-// Two carts are "the same order" when the money and the line items both match.
+// Two carts are "the same order" when the money and the line items (including
+// the chosen size/frame) all match.
 const sameCart = (order, items, total) =>
   Number(order.total) === Number(total) &&
   order.items.length === items.length &&
   items.every((it) =>
     order.items.some(
-      (o) => String(o.product) === String(it.product) && o.qty === it.qty && Number(o.price) === Number(it.price)
+      (o) =>
+        String(o.product) === String(it.product) &&
+        o.qty === it.qty &&
+        Number(o.price) === Number(it.price) &&
+        createOptionsFingerprint(o.options || {}) === createOptionsFingerprint(it.options || {})
     )
   );
 
@@ -57,7 +64,7 @@ export const createOrder = asyncHandler(async (req, res) => {
   const { shippingAddress, paymentMethod = 'razorpay', notes } = req.body;
   const cart = await Cart.findOne({ user: req.user._id }).populate({
     path: 'items.product',
-    select: 'title price images isActive',
+    select: 'title price stock images isActive variants frameOptions',
     options: { lean: true },
   });
   if (!cart || cart.items.length === 0) {
@@ -69,14 +76,27 @@ export const createOrder = asyncHandler(async (req, res) => {
     throw new Error('Cart contains unavailable products');
   }
 
-  const items = cart.items.map((i) => ({
-    product: i.product._id,
-    title: i.product.title,
-    image: i.product.images?.[0]?.url,
-    price: i.product.price,
-    qty: i.qty,
-    options: i.options,
-  }));
+  const items = cart.items.map((i) => {
+    const line = resolveLine(i.product, i.options);
+    if (!line) {
+      res.status(400);
+      throw new Error(`The selected size or frame of "${i.product.title}" is no longer available`);
+    }
+    return {
+      product: i.product._id,
+      title: i.product.title,
+      image: i.product.images?.[0]?.url,
+      price: line.price,
+      qty: i.qty,
+      options: i.options,
+    };
+  });
+
+  const shortage = await findShortage(items);
+  if (shortage) {
+    res.status(400);
+    throw new Error(shortage);
+  }
 
   // Prices always come from the DB, never the request body — a client that tampers
   // with amounts changes nothing here.
@@ -106,7 +126,21 @@ export const createOrder = asyncHandler(async (req, res) => {
 
   const origin = normalizeOrigin(req.headers.origin || req.headers.referer);
 
+  // COD has no payment step, so stock is taken as the order is placed. Online
+  // orders take it when the payment is captured (paymentService.markOrderPaid).
+  let stockTaken = [];
+  if (paymentMethod === 'cod') {
+    const result = await takeStock(items);
+    if (result.shortages.length) {
+      await returnStock(result.taken);
+      res.status(400);
+      throw new Error(result.shortages[0]);
+    }
+    stockTaken = result.taken;
+  }
+
   const order = await Order.create({
+    stockTaken,
     user: req.user._id,
     items,
     subtotal,
@@ -377,6 +411,11 @@ export const updateOrderStatus = asyncHandler(async (req, res) => {
   if (FULFILLMENT_FOR[target]) order.fulfillmentStatus = FULFILLMENT_FOR[target];
   order.events.push({ type: `order.${target}`, source: 'admin', meta: { by: String(req.user._id) } });
 
+  // Goods that never shipped go back on the shelf.
+  if (target === 'cancelled' && order.fulfillmentStatus === 'unfulfilled') {
+    await releaseOrderStock(order);
+  }
+
   // Cancelling an order that was already paid must return the customer's money.
   let refundNote;
   if (target === 'cancelled' && order.paymentStatus === 'captured') {
@@ -416,6 +455,7 @@ export const deleteOrder = asyncHandler(async (req, res) => {
     throw new Error('Order not found');
   }
 
+  if (order.fulfillmentStatus === 'unfulfilled') await releaseOrderStock(order);
   await Order.findByIdAndDelete(req.params.id);
 
   res.json({ success: true, message: 'Order deleted successfully' });

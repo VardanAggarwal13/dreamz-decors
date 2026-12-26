@@ -25,7 +25,7 @@ function BadgeChip({ badge }) {
   );
 }
 
-export default function ProductCard({ product, layout = 'default' }) {
+export default function ProductCard({ product, layout = 'default', priority = false }) {
   const [added, setAdded] = useState(false);
   const addItem = useCartStore((s) => s.addItem);
   const inWishlist = useWishlistStore((s) => s.items.some((p) => p.id === product.id));
@@ -56,6 +56,9 @@ export default function ProductCard({ product, layout = 'default' }) {
       ? Math.round(((product.mrp - product.price) / product.mrp) * 100)
       : 0;
 
+  // Price and what gets shipped depend on the size, so it can't be added from a card.
+  const hasSizes = product.variants?.some((v) => v.size);
+
   const filledStars = Math.round(Number(product.rating ?? 4.8));
 
   return (
@@ -73,6 +76,7 @@ export default function ProductCard({ product, layout = 'default' }) {
           height={600}
           fit="cover"
           gravity="auto"
+          priority={priority}
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
           className="h-full w-full"
           imgClassName="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]"
@@ -88,7 +92,7 @@ export default function ProductCard({ product, layout = 'default' }) {
             gravity="auto"
             loading="lazy"
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-            className="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-500 pointer-events-none group-hover:opacity-100"
+            className="absolute inset-0 hidden h-full w-full opacity-0 [@media(hover:hover)]:block transition-opacity duration-500 pointer-events-none group-hover:opacity-100"
             imgClassName="h-full w-full object-cover"
           />
         )}
@@ -111,7 +115,7 @@ export default function ProductCard({ product, layout = 'default' }) {
                 {product.category}
               </span>
             )}
-            <h3 className="line-clamp-1 font-display text-[14px] font-semibold leading-snug text-ink transition-colors group-hover:text-gold-deep sm:text-[15px]">
+            <h3 className="line-clamp-2 font-display text-[14px] font-semibold leading-snug text-ink transition-colors group-hover:text-gold-deep sm:text-[15px]">
               <Link to={`/product/${product.slug}`} className="hover:underline">
                 {product.title}
               </Link>
@@ -143,27 +147,28 @@ export default function ProductCard({ product, layout = 'default' }) {
           </p>
         )}
 
-        {/* Rating Stars & Count */}
-        <div className="mt-1.5 flex items-center gap-1 sm:mt-2">
-          <div className="flex items-center gap-0.5">
-            {Array.from({ length: 5 }, (_, i) => (
-              <HiStar
-                key={i}
-                size={12}
-                className={i < filledStars ? 'text-gold' : 'text-ink/15'}
-              />
-            ))}
+        {/* Rating Stars & Count: nothing until someone has reviewed it */}
+        {product.reviews > 0 && (
+          <div className="mt-1.5 flex items-center gap-1 sm:mt-2">
+            <div className="flex items-center gap-0.5">
+              {Array.from({ length: 5 }, (_, i) => (
+                <HiStar
+                  key={i}
+                  size={12}
+                  className={i < filledStars ? 'text-gold' : 'text-ink/15'}
+                />
+              ))}
+            </div>
+              <span className="text-[10px] text-ink-muted sm:text-[11px]">
+                ({product.reviews})
+              </span>
           </div>
-          {product.reviews > 0 && (
-            <span className="text-[10px] text-ink-muted sm:text-[11px]">
-              ({product.reviews})
-            </span>
-          )}
-        </div>
+        )}
 
         {/* Price & Discount */}
         <div className="mt-2 flex min-h-[34px] sm:min-h-[26px] flex-wrap items-baseline gap-1 sm:gap-2">
           <span className="text-[14px] font-bold text-ink sm:text-[17px]">
+            {hasSizes && <span className="mr-1 text-[11px] font-medium text-ink-muted">From</span>}
             {formatINR(product.price)}
           </span>
           {product.mrp && product.mrp > product.price && (
@@ -182,26 +187,35 @@ export default function ProductCard({ product, layout = 'default' }) {
 
         {/* Add to Cart CTA Button */}
         <div className="mt-auto pt-2.5 sm:pt-3">
-          <button
-            onClick={handleAddToCart}
-            className={`flex w-full items-center justify-center gap-1.5 rounded-xl py-2 text-[10px] font-bold uppercase tracking-[0.14em] transition-all duration-200 active:scale-[0.98] sm:py-2.5 sm:text-[11px] ${
-              added
-                ? 'bg-success text-bone'
-                : 'bg-gold-deep text-bone hover:bg-gold hover:shadow-sm'
-            }`}
-          >
-            {added ? (
-              <>
-                <FiCheck size={13} />
-                Added
-              </>
-            ) : (
-              <>
-                <FiShoppingBag size={13} />
-                Add to Cart
-              </>
-            )}
-          </button>
+          {hasSizes ? (
+            <Link
+              to={`/product/${product.slug}`}
+              className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-gold-deep py-2 text-[10px] font-bold uppercase tracking-[0.14em] text-bone transition-all duration-200 hover:bg-gold hover:shadow-sm active:scale-[0.98] sm:py-2.5 sm:text-[11px]"
+            >
+              Choose size
+            </Link>
+          ) : (
+            <button
+              onClick={handleAddToCart}
+              className={`flex w-full items-center justify-center gap-1.5 rounded-xl py-2 text-[10px] font-bold uppercase tracking-[0.14em] transition-all duration-200 active:scale-[0.98] sm:py-2.5 sm:text-[11px] ${
+                added
+                  ? 'bg-success text-bone'
+                  : 'bg-gold-deep text-bone hover:bg-gold hover:shadow-sm'
+              }`}
+            >
+              {added ? (
+                <>
+                  <FiCheck size={13} />
+                  Added
+                </>
+              ) : (
+                <>
+                  <FiShoppingBag size={13} />
+                  Add to Cart
+                </>
+              )}
+            </button>
+          )}
         </div>
       </div>
     </div>

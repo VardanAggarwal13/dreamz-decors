@@ -10,6 +10,8 @@ import { toast } from 'sonner';
 import { Button } from '@/components/ui/Button';
 import { Skeleton } from '@/components/ui/Skeleton';
 import Seo from '@/components/common/Seo';
+import { productMeta } from '@/lib/seoContent';
+import { productMain } from '@/lib/imageSets';
 import MediaImage from '@/components/ui/MediaImage';
 import ProductGrid from '@/components/common/ProductGrid';
 import ProductGridSkeleton from '@/components/common/ProductGridSkeleton';
@@ -290,8 +292,8 @@ export default function ProductDetail() {
   return (
     <div className="bg-[#FAF8F5] text-ink pb-20 lg:pb-0">
       <Seo
-        title={`${product.title} - DreamzDecors`}
-        description={productDescription}
+        title={productMeta(product).title}
+        description={productMeta(product).description}
         canonical={canonicalUrl}
         image={currentImage}
         type="product"
@@ -321,13 +323,14 @@ export default function ProductDetail() {
 
               <MediaImage
                 src={currentImage}
-                alt={product.title}
+                alt={gallery.length > 1 ? `${product.title}, photo ${activeImg + 1}` : product.title}
                 label={product.title}
                 width={1200}
                 height={1500}
                 fit="contain"
                 priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
+                srcSet={productMain(currentImage).srcSet}
+                sizes={productMain(currentImage).sizes}
                 className="h-full w-full flex items-center justify-center"
                 imgClassName="h-full w-full object-contain object-center transition-transform duration-700 group-hover:scale-[1.02]"
               />
@@ -397,7 +400,7 @@ export default function ProductDetail() {
                   >
                     <MediaImage
                       src={img.url}
-                      alt=""
+                      alt={`${product.title}, photo ${index + 1}`}
                       label={product.title}
                       width={240}
                       height={300}
@@ -436,19 +439,23 @@ export default function ProductDetail() {
 
             {/* Rating Stars & Quick Stats */}
             <div className="flex flex-wrap items-center gap-3">
-              <div className="flex items-center gap-1">
-                <div className="flex text-gold">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <HiStar key={i} size={16} className={i < (rounded || 5) ? 'text-gold' : 'text-hairline'} />
-                  ))}
+              {product.reviews > 0 && (
+                <>
+                <div className="flex items-center gap-1">
+                  <div className="flex text-gold">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <HiStar key={i} size={16} className={i < rounded ? 'text-gold' : 'text-hairline'} />
+                    ))}
+                  </div>
+                  <span className="text-xs font-semibold text-ink ml-1">
+                    {Number(product.rating).toFixed(1)}
+                  </span>
                 </div>
-                <span className="text-xs font-semibold text-ink ml-1">
-                  {product.rating ? Number(product.rating).toFixed(1) : '5.0'}
-                </span>
-              </div>
-              <span className="text-hairline">|</span>
-              <span className="text-xs text-ink-muted">({product.reviews || 0} customer reviews)</span>
-              <span className="text-hairline">|</span>
+                <span className="text-hairline">|</span>
+                <span className="text-xs text-ink-muted">({product.reviews || 0} customer reviews)</span>
+                <span className="text-hairline">|</span>
+                </>
+              )}
               <span className="text-xs font-medium text-emerald-700">✓ Verified Authentic Art</span>
             </div>
 

@@ -2,12 +2,27 @@ import asyncHandler from 'express-async-handler';
 import Cart from '../models/Cart.js';
 import Product from '../models/Product.js';
 import { createOptionsFingerprint } from '../utils/query.js';
+import { resolveLine } from '../services/catalogService.js';
 
 const populateCart = (cart) =>
   cart.populate({
     path: 'items.product',
-    select: 'title slug price mrp images stock isActive',
+    select: 'title slug price mrp images stock isActive variants frameOptions',
   });
+
+// Each line carries the price and stock of its chosen size/frame, so the client
+// never has to fall back to the product's base price.
+const present = async (cart) => {
+  await populateCart(cart);
+  const data = cart.toObject();
+  data.items = data.items.map((item) => {
+    if (!item.product) return item;
+    const line = resolveLine(item.product, item.options);
+    const { variants, frameOptions, ...product } = item.product;
+    return { ...item, product, unitPrice: line?.price ?? product.price, stock: line?.stock ?? 0 };
+  });
+  return data;
+};
 
 export const getCart = asyncHandler(async (req, res) => {
   let cart = await Cart.findOne({ user: req.user._id });
@@ -19,10 +34,9 @@ export const getCart = asyncHandler(async (req, res) => {
   if (validItems.length !== cart.items.length) {
     cart.items = validItems;
     await cart.save();
-    await populateCart(cart);
   }
 
-  res.json({ success: true, data: cart });
+  res.json({ success: true, data: await present(cart) });
 });
 
 export const addToCart = asyncHandler(async (req, res) => {
@@ -35,11 +49,17 @@ export const addToCart = asyncHandler(async (req, res) => {
   }
 
   const product = await Product.findOne({ _id: targetId, isActive: true })
-    .select('price stock')
+    .select('price stock variants frameOptions')
     .lean();
   if (!product) {
     res.status(404);
     throw new Error('Product not found');
+  }
+
+  const line = resolveLine(product, options);
+  if (!line) {
+    res.status(400);
+    throw new Error('The selected size or frame is not available');
   }
 
   let cart = await Cart.findOne({ user: req.user._id });
@@ -58,13 +78,12 @@ export const addToCart = asyncHandler(async (req, res) => {
       qty: quantity,
       options,
       variantId,
-      priceAtAdd: product.price,
+      priceAtAdd: line.price,
     });
   }
 
   await cart.save();
-  await populateCart(cart);
-  res.json({ success: true, data: cart });
+  res.json({ success: true, data: await present(cart) });
 });
 
 export const updateCartItem = asyncHandler(async (req, res) => {
@@ -87,8 +106,7 @@ export const updateCartItem = asyncHandler(async (req, res) => {
   if (quantity <= 0) cart.items.pull(req.params.itemId);
   else item.qty = quantity;
   await cart.save();
-  await populateCart(cart);
-  res.json({ success: true, data: cart });
+  res.json({ success: true, data: await present(cart) });
 });
 
 export const removeFromCart = asyncHandler(async (req, res) => {
@@ -99,8 +117,7 @@ export const removeFromCart = asyncHandler(async (req, res) => {
   }
   cart.items.pull(req.params.itemId);
   await cart.save();
-  await populateCart(cart);
-  res.json({ success: true, data: cart });
+  res.json({ success: true, data: await present(cart) });
 });
 
 export const clearCart = asyncHandler(async (req, res) => {
@@ -126,14 +143,14 @@ export const replaceCart = asyncHandler(async (req, res) => {
 
   const ids = items.map((i) => i.productId || i.id || i._id).filter(Boolean);
   const products = await Product.find({ _id: { $in: ids }, isActive: true })
-    .select('price')
+    .select('price stock variants frameOptions')
     .lean();
-  const priceById = new Map(products.map((p) => [String(p._id), p.price]));
+  const productById = new Map(products.map((p) => [String(p._id), p]));
 
   cart.items = items
     .filter((i) => {
       const pid = String(i.productId || i.id || i._id || '');
-      return priceById.has(pid) && Number(i.qty) > 0;
+      return productById.has(pid) && Number(i.qty) > 0;
     })
     .map((i) => {
       const pid = String(i.productId || i.id || i._id || '');
@@ -141,13 +158,12 @@ export const replaceCart = asyncHandler(async (req, res) => {
         product: pid,
         qty: Math.max(1, Number.parseInt(i.qty, 10) || 1),
         options: i.options || {},
-        priceAtAdd: priceById.get(pid),
+        priceAtAdd: resolveLine(productById.get(pid), i.options)?.price,
       };
     });
 
   await cart.save();
-  await populateCart(cart);
-  res.json({ success: true, data: cart });
+  res.json({ success: true, data: await present(cart) });
 });
 
 // POST /api/cart/merge — merges guest items into user account cart
@@ -163,7 +179,7 @@ export const mergeCart = asyncHandler(async (req, res) => {
 
   const ids = items.map((i) => i.productId || i.id || i._id).filter(Boolean);
   const products = await Product.find({ _id: { $in: ids }, isActive: true })
-    .select('price stock')
+    .select('price stock variants frameOptions')
     .lean();
   const productById = new Map(products.map((p) => [String(p._id), p]));
 
@@ -174,6 +190,8 @@ export const mergeCart = asyncHandler(async (req, res) => {
 
     const quantity = Math.max(1, Number.parseInt(item.qty, 10) || 1);
     const options = item.options || {};
+    const line = resolveLine(product, options);
+    if (!line || line.stock <= 0) continue;
     const optionsKey = createOptionsFingerprint(options);
 
     const existing = cart.items.find(
@@ -181,19 +199,18 @@ export const mergeCart = asyncHandler(async (req, res) => {
     );
 
     if (existing) {
-      existing.qty = Math.min(product.stock != null ? product.stock : Infinity, existing.qty + quantity);
+      existing.qty = Math.min(line.stock, existing.qty + quantity);
     } else {
       cart.items.push({
         product: pid,
-        qty: Math.min(product.stock != null ? product.stock : Infinity, quantity),
+        qty: Math.min(line.stock, quantity),
         options,
-        priceAtAdd: product.price,
+        priceAtAdd: line.price,
       });
     }
   }
 
   await cart.save();
-  await populateCart(cart);
-  res.json({ success: true, data: cart });
+  res.json({ success: true, data: await present(cart) });
 });
 

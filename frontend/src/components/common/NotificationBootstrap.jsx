@@ -36,14 +36,18 @@ export function NotificationBootstrap() {
     }
 
     fetchNotifications();
-    const socket = connectSocket();
-    if (!socket) return;
-
+    let socket = null;
+    let cancelled = false;
     const handler = (notif) => pushIncoming(notif);
-    socket.on('notification:new', handler);
+    connectSocket().then((connected) => {
+      if (cancelled || !connected) return;
+      socket = connected;
+      socket.on('notification:new', handler);
+    });
 
     return () => {
-      socket.off('notification:new', handler);
+      cancelled = true;
+      socket?.off('notification:new', handler);
     };
   }, [userId, status, fetchNotifications, pushIncoming, reset]);
 

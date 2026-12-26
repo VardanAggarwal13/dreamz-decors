@@ -71,9 +71,6 @@ function getTransporter() {
     rateDelta: 1000,
     rateLimit: 5,
     lookup: ipv4Lookup,
-    tls: {
-      rejectUnauthorized: false,
-    },
     connectionTimeout: 5000,
     greetingTimeout: 5000,
     socketTimeout: 8000,

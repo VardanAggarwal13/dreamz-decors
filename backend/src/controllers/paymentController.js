@@ -11,6 +11,7 @@ import {
   initiateRefund,
 } from '../services/paymentService.js';
 import { normalizeOrigin } from '../services/emailTemplates.js';
+import { findShortage } from '../services/catalogService.js';
 
 const requireRazorpay = (res) => {
   const razorpay = getRazorpay();
@@ -38,7 +39,7 @@ const assertOwner = (order, req, res) => {
  */
 export const createRazorpayOrder = asyncHandler(async (req, res) => {
   const { orderId } = req.body;
-  const order = await Order.findById(orderId).select('user total currency payment paymentStatus orderStatus events');
+  const order = await Order.findById(orderId).select('user items total currency payment paymentStatus orderStatus events');
   if (!order) {
     res.status(404);
     throw new Error('Order not found');
@@ -52,6 +53,12 @@ export const createRazorpayOrder = asyncHandler(async (req, res) => {
   if (['cancelled', 'expired', 'refunded'].includes(order.orderStatus)) {
     res.status(409);
     throw new Error(`This order is ${order.orderStatus} and can no longer be paid`);
+  }
+
+  const shortage = await findShortage(order.items);
+  if (shortage) {
+    res.status(409);
+    throw new Error(shortage);
   }
 
   const razorpay = requireRazorpay(res);
@@ -115,7 +122,9 @@ export const verifyRazorpayPayment = asyncHandler(async (req, res) => {
   }
   assertOwner(order, req, res);
 
-  if (order.payment?.razorpayOrderId && order.payment.razorpayOrderId !== razorpay_order_id) {
+  // The signature only proves this payment belongs to `razorpay_order_id`, so
+  // that id must be the one we created for THIS order.
+  if (order.payment?.razorpayOrderId !== razorpay_order_id) {
     res.status(400);
     throw new Error('Payment order mismatch');
   }

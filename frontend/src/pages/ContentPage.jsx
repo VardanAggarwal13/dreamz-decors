@@ -41,6 +41,7 @@ import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { contentPages } from '@/lib/siteContent';
 import { faqSchema } from '@/lib/seo';
+import { PAGE_META } from '@/lib/seoContent';
 import { useSettingsStore } from '@/store/settingsStore';
 
 // ─── Shared primitives ────────────────────────────────────────────────────────
@@ -166,8 +167,8 @@ function FaqPage({ page }) {
   return (
     <div className="bg-bone min-h-screen">
       <Seo
-        title="FAQ — Frequently Asked Questions | DreamzDecors"
-        description={page.intro}
+        title={PAGE_META.faq.title}
+        description={PAGE_META.faq.description}
         canonical="/faq"
         schema={allFaqs.length ? faqSchema(allFaqs) : undefined}
       />
@@ -462,8 +463,8 @@ function AboutPage({ page }) {
   return (
     <div className="bg-bone min-h-screen">
       <Seo
-        title="About Us — Handcrafted Luxury Wall Art | DreamzDecors"
-        description={page.intro || "Discover the story of Dreamz Decor. Handcrafted museum-grade textured canvas art made in Amritsar, Punjab for modern Indian homes."}
+        title={PAGE_META.about.title}
+        description={PAGE_META.about.description}
         canonical="/about"
       />
 
@@ -741,8 +742,8 @@ function ContactPage({ page }) {
   return (
     <div className="bg-bone min-h-screen">
       <Seo
-        title="Contact Us — Private Art Advisory & Studio Concierge | DreamzDecors"
-        description={page.intro}
+        title={PAGE_META.contact.title}
+        description={PAGE_META.contact.description}
         canonical="/contact"
       />
 
@@ -1279,8 +1280,8 @@ function ShippingPage({ page }) {
   return (
     <div className="bg-bone w-full">
       <Seo
-        title="Shipping & Delivery — DreamzDecors"
-        description="Learn about DreamzDecors insured pan-India delivery, 4-layer museum-grade packaging, and live order tracking."
+        title={PAGE_META.shipping.title}
+        description={PAGE_META.shipping.description}
         canonical="/shipping"
       />
 
@@ -1784,8 +1785,8 @@ function TermsPage({ page }) {
   return (
     <div className="bg-bone min-h-screen">
       <Seo
-        title="Terms & Conditions — Studio Policies & Customer Governance | DreamzDecors"
-        description={page.intro}
+        title={PAGE_META.terms.title}
+        description={PAGE_META.terms.description}
         canonical="/terms"
       />
 

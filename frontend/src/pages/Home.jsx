@@ -11,6 +11,7 @@ import useFetch from '@/hooks/useFetch';
 import { homeContent } from '@/lib/siteContent';
 import { normalizeProduct, normalizeHref } from '@/lib/utils';
 import { organizationSchema, websiteSchema } from '@/lib/seo';
+import { HOME_META } from '@/lib/seoContent';
 import { useSettingsStore } from '@/store/settingsStore';
 
 export default function Home() {
@@ -65,8 +66,8 @@ export default function Home() {
   return (
     <>
       <Seo
-        title="DreamzDecors — Premium Wall Art, Gallery Sets & Bundles"
-        description="Shop premium wall art, gallery sets, and bundles designed for modern Indian homes. Gold foil finishing, secure packaging, pan-India delivery."
+        title={HOME_META.title}
+        description={HOME_META.description}
         canonical="/"
         schema={[organizationSchema(settings), websiteSchema()]}
       />

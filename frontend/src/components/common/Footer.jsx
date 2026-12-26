@@ -88,7 +88,7 @@ export default function Footer() {
                 <ul className="mt-4 space-y-3 text-sm text-ink-soft">
                   {column.links.map(([label, href]) => (
                     <li key={label}>
-                      <Link to={href} className="transition hover:text-accent">
+                      <Link to={href} className="inline-block py-1 transition hover:text-accent">
                         {label}
                       </Link>
                     </li>
@@ -141,11 +141,11 @@ export default function Footer() {
 
           {/* Center: Essential trust & policies */}
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-ink-muted">
-            <Link to="/terms" className="transition hover:text-gold-deep">
+            <Link to="/terms" className="inline-block py-1 transition hover:text-gold-deep">
               Privacy &amp; Terms
             </Link>
             <span className="text-hairline select-none">•</span>
-            <Link to="/shipping" className="transition hover:text-gold-deep">
+            <Link to="/shipping" className="inline-block py-1 transition hover:text-gold-deep">
               Shipping &amp; Delivery
             </Link>
             <span className="text-hairline select-none">•</span>

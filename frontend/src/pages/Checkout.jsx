@@ -9,7 +9,7 @@ import { Skeleton } from '@/components/ui/Skeleton';
 import api from '@/lib/api';
 import { loadRazorpay } from '@/lib/loadRazorpay';
 import { formatINR } from '@/lib/utils';
-import { useCartStore } from '@/store/cartStore';
+import { useCartStore, transformBackendCartItem } from '@/store/cartStore';
 import { useAuthStore } from '@/store/authStore';
 
 const field = (k, v) => ({ ...{}, [k]: v });
@@ -122,7 +122,16 @@ export default function Checkout() {
     if (!validate()) return;
     setPlacing(true);
     try {
-      await syncCart();
+      // The server prices the cart. If that differs from what is on screen (a
+      // price change since the item was added), show it before charging.
+      const { data: cart } = await syncCart();
+      const priced = cart.items.map(transformBackendCartItem);
+      if (priced.reduce((sum, i) => sum + i.price * i.qty, 0) !== subtotal) {
+        useCartStore.getState().setCartItems(priced);
+        toast.info('Prices or items in your cart have changed. Please review the new total.');
+        setPlacing(false);
+        return;
+      }
       const { data: order } = await api.post('/orders', {
         shippingAddress: addr,
         paymentMethod: method,

@@ -2,11 +2,16 @@
 // structured data, and the sitemap stay consistent.
 
 // Production site URL. Override per-environment via VITE_SITE_URL.
-export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://www.dreamdecords.com').replace(/\/$/, '');
+// Also imported by scripts/prerender.mjs, where `import.meta.env` does not exist.
+export const SITE_URL = (
+  import.meta.env?.VITE_SITE_URL ||
+  globalThis.process?.env?.VITE_SITE_URL ||
+  'https://www.dreamdecords.com'
+).replace(/\/$/, '');
 export const SITE_NAME = 'DreamzDecors';
 export const SITE_TAGLINE = 'Premium Wall Art, Gallery Sets & Decor';
 export const DEFAULT_DESCRIPTION =
-  'Shop premium wall art, gallery sets, and statement bundles designed for modern Indian homes. Gold-foil finishing, secure packaging, pan-India delivery.';
+  'Religious wall art, canvas paintings and gallery sets for Indian homes, delivered across India.';
 // Absolute URL to the default 1200×630 social share image. Regenerate the
 // artwork with `npm run og` (source: scripts/og-card.html).
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-default.jpg`;
@@ -100,7 +105,8 @@ export const collectionSchema = ({ name, path, products = [] }) => ({
 
 /**
  * Product schema with full Google Rich Results compliance
- * (Offers, InStock availability, MerchantReturnPolicy, ShippingDetails, AggregateRating).
+ * (Offers, availability, return policy, shipping). Values must match the Terms
+ * and Shipping pages. Add aggregateRating only once reviews are verified.
  */
 export const productSchema = (product, { selectedPrice, currentImage, gallery = [] } = {}) => {
   if (!product) return undefined;
@@ -109,9 +115,6 @@ export const productSchema = (product, { selectedPrice, currentImage, gallery = 
   const d = new Date();
   d.setFullYear(d.getFullYear() + 1);
   const priceValidUntil = d.toISOString().split('T')[0];
-
-  const reviewCount = Number(product.reviews || product.reviewsCount) || 0;
-  const ratingValue = Math.min(5, Math.max(1, Number(product.rating) || 5));
 
   const images = [
     currentImage,
@@ -165,13 +168,13 @@ export const productSchema = (product, { selectedPrice, currentImage, gallery = 
                 handlingTime: {
                   '@type': 'QuantitativeValue',
                   minValue: 1,
-                  maxValue: 2,
+                  maxValue: 3,
                   unitCode: 'd',
                 },
                 transitTime: {
                   '@type': 'QuantitativeValue',
-                  minValue: 3,
-                  maxValue: 5,
+                  minValue: 6,
+                  maxValue: 12,
                   unitCode: 'd',
                 },
               },
@@ -179,22 +182,9 @@ export const productSchema = (product, { selectedPrice, currentImage, gallery = 
             hasMerchantReturnPolicy: {
               '@type': 'MerchantReturnPolicy',
               applicableCountry: 'IN',
-              returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-              merchantReturnDays: 7,
-              returnMethod: 'https://schema.org/ReturnByMail',
-              returnFees: 'https://schema.org/FreeReturn',
+              // Terms: replacement for transit damage only, no returns.
+              returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
             },
-          },
-        }
-      : {}),
-    ...(reviewCount > 0
-      ? {
-          aggregateRating: {
-            '@type': 'AggregateRating',
-            ratingValue: ratingValue.toFixed(1),
-            reviewCount,
-            bestRating: 5,
-            worstRating: 1,
           },
         }
       : {}),

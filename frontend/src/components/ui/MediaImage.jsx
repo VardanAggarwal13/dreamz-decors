@@ -101,7 +101,8 @@ export default function MediaImage({
         className={cn(
           'h-full w-full transition-all duration-500',
           fit === 'contain' ? 'object-contain' : 'object-cover',
-          loaded ? 'opacity-100 scale-100' : 'opacity-0 scale-[1.02]',
+          // The main image is shown as it arrives; the rest fade in.
+          loaded || priority ? 'opacity-100 scale-100' : 'opacity-0 scale-[1.02]',
           imgClassName
         )}
         {...props}

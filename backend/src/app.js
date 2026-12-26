@@ -5,7 +5,6 @@ import morgan from 'morgan';
 import compression from 'compression';
 import cookieParser from 'cookie-parser';
 import mongoSanitize from 'express-mongo-sanitize';
-import rateLimit from 'express-rate-limit';
 import { toNodeHandler } from 'better-auth/node';
 
 import { auth } from './config/auth.js';
@@ -26,8 +25,12 @@ import contentRoutes from './routes/contentRoutes.js';
 import newsletterRoutes from './routes/newsletterRoutes.js';
 import contactRoutes from './routes/contactRoutes.js';
 import { notFound, errorHandler } from './middleware/errorHandler.js';
+import { createApiLimiter } from './middleware/rateLimit.js';
 
 const app = express();
+
+// Behind one reverse proxy in production (Render), so req.ip is the visitor's.
+app.set('trust proxy', 1);
 
 // CLIENT_URL may be a comma-separated list (e.g. apex + www) so both origins
 // pass CORS. Trailing slashes are stripped to match the browser's Origin header.
@@ -63,13 +66,7 @@ if (process.env.NODE_ENV !== 'test') {
   app.use(morgan('dev', { skip: (req) => req.url === '/api/health' }));
 }
 
-const apiLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 600,
-  standardHeaders: true,
-  legacyHeaders: false,
-});
-app.use('/api', apiLimiter);
+app.use('/api', createApiLimiter());
 
 app.get('/api/health', (req, res) => {
   res.json({ ok: true, service: 'dreamzdecors-api', time: new Date().toISOString() });

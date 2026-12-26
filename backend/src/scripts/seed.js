@@ -3,8 +3,8 @@ import mongoose from "mongoose";
 import connectDB from "../config/db.js";
 import Category from "../models/Category.js";
 import Product from "../models/Product.js";
-import User from "../models/User.js";
 import Review from "../models/Review.js";
+import { buildVariants, BASE_PRICE } from "../config/priceList.js";
 
 const categories = [
   {
@@ -44,135 +44,6 @@ const categories = [
     order: 4,
   },
 ];
-
-const wallArtPricing = [
-  {
-    size: "18x24",
-    withoutFrame: 1600,
-    blackWhiteFrame: 2800,
-    antiqueFrame: 3000,
-    stretchedFrame: 2800,
-  },
-  {
-    size: "20x30",
-    withoutFrame: 2600,
-    blackWhiteFrame: 4700,
-    antiqueFrame: 4900,
-    stretchedFrame: 4700,
-  },
-  {
-    size: "24x36",
-    withoutFrame: 3000,
-    blackWhiteFrame: 4900,
-    antiqueFrame: 5100,
-    stretchedFrame: 4900,
-  },
-  {
-    size: "30x40",
-    withoutFrame: 4000,
-    blackWhiteFrame: 7600,
-    antiqueFrame: 7800,
-    stretchedFrame: 7600,
-  },
-  {
-    size: "30x48",
-    withoutFrame: 4600,
-    blackWhiteFrame: 8100,
-    antiqueFrame: 8300,
-    stretchedFrame: 8100,
-  },
-  {
-    size: "36x48",
-    withoutFrame: 5400,
-    blackWhiteFrame: 10000,
-    antiqueFrame: 10800,
-    stretchedFrame: 10200,
-  },
-  {
-    size: "48x60",
-    withoutFrame: 8500,
-    blackWhiteFrame: null,
-    antiqueFrame: 19100,
-    stretchedFrame: 15900,
-  },
-  {
-    size: "60x36",
-    withoutFrame: 7200,
-    blackWhiteFrame: null,
-    antiqueFrame: 16100,
-    stretchedFrame: 13800,
-  },
-  {
-    size: "72x36",
-    withoutFrame: 7800,
-    blackWhiteFrame: null,
-    antiqueFrame: null,
-    stretchedFrame: null,
-  },
-  {
-    size: "72x48",
-    withoutFrame: 10200,
-    blackWhiteFrame: null,
-    antiqueFrame: null,
-    stretchedFrame: null,
-  },
-  {
-    size: "84x48",
-    withoutFrame: 12000,
-    blackWhiteFrame: null,
-    antiqueFrame: null,
-    stretchedFrame: null,
-  },
-  {
-    size: "96x48",
-    withoutFrame: 14000,
-    blackWhiteFrame: null,
-    antiqueFrame: null,
-    stretchedFrame: null,
-  },
-  {
-    size: "96x60",
-    withoutFrame: 16800,
-    blackWhiteFrame: null,
-    antiqueFrame: null,
-    stretchedFrame: null,
-  },
-  {
-    size: "108x60",
-    withoutFrame: 19100,
-    blackWhiteFrame: null,
-    antiqueFrame: null,
-    stretchedFrame: null,
-  },
-];
-
-const wallArtFrames = [
-  { key: "withoutFrame", label: "Without Frame", sku: "WF" },
-  { key: "blackWhiteFrame", label: "Black / White Frame", sku: "BWF" },
-  { key: "antiqueFrame", label: "Antique Frame", sku: "AF" },
-  { key: "stretchedFrame", label: "Stretched Frame", sku: "SF" },
-];
-
-const createWallArtVariants = (productSlug) =>
-  wallArtPricing.flatMap((priceRow) =>
-    wallArtFrames
-      .filter((frame) => priceRow[frame.key] != null)
-      .map((frame) => ({
-        sku: `${productSlug}-${priceRow.size}-${frame.sku}`.toUpperCase(),
-        size: priceRow.size,
-        frame: frame.label,
-        price: priceRow[frame.key],
-        stock: 50,
-      })),
-  );
-
-const wallArtBasePrice = Math.min(
-  ...wallArtPricing.flatMap((priceRow) =>
-    wallArtFrames
-      .map((frame) => priceRow[frame.key])
-      .filter((price) => price != null),
-  ),
-);
 
 const productsByCategory = {
   "wall-art": [
@@ -511,12 +382,12 @@ const run = async () => {
     for (const p of list) {
       const productSlug = slugify(p.title);
       const variants =
-        slug === "wall-art" ? createWallArtVariants(productSlug) : [];
+        slug === "wall-art" ? buildVariants(productSlug) : [];
       products.push({
         ...p,
         slug: productSlug,
         category: catBySlug[slug]._id,
-        price: slug === "wall-art" ? wallArtBasePrice : p.price,
+        price: slug === "wall-art" ? BASE_PRICE : p.price,
         mrp: slug === "wall-art" ? undefined : p.mrp,
         variants,
         description:
@@ -536,19 +407,8 @@ const run = async () => {
     `Seeded ${catDocs.length} categories and ${products.length} products.`,
   );
 
-  const adminEmail = "vardanaggarwal13@gmail.com";
-  const exists = await User.findOne({ email: adminEmail });
-  if (!exists) {
-    await User.create({
-      name: "DreamzDecors Admin",
-      email: adminEmail,
-      password: "Vardan@123",
-      role: "admin",
-    });
-    console.log(`Created admin: ${adminEmail} / admin12345`);
-  } else {
-    console.log(`Admin already exists: ${adminEmail}`);
-  }
+  // Accounts are owned by Better Auth, so an admin can't be created here:
+  // register on the site, then run `npm run make-admin -- <email>`.
 
   await Review.insertMany(reviews);
   console.log(`Seeded ${reviews.length} reviews.`);

@@ -5,6 +5,7 @@ import Product from '../models/Product.js';
 import { getRazorpay } from '../config/razorpay.js';
 import { notify, notifyAdmins } from '../services/notificationService.js';
 import { normalizeOrigin } from './emailTemplates.js';
+import { takeStock, returnStock } from './catalogService.js';
 
 const inr = (n) => `₹${Number(n || 0).toLocaleString('en-IN')}`;
 
@@ -34,6 +35,20 @@ export const isValidWebhookSignature = (rawBody, signature) =>
 const logEvent = (order, type, source, meta) => {
   order.events.push({ type, at: new Date(), source, meta });
 };
+
+/**
+ * Give an order's stock back. The list is claimed atomically, so repeated
+ * cancel / refund / delete calls return it only once.
+ */
+export async function releaseOrderStock(order) {
+  const before = await Order.findOneAndUpdate(
+    { _id: order._id, 'stockTaken.0': { $exists: true } },
+    { $set: { stockTaken: [] } }
+  );
+  if (!before) return;
+  await returnStock(before.stockTaken);
+  order.stockTaken = [];
+}
 
 /**
  * Mark an order paid — exactly once, no matter how many times it's called or
@@ -85,7 +100,27 @@ export async function markOrderPaid(orderId, { paymentId, razorpayOrderId, signa
   if (claimed.orderStatus === 'pending') claimed.orderStatus = 'confirmed';
 
   logEvent(claimed, 'payment.captured', source, { paymentId, amount });
+
+  // The money has already moved, so a shortage cannot reject the order: it is
+  // recorded and the admins are told.
+  let shortages = [];
+  if (!['cancelled', 'refunded'].includes(claimed.orderStatus)) {
+    const result = await takeStock(claimed.items);
+    claimed.stockTaken = result.taken;
+    shortages = result.shortages;
+    if (shortages.length) logEvent(claimed, 'stock.shortage', source, { shortages });
+  }
   await claimed.save();
+
+  if (shortages.length) {
+    await notifyAdmins({
+      type: 'admin_order_paid',
+      title: 'Paid order is short on stock',
+      message: `Order ${String(claimed._id).slice(-8).toUpperCase()}: ${shortages.join('; ')}.`,
+      data: { orderId: claimed._id },
+      link: '/admin/orders',
+    }).catch(() => {});
+  }
 
   // Increment sales counter for bought products
   for (const item of claimed.items || []) {
@@ -207,6 +242,7 @@ export async function markRefundProcessed(orderId, { refundId, amount, source })
 
   logEvent(order, 'refund.processed', source, { refundId, amount });
   await order.save();
+  if (full && order.fulfillmentStatus === 'unfulfilled') await releaseOrderStock(order);
 
   await notify({
     user: order.user,

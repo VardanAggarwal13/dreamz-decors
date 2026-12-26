@@ -18,7 +18,7 @@ const slugify = (s) => s.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replac
 
 const PRESET_FRAMES = [
   'Without Frame',
-  'Black / White Frame',
+  'Black Frame',
   'Antique Frame',
   'Stretched Frame',
 ];
@@ -26,7 +26,7 @@ const PRESET_FRAMES = [
 const empty = {
   title: '', slug: '', description: '', category: '', price: '', mrp: '',
   stock: 10, badge: '', tags: '', images: [], isActive: true, isFeatured: false,
-  frameOptions: ['Without Frame', 'Black / White Frame', 'Antique Frame', 'Stretched Frame'],
+  frameOptions: ['Without Frame', 'Black Frame', 'Antique Frame', 'Stretched Frame'],
   variants: [{ size: '18x36', frame: 'Without Frame', price: '', mrp: '', stock: 10 }],
 };
 

@@ -1,9 +1,31 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "npx playwright install chromium; npm run build",
+  "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/product/om-lotus-sacred-gallery-set",
+      "destination": "/product/harmandir-sahib-sacred-devotional-canvas",
+      "permanent": true
+    },
+    {
+      "source": "/product/goddess-lakshmi-devotion-canvas",
+      "destination": "/product/goddess-lakshmi-on-the-lotus-throne-canvas",
+      "permanent": false
+    },
+    {
+      "source": "/product/golden-temple-by-night-canvas",
+      "destination": "/product/harmandir-sahib-sacred-devotional-canvas",
+      "permanent": false
+    },
+    {
+      "source": "/product/lord-ganesha-framed-wall-art",
+      "destination": "/product/ganesha-lotus-relief-wall-art",
+      "permanent": false
+    }
+  ],
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/(.*)", "destination": "/app.html" }
   ],
   "headers": [
     {

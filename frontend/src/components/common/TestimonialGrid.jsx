@@ -208,10 +208,14 @@ export default function TestimonialGrid({ items = [] }) {
                 key={i}
                 aria-label={`Go to review ${i + 1}`}
                 onClick={() => { jumpTo(i); resetTimer(); }}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  i === activeReal ? 'w-8 bg-gold' : 'w-2 bg-hairline hover:bg-gold/40'
-                }`}
-              />
+                className="group flex h-6 min-w-6 items-center justify-center"
+              >
+                <span
+                  className={`block h-1.5 rounded-full transition-all duration-300 ${
+                    i === activeReal ? 'w-8 bg-gold' : 'w-2 bg-hairline group-hover:bg-gold/40'
+                  }`}
+                />
+              </button>
             ))}
           </div>
 

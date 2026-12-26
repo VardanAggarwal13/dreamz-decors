@@ -115,6 +115,16 @@ const orderSchema = new mongoose.Schema(
 
     events: [orderEventSchema],
 
+    // Stock removed from products for this order; emptied when given back.
+    stockTaken: [
+      {
+        _id: false,
+        product: { type: mongoose.Schema.Types.ObjectId, ref: 'Product' },
+        variantId: mongoose.Schema.Types.ObjectId,
+        qty: Number,
+      },
+    ],
+
     shippingAddress: Object,
     notes: String,
   },

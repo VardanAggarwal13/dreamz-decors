@@ -5,10 +5,10 @@ import { protect, adminOnly } from '../middleware/auth.js';
 
 const router = Router();
 
-router.use(protect);
+router.use(protect, adminOnly);
 
 router.post('/single', upload.single('image'), uploadSingle);
 router.post('/multiple', upload.array('images', 25), uploadMultiple);
-router.delete('/', adminOnly, deleteImage);
+router.delete('/', deleteImage);
 
 export default router;

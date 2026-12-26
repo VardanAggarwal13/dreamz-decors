@@ -206,6 +206,16 @@ export const contentPages = {
         title: 'Artwork & Framing',
         faqs: [
           {
+            question: 'What sizes are your canvas paintings available in?',
+            answer:
+              'Single artworks come in sizes from 18×24 inches to 108×60 inches. Sizes up to 60×36 inches can be ordered framed; 72×36 inches and larger are supplied without a frame. Choose your size on the product page to see its price.',
+          },
+          {
+            question: 'Which frame options can I choose?',
+            answer:
+              'For sizes up to 60×36 inches you can choose Without Frame, Black Frame, Antique Frame or Stretched Frame.',
+          },
+          {
             question: 'Are your artworks 100% made in India?',
             answer:
               'Yes. Every Dreamz Decor artwork is conceived, printed, hand-textured, and framed in-house at our studio in Amritsar, Punjab, by master craftspeople using archival-grade materials.',

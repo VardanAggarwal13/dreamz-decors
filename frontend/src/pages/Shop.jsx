@@ -8,8 +8,10 @@ import useFetch from '@/hooks/useFetch';
 import { normalizeCategory, normalizeProduct } from '@/lib/utils';
 import { collectionSchema, breadcrumbSchema } from '@/lib/seo';
 import NotFound from '@/pages/NotFound';
+import { categoryMeta } from '@/lib/seoContent';
+import { listUrl } from '@/lib/pageData';
 
-const PAGE_SIZE = 12;
+const PAGE_SIZE = 12; // skeleton count; matches listUrl()
 
 const sortOptions = [
   { value: 'new',        label: 'Newest' },
@@ -32,23 +34,8 @@ export default function Shop() {
   const categories  = (categoriesQuery.data?.data || []).map(normalizeCategory);
   const currentCat  = categories.find((c) => c.slug === category);
 
-  const query = useMemo(() => {
-    const sp = new URLSearchParams();
-    sp.set('sort', sort);
-    sp.set('page', String(page));
-    sp.set('limit', String(PAGE_SIZE));
-    if (currentCat?.id) {
-      sp.set('category', currentCat.id);
-    } else if (category) {
-      sp.set('category', category);
-    }
-    if (search) sp.set('q', search); // backend expects `q` for text search
-    return sp.toString();
-  }, [currentCat?.id, category, page, sort, search]);
-
-  const { data, loading, error } = useFetch(`/products?${query}`, {
-    deps: [query],
-  });
+  const url = listUrl({ category, sort, page, search });
+  const { data, loading, error } = useFetch(url, { deps: [url] });
 
   const gridLoading = loading;
 
@@ -58,9 +45,8 @@ export default function Shop() {
   const totalPages = Math.max(1, data?.pages || 1);
   const currentPage = Math.min(page, totalPages);
 
-  const seoTitle = currentCat
-    ? `${currentCat.title} — DreamzDecors`
-    : 'Our Collections — DreamzDecors';
+  const meta = categoryMeta(currentCat);
+  const seoTitle = meta.title;
 
   const shopPath = currentCat ? `/${currentCat.slug}` : '/shop';
   const shopSchema = [
@@ -120,7 +106,7 @@ export default function Shop() {
     <div className="bg-bone">
       <Seo
         title={search ? `Results for “${search}” — DreamzDecors` : seoTitle}
-        description="Browse premium wall art, gallery sets, and luxury decor for modern Indian homes."
+        description={meta.description}
         canonical={shopPath}
         noIndex={Boolean(search)}
         schema={search ? undefined : shopSchema}
@@ -131,7 +117,7 @@ export default function Shop() {
         <div className="container-page">
           <p className="eyebrow-gold">{search ? 'Search' : 'Handcrafted in India'}</p>
           <h1 className="mt-2 font-display text-2xl sm:text-3xl lg:text-4xl leading-tight text-ink">
-            {search ? `Results for “${search}”` : currentCat ? currentCat.title : 'Our Collections'}
+            {search ? `Results for “${search}”` : meta.heading}
           </h1>
           <p className="mx-auto mt-2.5 max-w-md text-xs sm:text-sm leading-relaxed text-ink-soft">
             {search
@@ -209,7 +195,7 @@ export default function Shop() {
           </div>
         ) : products.length > 0 ? (
           <>
-            <ProductGrid products={products} columns={4} />
+            <ProductGrid products={products} columns={4} eagerCount={2} />
 
             {/* ── Pagination ──────────────────────────────────── */}
             {totalPages > 1 && (

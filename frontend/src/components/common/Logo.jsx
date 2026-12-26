@@ -1,7 +1,7 @@
 import { brand } from '@/lib/brand';
 import { cn } from '@/lib/utils';
 
-const LOGO_SRC = '/IMG_3811-removebg-preview.png';
+const LOGO_SRC = '/logo.webp';
 
 export default function Logo({ variant = 'horizontal', className = '' }) {
   if (variant === 'emblem') {

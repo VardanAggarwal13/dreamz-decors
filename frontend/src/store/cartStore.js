@@ -22,12 +22,12 @@ export function transformBackendCartItem(backendItem) {
     slug,
     title: p.title || '',
     description: p.description || '',
-    price: Number(p.price != null ? p.price : backendItem.priceAtAdd || 0),
+    price: Number(backendItem.unitPrice ?? p.price ?? backendItem.priceAtAdd ?? 0),
     image: resolvedImage,
     category: p.categoryTitle || p.category || '',
     options,
     qty: Math.max(1, Number(backendItem.qty || 1)),
-    stock: p.stock != null ? Number(p.stock) : Infinity,
+    stock: Number(backendItem.stock ?? p.stock ?? Infinity),
     itemId: String(backendItem._id || ''),
   };
 }
@@ -151,26 +151,12 @@ export const useCartStore = create((set, get) => ({
     set({ loading: true });
     try {
       const res = await api.get('/cart');
-      const serverItems = res.data?.data?.items || [];
-      const transformed = serverItems
+      // The API client returns the response body, so the cart is `res.data`.
+      // The server is the truth for a signed-in user: an empty server cart means
+      // empty (bought or cleared elsewhere), not "restore the local copy".
+      const transformed = (res.data?.items || [])
         .filter((i) => Boolean(i.product && i.product.isActive !== false))
         .map(transformBackendCartItem);
-
-      if (transformed.length === 0) {
-        // If server cart is empty, check if we have local items that need to be synced
-        const cached = loadCartFromStorage(userId);
-        if (cached.length > 0) {
-          api.put('/cart', {
-            items: cached.map((i) => ({
-              productId: i.id || i._id || i.productId,
-              qty: i.qty,
-              options: i.options || {},
-            })),
-          }).catch(() => {});
-          set({ items: cached, loading: false, loaded: true });
-          return cached;
-        }
-      }
 
       set({ items: transformed, loading: false, loaded: true });
       saveCartToStorage(userId, transformed);

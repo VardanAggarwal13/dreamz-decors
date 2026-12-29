@@ -88,7 +88,12 @@ function render(template, { route, title, description, image, type = 'website', 
 }
 
 async function main() {
-  const template = await readFile(path.join(DIST, 'index.html'), 'utf8');
+  let template = await readFile(path.join(DIST, 'index.html'), 'utf8');
+  const sheet = template.match(/<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/);
+  if (sheet) {
+    const css = await readFile(path.join(DIST, sheet[1]), 'utf8');
+    template = template.replace(sheet[0], () => `<style>${css}</style>`);
+  }
   await writeFile(path.join(DIST, 'app.html'), template);
 
   let products = [];
@@ -100,14 +105,16 @@ async function main() {
     console.warn(`[seo] API unavailable (${err.message}): building the fixed pages only. Redeploy to add products.`);
   }
 
-  const override = async (key) => (await getJson(`/content/${key}`).catch(() => null))?.data;
+  const content = (key) => getJson(`/content/${key}`).catch(() => null);
+  const override = async (key) => (await content(key))?.data;
   const listData = async (category) => {
     const url = listUrl({ category });
     const body = await getJson(url).catch(() => null);
     return body && { url, body };
   };
 
-  const homeOverride = await override('home');
+  const homeContentResponse = await content('home');
+  const homeOverride = homeContentResponse?.data;
   const hero = { ...homeContent.hero, ...(homeOverride?.hero || {}) };
   hero.image = hero.image || HERO_FALLBACK_IMAGE;
 
@@ -123,6 +130,7 @@ async function main() {
   const pages = [
     {
       route: '/',
+      data: homeContentResponse && { url: '/content/home', body: homeContentResponse },
       preloads: [
         preload(heroMobile(hero.image), `not all and ${DESKTOP_QUERY}`),
         preload(heroDesktop(hero.image), DESKTOP_QUERY),
@@ -242,6 +250,27 @@ async function main() {
     '',
   ].join('\n');
   await writeFile(path.join(DIST, 'sitemap.xml'), sitemap);
+
+  // A plain summary of the shop for AI assistants.
+  const link = (title, route, note) => `- [${title}](${absoluteUrl(route)})${note ? `: ${note}` : ''}`;
+  const llms = [
+    `# ${SITE_NAME}`,
+    '',
+    `> ${HOME_META.description}`,
+    '',
+    '## Shop',
+    link('All wall art', '/shop', SHOP_META.description),
+    ...categories.map((c) => link(c.title, `/${c.slug}`, c.blurb)),
+    '',
+    '## Artworks',
+    ...products.map((p) => link(p.title, `/product/${p.slug}`)),
+    '',
+    '## Help',
+    link('Size guide', '/size-guide'),
+    ...Object.entries(PAGE_META).map(([key, meta]) => link(meta.title.split(' | ')[0], `/${key}`)),
+    '',
+  ].join('\n');
+  await writeFile(path.join(DIST, 'llms.txt'), llms);
 
   // Product feed for Google Merchant Center. The price is the smallest unframed
   // size, which is what the product page shows first.

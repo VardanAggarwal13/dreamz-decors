@@ -471,7 +471,7 @@ export default function ProductDetail() {
                 </span>
                 {selectedMrp && selectedMrp > selectedPrice && (
                   <>
-                    <span className="text-base text-ink/40 line-through sm:text-lg">
+                    <span className="text-base text-ink-muted line-through sm:text-lg">
                       {formatINR(selectedMrp)}
                     </span>
                     <span className="rounded-md bg-sale/15 px-2.5 py-0.5 text-xs font-bold text-sale">

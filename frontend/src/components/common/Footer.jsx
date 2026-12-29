@@ -84,7 +84,7 @@ export default function Footer() {
           <div className="grid grid-cols-3 gap-3 text-center sm:gap-8 sm:text-left">
             {navColumns.map((column) => (
               <div key={column.title}>
-                <h4 className="text-[0.75rem] font-semibold uppercase tracking-[0.25em] text-ink">{column.title}</h4>
+                <h2 className="text-[0.75rem] font-semibold uppercase tracking-[0.25em] text-ink">{column.title}</h2>
                 <span className="mx-auto mt-2 block h-px w-8 bg-gold sm:mx-0" />
                 <ul className="mt-2 space-y-1 text-sm text-ink-soft">
                   {column.links.map(([label, href]) => (
@@ -100,7 +100,7 @@ export default function Footer() {
           </div>
 
           <div className="border-t border-hairline pt-5 text-center sm:text-left lg:border-t-0 lg:pt-0">
-            <h4 className="text-[0.75rem] font-semibold uppercase tracking-[0.25em] text-ink">Support</h4>
+            <h2 className="text-[0.75rem] font-semibold uppercase tracking-[0.25em] text-ink">Support</h2>
             <span className="mx-auto mt-2 block h-px w-8 bg-gold sm:mx-0" />
             <ul className="mt-3 space-y-2 text-sm text-ink-soft">
               <li className="flex justify-center gap-3 sm:justify-start">

@@ -13,7 +13,7 @@ export const DESKTOP_QUERY = '(min-width: 1024px)';
 export const heroMobile = (image) => ({
   src: cldTransform(image, { width: 800, height: 1000, gravity: 'auto' }),
   srcSet: cldSrcSet(image, { widths: [360, 480, 720, 800], aspectRatio: 4 / 5, gravity: 'auto' }),
-  sizes: '(max-width: 640px) 100vw, 80vw',
+  sizes: '(max-width: 640px) calc(100vw - 2rem), 80vw',
   width: 800,
   height: 1000,
 });

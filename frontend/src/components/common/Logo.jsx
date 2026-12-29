@@ -43,8 +43,8 @@ export default function Logo({ variant = 'horizontal', className = '' }) {
     <img
       src={LOGO_SRC}
       alt={brand.name}
-      width={280}
-      height={64}
+      width={212}
+      height={192}
       draggable="false"
       loading="eager"
       decoding="async"

@@ -31,7 +31,7 @@ function card(product, withImage) {
   const image = withImage && product.images?.[0]?.url;
   const options = { width: 480, height: 600, crop: 'fill', gravity: 'auto' };
   const img = image
-    ? `<img src="${esc(cldTransform(image, options))}" srcset="${esc(cldSrcSet(image, { ...options, widths: [240, 360, 480, 720] }) || '')}" sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" alt="${esc(product.title)}" class="h-full w-full object-cover" />`
+    ? `<img src="${esc(cldTransform(image, options))}" srcset="${esc(cldSrcSet(image, { ...options, widths: [240, 360, 480, 720] }) || '')}" sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 23vw" alt="${esc(product.title)}" width="480" height="600" class="h-full w-full object-cover" />`
     : '';
   const from = product.variants?.some((v) => v.size) ? '<span class="mr-1 text-[0.75rem] font-medium text-ink-muted">From</span>' : '';
   return `<a href="/product/${esc(product.slug)}" class="flex flex-col overflow-hidden rounded-2xl border border-hairline/70 bg-bone-soft"><span class="block aspect-[4/5] w-full overflow-hidden bg-bone-muted">${img}</span><span class="block p-3.5 sm:p-4"><span class="line-clamp-2 font-display text-[0.875rem] font-semibold leading-snug text-ink sm:text-[0.9375rem]">${esc(product.title)}</span><span class="mt-2 block text-[0.875rem] font-bold text-ink sm:text-[1.0625rem]">${from}${inr(product.price)}</span></span></a>`;
@@ -61,7 +61,7 @@ export const listScreen = ({ heading, blurb, categories, products, intro = [] })
     ...categories,
   ]
     .map((c) => `<a href="/${esc(c.slug)}" class="shrink-0 whitespace-nowrap rounded-full border border-hairline px-3.5 py-1 text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-ink-soft">${esc(c.title)}</a>`)
-    .join('')}</div></div><div class="container-page py-section-sm">${grid(products, 4)}<div class="mx-auto mt-10 max-w-2xl space-y-3 text-center text-sm leading-7 text-ink-soft">${intro
+    .join('')}</div></div><div class="container-page py-section-sm"><h2 class="sr-only">Artworks</h2>${grid(products, 4)}<div class="mx-auto mt-10 max-w-2xl space-y-3 text-center text-sm leading-7 text-ink-soft">${intro
     .map((text) => `<p>${esc(text)}</p>`)
     .join('')}<a href="/size-guide" class="inline-block py-1 font-semibold text-gold-deep underline">See the size guide</a></div></div>`;
 

@@ -25,7 +25,7 @@
     }
   ],
   "rewrites": [
-    { "source": "/(.*)", "destination": "/app.html" }
+    { "source": "/((?!\\.well-known/).*)", "destination": "/app.html" }
   ],
   "headers": [
     {

@@ -92,6 +92,8 @@ export default function MediaImage({
         src={optimizedSrc}
         srcSet={responsiveSrcSet}
         sizes={effectiveSizes}
+        width={width}
+        height={height}
         alt={alt || label || 'DreamzDecors Art'}
         loading={priority ? 'eager' : 'lazy'}
         // Lower case: React 18.2 does not know the camelCase name.

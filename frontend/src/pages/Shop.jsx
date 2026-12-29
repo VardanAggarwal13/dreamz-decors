@@ -182,6 +182,7 @@ export default function Shop() {
 
       {/* ── 3. Grid ───────────────────────────────────────────── */}
       <div className="container-page py-section-sm">
+        <h2 className="sr-only">Artworks</h2>
         {gridLoading ? (
           <ProductGridSkeleton columns={4} count={PAGE_SIZE} />
         ) : error ? (

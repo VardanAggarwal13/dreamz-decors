@@ -77,7 +77,7 @@ export default function ProductCard({ product, layout = 'default', priority = fa
           fit="cover"
           gravity="auto"
           priority={priority}
-          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+          sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 23vw"
           className="h-full w-full"
           imgClassName="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]"
         />
@@ -91,7 +91,7 @@ export default function ProductCard({ product, layout = 'default', priority = fa
             fit="cover"
             gravity="auto"
             loading="lazy"
-            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+            sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 23vw"
             className="absolute inset-0 hidden h-full w-full opacity-0 [@media(hover:hover)]:block transition-opacity duration-500 pointer-events-none group-hover:opacity-100"
             imgClassName="h-full w-full object-cover"
           />
@@ -173,7 +173,7 @@ export default function ProductCard({ product, layout = 'default', priority = fa
           </span>
           {product.mrp && product.mrp > product.price && (
             <>
-              <span className="text-[0.75rem] text-ink/35 line-through sm:text-xs">
+              <span className="text-[0.75rem] text-ink-muted line-through sm:text-xs">
                 {formatINR(product.mrp)}
               </span>
               {discount > 0 && (

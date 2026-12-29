@@ -6,7 +6,7 @@
   :root {
     --color-ink: 22 22 22;
     --color-ink-soft: 90 87 81;
-    --color-ink-muted: 129 122 112;
+    --color-ink-muted: 105 99 90;
     --color-bone: 247 243 236;
     --color-bone-soft: 255 255 255;
     --color-bone-muted: 239 232 220;
@@ -18,7 +18,7 @@
     --color-success: 92 122 74;
     --color-gold: 197 158 89;
     --color-gold-light: 230 205 145;
-    --color-gold-deep: 161 127 55;
+    --color-gold-deep: 128 99 38;
   }
 
   html {
@@ -71,7 +71,7 @@
 
   .eyebrow-gold {
     @apply text-[0.75rem] uppercase tracking-[0.32em];
-    color: rgb(var(--color-gold));
+    color: rgb(var(--color-gold-deep));
   }
 
   .editorial-link {

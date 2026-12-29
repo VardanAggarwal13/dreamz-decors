@@ -313,7 +313,7 @@ export default function AccountNotifications() {
                       <div className="min-w-0 flex-1 pr-8">
                         <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-2">
                           <span className="truncate text-sm font-medium text-ink">{n.title}</span>
-                          <span className="shrink-0 text-[10px] uppercase tracking-wide text-ink-muted">
+                          <span className="shrink-0 text-[0.6875rem] uppercase tracking-wide text-ink-muted">
                             {formatDateTime(n.createdAt)}
                           </span>
                         </div>

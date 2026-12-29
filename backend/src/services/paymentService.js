@@ -67,7 +67,7 @@ export async function markOrderPaid(orderId, { paymentId, razorpayOrderId, signa
   const claimed = await Order.findOneAndUpdate(
     { _id: orderId, paymentStatus: { $ne: 'captured' } },
     { $set: { paymentStatus: 'captured' } },
-    { new: true }
+    { returnDocument: 'after' }
   );
 
   if (!claimed) {

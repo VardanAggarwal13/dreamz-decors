@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
 import api from '@/lib/api';
 import useBodyScrollLock from '@/hooks/useBodyScrollLock';
+import useDialog from '@/hooks/useDialog';
 import useAdminList from '@/hooks/useAdminList';
 import Modal, { ViewStat } from '@/components/admin/Modal';
 import { AdminListSkeleton } from '@/components/admin/AdminSkeleton';
@@ -38,6 +39,8 @@ export default function AdminCategories() {
   const openEdit = (c) => { setForm({ ...empty, ...c }); setEditing(c); };
   const editFromView = (c) => { setViewing(null); openEdit(c); };
   const close = () => setEditing(null);
+  // Escape is easy to press by accident, so it asks before dropping the form.
+  const dialogRef = useDialog(!!editing, () => window.confirm('Close this category without saving?') && close());
 
   const set = (k, v) => setForm((f) => ({ ...f, [k]: v }));
 
@@ -122,9 +125,9 @@ export default function AdminCategories() {
 
       {/* Desktop: table */}
       <div className="mt-6 hidden overflow-x-auto rounded-2xl border border-hairline/60 bg-bone lg:block">
-        <table className="w-full min-w-[560px] text-sm">
+        <table className="w-full min-w-[35rem] text-sm">
           <thead>
-            <tr className="border-b border-hairline/60 text-left text-[11px] uppercase tracking-wide text-ink-muted">
+            <tr className="border-b border-hairline/60 text-left text-[0.75rem] uppercase tracking-wide text-ink-muted">
               <th className="px-4 py-3 font-medium">Actions</th>
               <th className="px-4 py-3 font-medium">Title</th>
               <th className="px-4 py-3 font-medium">Slug</th>
@@ -162,7 +165,7 @@ export default function AdminCategories() {
       {editing && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
           <div className="absolute inset-0 bg-ink/50" onClick={close} />
-          <form onSubmit={save} className="relative flex max-h-[calc(100dvh-2rem)] w-full max-w-md flex-col overflow-hidden rounded-2xl border border-hairline/60 bg-bone-soft">
+          <form ref={dialogRef} role="dialog" aria-modal="true" tabIndex={-1} onSubmit={save} className="relative flex max-h-[calc(100dvh-2rem)] w-full max-w-md flex-col overflow-hidden rounded-2xl border border-hairline/60 bg-bone-soft">
             {/* Header (stays fixed) */}
             <div className="flex shrink-0 items-center justify-between gap-3 border-b border-hairline/60 px-5 py-4 sm:px-6">
               <h2 className="font-display text-lg text-ink sm:text-xl">{editing._id ? 'Edit' : 'New'} category</h2>
@@ -200,7 +203,7 @@ export default function AdminCategories() {
         title={viewing?.title}
         maxWidth="max-w-lg"
         subtitle={viewing && (
-          <span className={`inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase ${viewing.isActive ? 'bg-gold/15 text-gold-deep' : 'bg-bone-muted text-ink-muted'}`}>
+          <span className={`inline-block rounded-full px-2 py-0.5 text-[0.6875rem] font-semibold uppercase ${viewing.isActive ? 'bg-gold/15 text-gold-deep' : 'bg-bone-muted text-ink-muted'}`}>
             {viewing.isActive ? 'Active' : 'Hidden'}
           </span>
         )}
@@ -228,7 +231,7 @@ export default function AdminCategories() {
             </div>
             {viewing.blurb && (
               <div>
-                <span className="mb-2 block text-[11px] font-medium uppercase tracking-[0.18em] text-ink-muted">Blurb</span>
+                <span className="mb-2 block text-[0.75rem] font-medium uppercase tracking-[0.18em] text-ink-muted">Blurb</span>
                 <p className="text-sm leading-6 text-ink-soft">{viewing.blurb}</p>
               </div>
             )}
@@ -242,7 +245,7 @@ export default function AdminCategories() {
 function Field({ label, children }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.18em] text-ink-muted">{label}</span>
+      <span className="mb-1.5 block text-[0.75rem] font-medium uppercase tracking-[0.18em] text-ink-muted">{label}</span>
       {children}
     </label>
   );

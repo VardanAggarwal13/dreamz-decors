@@ -26,6 +26,7 @@ import newsletterRoutes from './routes/newsletterRoutes.js';
 import contactRoutes from './routes/contactRoutes.js';
 import { notFound, errorHandler } from './middleware/errorHandler.js';
 import { createApiLimiter } from './middleware/rateLimit.js';
+import { clearCacheOnWrite } from './middleware/responseCache.js';
 
 const app = express();
 
@@ -51,6 +52,9 @@ app.use(cookieParser());
 // ⚠️ Better Auth must be mounted BEFORE express.json() — it parses its own body.
 // Handles /api/auth/* (sign-in, sign-up, social, session, password reset, …).
 app.all('/api/auth/*', toNodeHandler(auth));
+
+// Ahead of the webhook, so a payment also empties the catalogue cache.
+app.use(clearCacheOnWrite);
 
 // ⚠️ The Razorpay webhook must also be mounted BEFORE express.json(): its
 // signature is an HMAC over the exact raw bytes Razorpay sent, so the body must

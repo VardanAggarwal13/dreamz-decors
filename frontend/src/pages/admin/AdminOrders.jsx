@@ -11,7 +11,7 @@ import { AdminListSkeleton } from '@/components/admin/AdminSkeleton';
 import AdminSearch from '@/components/admin/AdminSearch';
 import AdminPagination from '@/components/admin/AdminPagination';
 import { Button } from '@/components/ui/Button';
-import { formatINR } from '@/lib/utils';
+import { formatINR, optionsText } from '@/lib/utils';
 
 const ORDER_STATUS_OPTIONS = [
   { value: 'pending', label: 'Pending' },
@@ -51,6 +51,15 @@ const SORT_OPTIONS = [
 ];
 
 const normalizeOrderStatus = (st) => (st === 'processing' ? 'shipped' : (st || 'pending'));
+
+// The current status plus the ones the server says this order can move to.
+const statusOptionsFor = (order) =>
+  ORDER_STATUS_OPTIONS.filter(
+    (o) =>
+      !order.nextStatuses ||
+      o.value === normalizeOrderStatus(order.status) ||
+      order.nextStatuses.includes(o.value)
+  );
 
 const statusLabelFor = (val) => {
   const opt = ORDER_STATUS_OPTIONS.find((o) => o.value === val);
@@ -240,11 +249,11 @@ export default function AdminOrders() {
         <div className="flex flex-wrap items-center gap-2.5 text-xs">
           <div className="flex items-center gap-1.5 font-semibold text-ink-muted pr-1">
             <FiFilter size={13} className="text-gold-deep" />
-            <span className="uppercase tracking-wider text-[10px]">Filter by:</span>
+            <span className="uppercase tracking-wider text-[0.6875rem]">Filter by:</span>
           </div>
 
           {/* 1. Order Status */}
-          <div className="min-w-[140px] flex-1 sm:flex-none">
+          <div className="min-w-[8.75rem] flex-1 sm:flex-none">
             <select
               value={filter}
               onChange={(e) => setFilter(e.target.value)}
@@ -260,7 +269,7 @@ export default function AdminOrders() {
           </div>
 
           {/* 2. Payment Status */}
-          <div className="min-w-[140px] flex-1 sm:flex-none">
+          <div className="min-w-[8.75rem] flex-1 sm:flex-none">
             <select
               value={paymentStatus}
               onChange={(e) => setPaymentStatus(e.target.value)}
@@ -276,7 +285,7 @@ export default function AdminOrders() {
           </div>
 
           {/* 3. Payment Method */}
-          <div className="min-w-[140px] flex-1 sm:flex-none">
+          <div className="min-w-[8.75rem] flex-1 sm:flex-none">
             <select
               value={paymentMethod}
               onChange={(e) => setPaymentMethod(e.target.value)}
@@ -292,7 +301,7 @@ export default function AdminOrders() {
           </div>
 
           {/* 4. Date Range Preset */}
-          <div className="min-w-[140px] flex-1 sm:flex-none">
+          <div className="min-w-[8.75rem] flex-1 sm:flex-none">
             <select
               value={datePreset}
               onChange={(e) => {
@@ -355,38 +364,38 @@ export default function AdminOrders() {
         {/* Active Filter Chips Row */}
         {hasActiveFilters && (
           <div className="mt-2.5 flex flex-wrap items-center gap-1.5 border-t border-hairline/50 pt-2.5">
-            <span className="text-[10px] uppercase font-bold text-ink-muted tracking-wider mr-1">Active:</span>
+            <span className="text-[0.6875rem] uppercase font-bold text-ink-muted tracking-wider mr-1">Active:</span>
 
             {filter && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-hairline bg-white px-2.5 py-0.5 text-[11px] text-ink-soft">
+              <span className="inline-flex items-center gap-1 rounded-full border border-hairline bg-white px-2.5 py-0.5 text-[0.75rem] text-ink-soft">
                 <span>Status: <strong>{statusLabelFor(filter)}</strong></span>
                 <button type="button" onClick={() => setFilter('')} className="text-ink-muted hover:text-sale ml-0.5" aria-label="Remove status filter"><FiX size={11} /></button>
               </span>
             )}
 
             {paymentStatus && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-hairline bg-white px-2.5 py-0.5 text-[11px] text-ink-soft">
+              <span className="inline-flex items-center gap-1 rounded-full border border-hairline bg-white px-2.5 py-0.5 text-[0.75rem] text-ink-soft">
                 <span>Payment: <strong>{PAYMENT_STATUS_OPTIONS.find((p) => p.value === paymentStatus)?.label || paymentStatus}</strong></span>
                 <button type="button" onClick={() => setPaymentStatus('')} className="text-ink-muted hover:text-sale ml-0.5" aria-label="Remove payment filter"><FiX size={11} /></button>
               </span>
             )}
 
             {paymentMethod && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-hairline bg-white px-2.5 py-0.5 text-[11px] text-ink-soft">
+              <span className="inline-flex items-center gap-1 rounded-full border border-hairline bg-white px-2.5 py-0.5 text-[0.75rem] text-ink-soft">
                 <span>Method: <strong>{PAYMENT_METHOD_OPTIONS.find((m) => m.value === paymentMethod)?.label || paymentMethod}</strong></span>
                 <button type="button" onClick={() => setPaymentMethod('')} className="text-ink-muted hover:text-sale ml-0.5" aria-label="Remove method filter"><FiX size={11} /></button>
               </span>
             )}
 
             {(datePreset || dateFrom || dateTo) && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-hairline bg-white px-2.5 py-0.5 text-[11px] text-ink-soft">
+              <span className="inline-flex items-center gap-1 rounded-full border border-hairline bg-white px-2.5 py-0.5 text-[0.75rem] text-ink-soft">
                 <span>Date: <strong>{datePreset === 'custom' ? `${dateFrom || 'start'} → ${dateTo || 'end'}` : (DATE_PRESET_OPTIONS.find((d) => d.value === datePreset)?.label || 'Custom')}</strong></span>
                 <button type="button" onClick={() => { setDatePreset(''); setDateFrom(''); setDateTo(''); }} className="text-ink-muted hover:text-sale ml-0.5" aria-label="Remove date filter"><FiX size={11} /></button>
               </span>
             )}
 
             {q && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-hairline bg-white px-2.5 py-0.5 text-[11px] text-ink-soft">
+              <span className="inline-flex items-center gap-1 rounded-full border border-hairline bg-white px-2.5 py-0.5 text-[0.75rem] text-ink-soft">
                 <span>Search: <strong>"{q}"</strong></span>
                 <button type="button" onClick={() => setQ('')} className="text-ink-muted hover:text-sale ml-0.5" aria-label="Remove search filter"><FiX size={11} /></button>
               </span>
@@ -415,7 +424,7 @@ export default function AdminOrders() {
                 onChange={(e) => requestStatusChange(o, e.target.value)}
                 className="min-w-0 flex-1 rounded-lg border border-hairline bg-bone-soft px-2 py-2 text-xs font-medium text-ink-soft outline-none focus:border-gold"
               >
-                {ORDER_STATUS_OPTIONS.map((s) => (
+                {statusOptionsFor(o).map((s) => (
                   <option key={s.value} value={s.value}>
                     {s.label}
                   </option>
@@ -429,14 +438,16 @@ export default function AdminOrders() {
               >
                 <FiEye size={15} />
               </button>
-              <button
-                onClick={() => requestDeleteOrder(o)}
-                className="shrink-0 rounded-lg border border-hairline bg-bone-soft px-3 py-2 text-ink-muted transition hover:border-sale/40 hover:bg-sale/10 hover:text-sale"
-                aria-label="Delete"
-                title="Delete order"
-              >
-                <FiTrash2 size={15} />
-              </button>
+              {o.canDelete !== false && (
+                <button
+                  onClick={() => requestDeleteOrder(o)}
+                  className="shrink-0 rounded-lg border border-hairline bg-bone-soft px-3 py-2 text-ink-muted transition hover:border-sale/40 hover:bg-sale/10 hover:text-sale"
+                  aria-label="Delete"
+                  title="Delete order"
+                >
+                  <FiTrash2 size={15} />
+                </button>
+              )}
             </div>
           </div>
         ))}
@@ -458,9 +469,9 @@ export default function AdminOrders() {
 
       {/* Desktop: table */}
       <div className="mt-6 hidden overflow-x-auto rounded-2xl border border-hairline/60 bg-bone lg:block">
-        <table className="w-full min-w-[680px] text-sm">
+        <table className="w-full min-w-[42.5rem] text-sm">
           <thead>
-            <tr className="border-b border-hairline/60 text-left text-[11px] uppercase tracking-wide text-ink-muted">
+            <tr className="border-b border-hairline/60 text-left text-[0.75rem] uppercase tracking-wide text-ink-muted">
               <th className="px-4 py-3 font-medium">Actions</th>
               <th className="px-4 py-3 font-medium">Order</th>
               <th className="px-4 py-3 font-medium">Customer</th>
@@ -485,14 +496,16 @@ export default function AdminOrders() {
                     >
                       <FiEye size={15} />
                     </button>
-                    <button
-                      onClick={() => requestDeleteOrder(o)}
-                      className="rounded-lg p-1.5 text-ink-muted transition hover:bg-sale/10 hover:text-sale"
-                      aria-label="Delete"
-                      title="Delete order"
-                    >
-                      <FiTrash2 size={15} />
-                    </button>
+                    {o.canDelete !== false && (
+                      <button
+                        onClick={() => requestDeleteOrder(o)}
+                        className="rounded-lg p-1.5 text-ink-muted transition hover:bg-sale/10 hover:text-sale"
+                        aria-label="Delete"
+                        title="Delete order"
+                      >
+                        <FiTrash2 size={15} />
+                      </button>
+                    )}
                   </div>
                 </td>
                 <td className="px-4 py-3">
@@ -510,7 +523,7 @@ export default function AdminOrders() {
                     onChange={(e) => requestStatusChange(o, e.target.value)}
                     className="rounded-lg border border-hairline bg-bone px-2 py-1.5 text-xs font-medium text-ink-soft outline-none focus:border-gold"
                   >
-                    {ORDER_STATUS_OPTIONS.map((s) => (
+                    {statusOptionsFor(o).map((s) => (
                       <option key={s.value} value={s.value}>
                         {s.label}
                       </option>
@@ -557,14 +570,16 @@ export default function AdminOrders() {
         )}
         footer={viewing && (
           <div className="flex w-full flex-wrap items-center justify-between gap-3">
-            <button
-              type="button"
-              onClick={() => requestDeleteOrder(viewing)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-bone-soft px-3.5 py-2 text-xs font-semibold text-sale transition hover:border-sale/50 hover:bg-sale/10"
-              title="Delete this order"
-            >
-              <FiTrash2 size={14} /> Delete Order
-            </button>
+            {viewing.canDelete !== false && (
+              <button
+                type="button"
+                onClick={() => requestDeleteOrder(viewing)}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-bone-soft px-3.5 py-2 text-xs font-semibold text-sale transition hover:border-sale/50 hover:bg-sale/10"
+                title="Delete this order"
+              >
+                <FiTrash2 size={14} /> Delete Order
+              </button>
+            )}
             <label className="flex items-center gap-3">
               <span className="text-sm font-medium text-ink">Update status:</span>
               <select
@@ -572,7 +587,7 @@ export default function AdminOrders() {
                 onChange={(e) => requestStatusChange(viewing, e.target.value)}
                 className="rounded-lg border border-hairline bg-bone px-3 py-2 text-sm font-medium text-ink-soft outline-none focus:border-gold"
               >
-                {ORDER_STATUS_OPTIONS.map((s) => (
+                {statusOptionsFor(viewing).map((s) => (
                   <option key={s.value} value={s.value}>
                     {s.label}
                   </option>
@@ -593,7 +608,7 @@ export default function AdminOrders() {
 
             {/* Payment detail — the money side of the order, straight from Razorpay. */}
             <div>
-              <span className="mb-2 block text-[11px] font-medium uppercase tracking-[0.18em] text-ink-muted">Payment</span>
+              <span className="mb-2 block text-[0.75rem] font-medium uppercase tracking-[0.18em] text-ink-muted">Payment</span>
               <div className="space-y-1 rounded-xl border border-hairline/60 bg-bone p-4 text-sm">
                 <Row label="Payment status" value={<PaymentStatusBadge status={viewing.paymentStatus} />} />
                 <Row label="Method" value={(viewing.payment?.method || '—').toUpperCase()} />
@@ -615,7 +630,7 @@ export default function AdminOrders() {
             {/* Audit trail — nothing in the payment flow happens silently. */}
             {viewing.events?.length > 0 && (
               <div>
-                <span className="mb-2 block text-[11px] font-medium uppercase tracking-[0.18em] text-ink-muted">Activity</span>
+                <span className="mb-2 block text-[0.75rem] font-medium uppercase tracking-[0.18em] text-ink-muted">Activity</span>
                 <ol className="space-y-2 rounded-xl border border-hairline/60 bg-bone p-4">
                   {viewing.events.map((e, i) => (
                     <li key={i} className="flex items-baseline justify-between gap-3 text-xs">
@@ -631,7 +646,7 @@ export default function AdminOrders() {
 
             {/* Items */}
             <div>
-              <span className="mb-2 block text-[11px] font-medium uppercase tracking-[0.18em] text-ink-muted">Items</span>
+              <span className="mb-2 block text-[0.75rem] font-medium uppercase tracking-[0.18em] text-ink-muted">Items</span>
               <div className="divide-y divide-hairline/50 rounded-xl border border-hairline/60 bg-bone">
                 {(viewing.items || []).map((it, i) => (
                   <div key={i} className="flex items-center gap-3 p-3">
@@ -640,6 +655,7 @@ export default function AdminOrders() {
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-sm font-medium text-ink">{it.title}</span>
+                      {optionsText(it.options) && <span className="block text-xs font-semibold text-ink">{optionsText(it.options)}</span>}
                       <span className="block text-xs text-ink-muted">{formatINR(it.price)} × {it.qty}</span>
                     </span>
                     <span className="shrink-0 text-sm font-medium text-ink">{formatINR((it.price || 0) * (it.qty || 0))}</span>
@@ -661,7 +677,7 @@ export default function AdminOrders() {
             {/* Shipping address */}
             {viewing.shippingAddress && (
               <div>
-                <span className="mb-2 block text-[11px] font-medium uppercase tracking-[0.18em] text-ink-muted">Shipping address</span>
+                <span className="mb-2 block text-[0.75rem] font-medium uppercase tracking-[0.18em] text-ink-muted">Shipping address</span>
                 <div className="rounded-xl border border-hairline/60 bg-bone p-4 text-sm leading-6 text-ink-soft">
                   {[viewing.shippingAddress.name, viewing.shippingAddress.phone].filter(Boolean).join(' · ') && (
                     <p className="font-medium text-ink">{[viewing.shippingAddress.name, viewing.shippingAddress.phone].filter(Boolean).join(' · ')}</p>

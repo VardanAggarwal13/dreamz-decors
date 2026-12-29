@@ -165,7 +165,7 @@ export default function NotificationBell({
           <span
             className={
               badgeClassName ||
-              'absolute -right-2 -top-2 grid h-4 min-w-[16px] place-items-center rounded-full bg-accent px-1 text-[10px] font-bold text-bone'
+              'absolute -right-2 -top-2 grid h-4 min-w-[1rem] place-items-center rounded-full bg-accent px-1 text-[0.6875rem] font-bold text-bone'
             }
           >
             {unreadScopedCount > 9 ? '9+' : unreadScopedCount}
@@ -178,14 +178,14 @@ export default function NotificationBell({
           <div
             ref={popRef}
             style={{ top: coords.top, right: coords.right }}
-            className="fixed z-[60] w-[350px] max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-2xl border border-hairline/80 bg-bone-soft shadow-2xl backdrop-blur-md"
+            className="fixed z-[60] w-[21.875rem] max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-2xl border border-hairline/80 bg-bone-soft shadow-2xl backdrop-blur-md"
           >
             {/* Header */}
             <div className="flex items-center justify-between border-b border-hairline/60 px-4 py-3 bg-bone/70">
               <div className="flex items-center gap-2">
                 <p className="text-sm font-semibold text-ink">Notifications</p>
                 {unreadScopedCount > 0 && (
-                  <span className="rounded-full bg-gold/15 px-2 py-0.5 text-[10px] font-bold text-gold-deep">
+                  <span className="rounded-full bg-gold/15 px-2 py-0.5 text-[0.6875rem] font-bold text-gold-deep">
                     {unreadScopedCount} new
                   </span>
                 )}
@@ -195,7 +195,7 @@ export default function NotificationBell({
                 <button
                   type="button"
                   onClick={markAllRead}
-                  className="text-[11px] font-medium uppercase tracking-[0.14em] text-gold-deep transition hover:underline"
+                  className="text-[0.75rem] font-medium uppercase tracking-[0.14em] text-gold-deep transition hover:underline"
                 >
                   Mark all read
                 </button>
@@ -229,7 +229,7 @@ export default function NotificationBell({
             </div>
 
             {/* Notification List (Paginated) */}
-            <div className="max-h-[340px] overflow-y-auto">
+            <div className="max-h-[21.25rem] overflow-y-auto">
               {pagedItems.length === 0 ? (
                 <div className="px-4 py-10 text-center">
                   <FiBell size={22} className="mx-auto text-ink-muted/50" />
@@ -261,11 +261,11 @@ export default function NotificationBell({
                             <span className="truncate text-xs font-semibold text-ink">
                               {n.title}
                             </span>
-                            <span className="shrink-0 text-[10px] uppercase tracking-wide text-ink-muted">
+                            <span className="shrink-0 text-[0.6875rem] uppercase tracking-wide text-ink-muted">
                               {formatDateTime(n.createdAt)}
                             </span>
                           </div>
-                          <p className="mt-0.5 line-clamp-2 text-[11px] leading-relaxed text-ink-soft">
+                          <p className="mt-0.5 line-clamp-2 text-[0.75rem] leading-relaxed text-ink-soft">
                             {n.message}
                           </p>
                         </div>
@@ -290,7 +290,7 @@ export default function NotificationBell({
             {/* Pagination Controls */}
             {totalPages > 1 && (
               <div className="flex items-center justify-between border-t border-hairline/60 bg-bone/60 px-3.5 py-2 text-xs">
-                <span className="text-[11px] text-ink-muted">
+                <span className="text-[0.75rem] text-ink-muted">
                   Page <strong className="text-ink">{currentPage}</strong> of {totalPages}
                 </span>
                 <div className="flex items-center gap-1">
@@ -325,7 +325,7 @@ export default function NotificationBell({
                   disabled={pushBusy}
                   className="flex w-full items-center justify-between gap-3 text-left disabled:opacity-60"
                 >
-                  <span className="text-[11px] text-ink-soft">
+                  <span className="text-[0.75rem] text-ink-soft">
                     {pushOn ? 'Browser push active' : 'Enable browser push'}
                   </span>
                   <span
@@ -338,7 +338,7 @@ export default function NotificationBell({
                     </span>
                   </span>
                 </button>
-                {pushError && <p className="mt-1 text-[10px] text-sale">{pushError}</p>}
+                {pushError && <p className="mt-1 text-[0.6875rem] text-sale">{pushError}</p>}
               </div>
             )}
           </div>,

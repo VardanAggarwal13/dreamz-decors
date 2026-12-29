@@ -68,7 +68,7 @@ export default function ResetPassword() {
               </div>
             )}
             <div>
-              <label className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.2em] text-ink-muted">
+              <label className="mb-1.5 block text-[0.75rem] font-medium uppercase tracking-[0.2em] text-ink-muted">
                 New password
               </label>
               <div className="relative">

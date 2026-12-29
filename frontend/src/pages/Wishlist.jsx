@@ -17,7 +17,7 @@ export default function Wishlist() {
     return (
       <div className="bg-bone">
         {seo}
-        <div className="container-page flex min-h-[60vh] flex-col items-center justify-center py-24 text-center">
+        <div className="container-page flex min-h-[60vh] flex-col items-center justify-center py-section-lg text-center">
           <div className="flex h-20 w-20 items-center justify-center rounded-full border border-hairline/60 bg-bone-soft text-ink-muted">
             <FiHeart size={26} />
           </div>
@@ -40,7 +40,7 @@ export default function Wishlist() {
       {/* Header */}
       <div className="border-b border-hairline/60">
         <div className="container-page py-8 text-center sm:py-10">
-          <p className="text-[11px] font-medium uppercase tracking-[0.34em] text-gold-deep">Saved for later</p>
+          <p className="text-[0.75rem] font-medium uppercase tracking-[0.34em] text-gold-deep">Saved for later</p>
           <h1 className="mt-2 font-display text-3xl text-ink sm:text-4xl">Your Wishlist</h1>
           <p className="mt-2 text-sm text-ink-soft">
             {items.length} {items.length === 1 ? 'piece' : 'pieces'} you love
@@ -48,7 +48,7 @@ export default function Wishlist() {
         </div>
       </div>
 
-      <div className="container-page py-8 sm:py-10">
+      <div className="container-page py-section-sm">
         <div className="mb-5 flex items-center justify-between gap-3">
           <h2 className="min-w-0 text-sm font-semibold uppercase tracking-[0.16em] text-ink">
             Wishlist <span className="text-ink-muted">({items.length})</span>

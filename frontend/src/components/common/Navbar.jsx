@@ -19,7 +19,7 @@ import { useNotificationStore } from '@/store/notificationStore';
 const iconButton =
   'relative grid h-9 w-9 place-items-center rounded-full text-ink transition hover:bg-ink/5 hover:text-accent';
 const iconBadge =
-  'absolute right-1 top-1 grid h-4 min-w-[16px] place-items-center rounded-full bg-accent px-1 text-[10px] font-bold text-bone';
+  'absolute right-1 top-1 grid h-4 min-w-[1rem] place-items-center rounded-full bg-accent px-1 text-[0.6875rem] font-bold text-bone';
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -77,11 +77,12 @@ export default function Navbar() {
         value={term}
         onChange={(e) => setTerm(e.target.value)}
         placeholder="Search artworks, collections…"
+        aria-label="Search artworks and collections"
         className="min-w-0 flex-1 bg-transparent text-sm text-ink outline-none placeholder:text-ink-muted"
       />
       <button
         type="submit"
-        className="shrink-0 rounded-full bg-gold-deep px-5 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-bone transition hover:bg-gold-deep/90"
+        className="shrink-0 rounded-full bg-gold-deep px-5 py-2 text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-bone transition hover:bg-gold-deep/90"
       >
         Search
       </button>
@@ -214,7 +215,7 @@ export default function Navbar() {
                 <span className="flex items-center gap-2">
                   <span>Notifications</span>
                   {unread > 0 && (
-                    <span className="grid h-5 min-w-[20px] place-items-center rounded-full bg-accent px-1.5 text-xs font-bold text-bone">
+                    <span className="grid h-5 min-w-[1.25rem] place-items-center rounded-full bg-accent px-1.5 text-xs font-bold text-bone">
                       {unread}
                     </span>
                   )}

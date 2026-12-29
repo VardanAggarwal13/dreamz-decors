@@ -87,13 +87,13 @@ export default function AccountLayout() {
     <div className="bg-bone-soft">
       <div className="container-page py-10 sm:py-12">
         <header className="border-b border-hairline/60 pb-6">
-          <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-gold-deep">Account</p>
+          <p className="text-[0.75rem] font-medium uppercase tracking-[0.28em] text-gold-deep">Account</p>
           <h1 className="mt-2 font-display text-3xl text-ink sm:text-4xl">
             Hello, {user?.name?.split(' ')[0] || 'friend'}
           </h1>
         </header>
 
-        <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[230px_1fr]">
+        <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[14.375rem_minmax(0,1fr)]">
           {/* Sidebar (desktop) / horizontal tabs (mobile) */}
           {/* lg:h-fit keeps the aside content-height so position:sticky has room
               to move (a stretched grid item can't stick). */}

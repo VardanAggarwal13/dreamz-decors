@@ -5,7 +5,7 @@ import { SIZE_GUIDE } from '@/lib/guides';
 
 export default function SizeGuide() {
   return (
-    <div className="container-page max-w-3xl py-8 sm:py-12">
+    <div className="container-page max-w-3xl py-section-sm">
       <Seo
         title={SIZE_GUIDE.title}
         description={SIZE_GUIDE.description}

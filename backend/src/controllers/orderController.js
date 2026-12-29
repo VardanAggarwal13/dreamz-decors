@@ -7,7 +7,8 @@ import ProductReview from '../models/ProductReview.js';
 import { buildPagination, buildPaginationMeta, paginationPresets, escapeRegex } from '../utils/query.js';
 import { notify, notifyAdmins } from '../services/notificationService.js';
 import { initiateRefund, releaseOrderStock } from '../services/paymentService.js';
-import { resolveLine, findShortage, takeStock, returnStock } from '../services/catalogService.js';
+import { nextStatuses, canDelete, withRules } from '../services/orderRules.js';
+import { needsSize, resolveLine, findShortage, takeStock, returnStock } from '../services/catalogService.js';
 import { createOptionsFingerprint } from '../utils/query.js';
 import { normalizeOrigin } from '../services/emailTemplates.js';
 
@@ -76,7 +77,19 @@ export const createOrder = asyncHandler(async (req, res) => {
     throw new Error('Cart contains unavailable products');
   }
 
+  const missing = ['name', 'phone', 'line1', 'city', 'state', 'pincode'].some(
+    (k) => !String(shippingAddress?.[k] ?? '').trim()
+  );
+  if (missing || !/^\d{6}$/.test(String(shippingAddress.pincode).trim())) {
+    res.status(400);
+    throw new Error('Please enter a complete shipping address with a 6-digit pincode');
+  }
+
   const items = cart.items.map((i) => {
+    if (needsSize(i.product, i.options)) {
+      res.status(400);
+      throw new Error(`Please choose a size for "${i.product.title}"`);
+    }
     const line = resolveLine(i.product, i.options);
     if (!line) {
       res.status(400);
@@ -373,7 +386,7 @@ export const listOrders = asyncHandler(async (req, res) => {
       .lean(),
     Order.countDocuments(filter),
   ]);
-  res.json({ success: true, data: items, ...buildPaginationMeta(total, page, limit) });
+  res.json({ success: true, data: items.map(withRules), ...buildPaginationMeta(total, page, limit) });
 });
 
 export const updateOrderStatus = asyncHandler(async (req, res) => {
@@ -397,7 +410,7 @@ export const updateOrderStatus = asyncHandler(async (req, res) => {
       const { amount } = await initiateRefund(order, { byUserId: req.user._id });
       return res.json({
         success: true,
-        data: order,
+        data: withRules(order.toObject()),
         message: `Refund of ${inr(amount / 100)} initiated — the order will show as refunded once Razorpay confirms it.`,
       });
     } catch (err) {
@@ -407,6 +420,13 @@ export const updateOrderStatus = asyncHandler(async (req, res) => {
   }
 
   const changed = order.orderStatus !== target;
+  const uiStatus = { confirmed: 'paid', processing: 'shipped' }[target] || target;
+  if (changed && !nextStatuses(order).includes(uiStatus)) {
+    res.status(400);
+    throw new Error(`This order is ${order.orderStatus} and cannot be changed to ${uiStatus}`);
+  }
+  // Undoing a wrong "delivered" click must not email the customer again.
+  const correction = order.orderStatus === 'delivered' && target === 'shipped';
   order.orderStatus = target;
   if (FULFILLMENT_FOR[target]) order.fulfillmentStatus = FULFILLMENT_FOR[target];
   order.events.push({ type: `order.${target}`, source: 'admin', meta: { by: String(req.user._id) } });
@@ -430,7 +450,7 @@ export const updateOrderStatus = asyncHandler(async (req, res) => {
   await order.save();
 
   const spec = STATUS_NOTIFICATION[target];
-  if (changed && spec) {
+  if (changed && spec && !correction) {
     const origin = normalizeOrigin(req.headers.origin || req.headers.referer) || order.origin;
     await notify({
       user: order.user,
@@ -445,7 +465,7 @@ export const updateOrderStatus = asyncHandler(async (req, res) => {
     });
   }
 
-  res.json({ success: true, data: order, ...(refundNote && { message: refundNote }) });
+  res.json({ success: true, data: withRules(order.toObject()), ...(refundNote && { message: refundNote }) });
 });
 
 export const deleteOrder = asyncHandler(async (req, res) => {
@@ -453,6 +473,11 @@ export const deleteOrder = asyncHandler(async (req, res) => {
   if (!order) {
     res.status(404);
     throw new Error('Order not found');
+  }
+
+  if (!canDelete(order)) {
+    res.status(400);
+    throw new Error('Paid, shipped and delivered orders are kept as records and cannot be deleted');
   }
 
   if (order.fulfillmentStatus === 'unfulfilled') await releaseOrderStock(order);

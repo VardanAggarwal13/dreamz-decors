@@ -25,7 +25,7 @@ import useFetch from '@/hooks/useFetch';
 import api from '@/lib/api';
 import { useCartStore } from '@/store/cartStore';
 import { useAuthStore } from '@/store/authStore';
-import { formatINR, normalizeProduct } from '@/lib/utils';
+import { formatINR, normalizeProduct, optionsText } from '@/lib/utils';
 
 function QtyButton({ onClick, children, label, disabled = false }) {
   return (
@@ -97,11 +97,11 @@ export default function Cart() {
   // ── Loading state (while hydrating or fetching cart data) ──
   if (items.length === 0 && (!loaded || loading || authStatus === 'loading')) {
     return (
-      <div className="bg-bone min-h-[60vh] py-10 sm:py-16">
+      <div className="bg-bone min-h-[60vh] py-section">
         {seo}
         <div className="container-page max-w-6xl">
           <div className="h-8 w-48 animate-pulse rounded-lg bg-hairline/60" />
-          <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_360px] xl:gap-8 items-start">
+          <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_22.5rem] xl:gap-8 items-start">
             <div className="space-y-4">
               <div className="h-32 w-full animate-pulse rounded-2xl border border-hairline/60 bg-bone-soft" />
               <div className="h-32 w-full animate-pulse rounded-2xl border border-hairline/60 bg-bone-soft" />
@@ -118,7 +118,7 @@ export default function Cart() {
     return (
       <div className="bg-bone">
         {seo}
-        <div className="container-page flex min-h-[50vh] flex-col items-center justify-center py-20 text-center">
+        <div className="container-page flex min-h-[50vh] flex-col items-center justify-center py-section-lg text-center">
           <div className="flex h-20 w-20 items-center justify-center rounded-full border border-hairline/60 bg-bone-soft text-ink-muted">
             <FiShoppingBag size={28} />
           </div>
@@ -129,12 +129,12 @@ export default function Cart() {
 
           {/* Action Buttons */}
           <div className="mt-6 flex flex-col items-center justify-center gap-2.5 sm:mt-8 sm:flex-row sm:gap-3 w-full sm:w-auto">
-            <Button asChild variant="primary" size="sm" className="w-full bg-gold-deep text-bone hover:bg-gold-deep/90 shadow-xs uppercase tracking-[0.12em] text-[11px] font-semibold px-4 py-2.5 rounded-lg sm:w-auto sm:text-xs sm:tracking-[0.16em] sm:px-6 sm:py-3 sm:rounded-xl">
+            <Button asChild variant="primary" size="sm" className="w-full bg-gold-deep text-bone hover:bg-gold-deep/90 shadow-xs uppercase tracking-[0.12em] text-[0.75rem] font-semibold px-4 py-2.5 rounded-lg sm:w-auto sm:text-xs sm:tracking-[0.16em] sm:px-6 sm:py-3 sm:rounded-xl">
               <Link to="/shop?sort=bestselling" className="flex items-center justify-center gap-1.5">
                 <Flame size={13} /> Find Bestsellers
               </Link>
             </Button>
-            <Button asChild variant="outline" size="sm" className="w-full border-gold/50 bg-white text-gold-deep hover:bg-gold/10 uppercase tracking-[0.12em] text-[11px] font-semibold px-4 py-2.5 rounded-lg sm:w-auto sm:text-xs sm:tracking-[0.16em] sm:px-6 sm:py-3 sm:rounded-xl">
+            <Button asChild variant="outline" size="sm" className="w-full border-gold/50 bg-white text-gold-deep hover:bg-gold/10 uppercase tracking-[0.12em] text-[0.75rem] font-semibold px-4 py-2.5 rounded-lg sm:w-auto sm:text-xs sm:tracking-[0.16em] sm:px-6 sm:py-3 sm:rounded-xl">
               <Link to="/shop" className="flex items-center justify-center gap-1.5">
                 <Compass size={13} /> Explore All Art <FiArrowRight size={12} />
               </Link>
@@ -148,7 +148,7 @@ export default function Cart() {
             <div className="container-page">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between mb-6">
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-[0.24em] text-gold-deep">
+                  <span className="text-[0.75rem] font-bold uppercase tracking-[0.24em] text-gold-deep">
                     Customer Favorites
                   </span>
                   <h2 className="text-xl font-display text-ink sm:text-2xl mt-0.5">
@@ -178,7 +178,7 @@ export default function Cart() {
     <div className="bg-bone">
       {seo}
 
-      {/* ── Breadcrumb ──────────────────────────────────────────── */}
+      {/* ── Breadcrumb and title ────────────────────────────────── */}
       <div className="container-page pt-4">
         <nav className="flex items-center gap-1.5 text-xs text-ink-muted">
           <Link to="/" className="transition hover:text-gold-deep">Home</Link>
@@ -187,22 +187,14 @@ export default function Cart() {
           <FiChevronRight size={12} />
           <span className="text-ink-soft">Shopping Cart</span>
         </nav>
+        <h1 className="mt-3 font-display text-2xl text-ink sm:text-3xl">Shopping Cart</h1>
       </div>
 
-      {/* ── Centered header ─────────────────────────────────────── */}
-      <div className="border-b border-hairline/60">
-        <div className="container-page py-6 text-center sm:py-8">
-          <p className="text-[11px] font-medium uppercase tracking-[0.34em] text-gold-deep">Your selection</p>
-          <h1 className="mt-2 font-display text-3xl text-ink sm:text-4xl">Shopping Cart</h1>
-          <p className="mt-2 text-sm text-ink-soft">Review your curated pieces before checkout</p>
-        </div>
-      </div>
-
-      <div className="container-page py-8 sm:py-10">
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_360px] xl:gap-8 items-start">
+      <div className="container-page pt-4 pb-section">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_22.5rem] xl:gap-8 items-start">
 
           {/* ── 1. Cart Items (Desktop: Left top, Mobile: 1st) ───────────────── */}
-          <div className="lg:col-start-1 lg:row-start-1">
+          <div className="min-w-0 lg:col-start-1 lg:row-start-1">
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-ink">
                 Cart Items <span className="text-ink-muted">({count})</span>
@@ -225,7 +217,7 @@ export default function Cart() {
                   {/* Thumbnail */}
                   <Link
                     to={`/product/${item.slug}`}
-                    className="aspect-[4/5] w-20 shrink-0 overflow-hidden rounded-xl bg-bone-muted sm:w-24 md:w-28"
+                    className="aspect-[4/5] w-[22%] max-w-[7rem] shrink-0 self-start overflow-hidden rounded-xl bg-bone-muted"
                   >
                     <MediaImage src={item.image} alt={item.title} label={item.title} width={240} height={300} />
                   </Link>
@@ -233,7 +225,7 @@ export default function Cart() {
                   {/* Content (pr-6 reserves space for the absolute remove ✕) */}
                   <div className="flex min-w-0 flex-1 flex-col pr-6">
                     {item.category && (
-                      <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-deep">
+                      <span className="text-[0.6875rem] font-semibold uppercase tracking-[0.22em] text-gold-deep">
                         {item.category}
                       </span>
                     )}
@@ -244,13 +236,27 @@ export default function Cart() {
                       {item.title}
                     </Link>
 
+                    {optionsText(item.options) && (
+                      <p className="mt-1 text-xs font-semibold text-ink">{optionsText(item.options)}</p>
+                    )}
+
+                    {item.needsSize && (
+                      <Link
+                        to={`/product/${item.slug}`}
+                        onClick={() => removeItem(item.key)}
+                        className="mt-1 self-start text-xs font-semibold text-sale underline"
+                      >
+                        No size chosen. Choose size and frame
+                      </Link>
+                    )}
+
                     {item.description && (
                       <p className="mt-1 line-clamp-2 text-xs leading-5 text-ink-soft">
                         {item.description}
                       </p>
                     )}
 
-                    <div className="mt-auto flex flex-col items-start gap-3 pt-3 sm:flex-row sm:items-end sm:justify-between">
+                    <div className="mt-auto flex flex-wrap items-end justify-between gap-3 pt-3">
                       {/* Qty */}
                       <div>
                         <div className="flex shrink-0 items-center gap-2">
@@ -265,18 +271,18 @@ export default function Cart() {
                           </QtyButton>
                         </div>
                         {item.stock != null && item.qty >= item.stock && (
-                          <span className="mt-1 block text-[10px] font-semibold text-amber-700">
+                          <span className="mt-1 block text-[0.6875rem] font-semibold text-amber-700">
                             Max stock reached ({item.stock})
                           </span>
                         )}
                       </div>
 
                       {/* Price */}
-                      <div className="text-left sm:text-right">
+                      <div className="text-right">
                         <div className="font-display text-lg text-gold-deep sm:text-xl">
                           {formatINR(item.price * item.qty)}
                         </div>
-                        <div className="text-[11px] text-ink-muted">
+                        <div className="text-[0.75rem] text-ink-muted">
                           {item.qty > 1 ? `${formatINR(item.price)} × ${item.qty}` : 'per piece'}
                         </div>
                       </div>
@@ -298,7 +304,7 @@ export default function Cart() {
           </div>
 
           {/* ── 2. Order summary & payment / Why shop (Desktop: Right sticky, Mobile: 2nd, after Cart Items) ── */}
-          <aside className="space-y-4 lg:col-start-2 lg:row-start-1 lg:row-span-3 lg:sticky lg:top-24 lg:self-start">
+          <aside className="space-y-4 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-24 lg:self-start">
             {/* Order summary */}
             <div className="rounded-2xl border border-hairline/60 bg-bone-soft p-5">
               <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-ink">Order Summary</h2>
@@ -326,7 +332,7 @@ export default function Cart() {
               <div className="mt-4 flex items-baseline justify-between border-t border-hairline/70 pt-4">
                 <div>
                   <span className="text-base font-semibold text-ink">Total</span>
-                  <span className="block text-[11px] font-normal text-ink-muted">(includes all taxes)</span>
+                  <span className="block text-[0.75rem] font-normal text-ink-muted">(includes all taxes)</span>
                 </div>
                 <span className="font-display text-2xl text-gold-deep">{formatINR(total)}</span>
               </div>
@@ -367,7 +373,7 @@ export default function Cart() {
 
           {/* ── 3. You May Also Like (Desktop: Left middle, Mobile: 3rd, after Order Summary & Payment) ── */}
           {(recos.loading || recommended.length > 0) && (
-            <div className="lg:col-start-1 lg:row-start-2">
+            <div className="min-w-0 lg:col-start-1 lg:row-start-2">
               <ProductCarousel
                 title="You may also like"
                 subtitle="Curated bestsellers chosen to complement your selection"
@@ -377,43 +383,6 @@ export default function Cart() {
               />
             </div>
           )}
-
-          {/* ── 4. Curated Collections (Desktop: Left bottom, Mobile: 4th, after You May Also Like) ── */}
-          <div className="lg:col-start-1 lg:row-start-3 rounded-2xl border border-hairline/80 bg-bone-soft/80 p-4 sm:p-7 text-center shadow-xs">
-            <span className="text-[9px] font-bold uppercase tracking-[0.24em] text-gold-deep sm:text-[10px] sm:tracking-[0.3em]">
-              Curated Collections
-            </span>
-            <h3 className="mt-1 font-display text-lg text-ink sm:text-2xl">
-              Discover More for Your Home
-            </h3>
-            <p className="mx-auto mt-1.5 max-w-lg text-[11px] leading-relaxed text-ink-soft sm:mt-2 sm:text-sm">
-              Looking for the perfect piece to elevate your space? Browse our most loved bestselling masterworks or explore the entire collection.
-            </p>
-
-            <div className="mt-4 flex flex-col items-center justify-center gap-2 sm:mt-6 sm:flex-row sm:gap-3.5">
-              <Button
-                asChild
-                variant="outline"
-                size="sm"
-                className="w-full border-gold/50 bg-white px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-gold-deep shadow-2xs transition-all hover:border-gold hover:bg-gold/10 rounded-lg sm:w-auto sm:px-6 sm:py-2.5 sm:text-xs sm:tracking-[0.16em] sm:rounded-xl"
-              >
-                <Link to="/shop?sort=bestselling" className="flex items-center justify-center gap-1.5">
-                  <Flame size={13} className="shrink-0" /> Find Bestsellers
-                </Link>
-              </Button>
-
-              <Button
-                asChild
-                variant="primary"
-                size="sm"
-                className="w-full bg-gold-deep px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-bone shadow-xs transition-all hover:bg-gold rounded-lg sm:w-auto sm:px-6 sm:py-2.5 sm:text-xs sm:tracking-[0.16em] sm:rounded-xl"
-              >
-                <Link to="/shop" className="flex items-center justify-center gap-1.5">
-                  <Compass size={13} className="shrink-0" /> Explore More Collections <FiArrowRight size={12} className="shrink-0" />
-                </Link>
-              </Button>
-            </div>
-          </div>
         </div>
       </div>
     </div>

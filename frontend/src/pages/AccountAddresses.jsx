@@ -84,7 +84,7 @@ export default function AccountAddresses() {
                   <span className="flex items-center gap-2">
                     <span className="font-medium text-ink">{a.label || 'Address'}</span>
                     {a.isDefault && (
-                      <span className="rounded-full bg-gold/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-gold-deep">Default</span>
+                      <span className="rounded-full bg-gold/15 px-2 py-0.5 text-[0.6875rem] font-semibold uppercase tracking-wide text-gold-deep">Default</span>
                     )}
                   </span>
                   <span className="flex items-center gap-2">
@@ -139,7 +139,7 @@ export default function AccountAddresses() {
 function Field({ label, full, children }) {
   return (
     <label className={`block ${full ? 'sm:col-span-2' : ''}`}>
-      <span className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.18em] text-ink-muted">{label}</span>
+      <span className="mb-1.5 block text-[0.75rem] font-medium uppercase tracking-[0.18em] text-ink-muted">{label}</span>
       {children}
     </label>
   );

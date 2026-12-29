@@ -56,7 +56,7 @@ export default function Dashboard() {
         {cards.map(({ label, value, Icon }) => (
           <div key={label} className="rounded-2xl border border-hairline/60 bg-bone p-5">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-ink-muted">{label}</span>
+              <span className="text-[0.75rem] font-medium uppercase tracking-[0.18em] text-ink-muted">{label}</span>
               <Icon size={16} className="text-gold-deep" />
             </div>
             {loading
@@ -109,7 +109,7 @@ export default function Dashboard() {
         <div className="mt-4 hidden overflow-x-auto sm:block">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-hairline/60 text-left text-[11px] uppercase tracking-wide text-ink-muted">
+              <tr className="border-b border-hairline/60 text-left text-[0.75rem] uppercase tracking-wide text-ink-muted">
                 <th className="py-2 pr-4 font-medium">Order</th>
                 <th className="py-2 pr-4 font-medium">Customer</th>
                 <th className="py-2 pr-4 font-medium">Date</th>

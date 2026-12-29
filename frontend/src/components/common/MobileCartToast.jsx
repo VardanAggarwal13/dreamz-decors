@@ -86,14 +86,14 @@ export default function MobileCartToast() {
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5">
             <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500" />
-            <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700">
+            <span className="text-[0.6875rem] font-bold uppercase tracking-wider text-emerald-700">
               Added to Cart
             </span>
           </div>
           <p className="truncate text-xs font-semibold text-ink leading-tight mt-0.5">
             {lastAddedItem.title}
           </p>
-          <p className="text-[11px] font-medium text-ink-soft mt-0.5">
+          <p className="text-[0.75rem] font-medium text-ink-soft mt-0.5">
             {lastAddedItem.qty > 1 ? `${lastAddedItem.qty} × ` : ''}
             <span className="font-bold text-gold-deep">
               {formatINR(lastAddedItem.price * (lastAddedItem.qty || 1))}

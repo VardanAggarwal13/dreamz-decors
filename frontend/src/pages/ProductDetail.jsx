@@ -12,6 +12,7 @@ import { Skeleton } from '@/components/ui/Skeleton';
 import Seo from '@/components/common/Seo';
 import { productMeta } from '@/lib/seoContent';
 import { productMain } from '@/lib/imageSets';
+import { withSharedImages } from '@/lib/sharedImages';
 import MediaImage from '@/components/ui/MediaImage';
 import ProductGrid from '@/components/common/ProductGrid';
 import ProductGridSkeleton from '@/components/common/ProductGridSkeleton';
@@ -257,7 +258,8 @@ export default function ProductDetail() {
     );
   }
 
-  const gallery = product.images?.length ? product.images : product.image ? [{ url: product.image }] : [];
+  const ownImages = product.images?.length ? product.images : product.image ? [{ url: product.image }] : [];
+  const gallery = ownImages.length ? withSharedImages(ownImages) : [];
   const currentImage = gallery[activeImg]?.url || product.image;
   const productDescription = product.description || productDescriptionFallback;
   const rounded = Math.round(Number(product.rating) || 0);
@@ -266,7 +268,7 @@ export default function ProductDetail() {
 
   const jsonLdProduct = productSchema(
     { ...product, description: productDescription },
-    { selectedPrice, currentImage, gallery }
+    { selectedPrice, currentImage: product.image, gallery: ownImages }
   );
 
   const productBreadcrumb = breadcrumbSchema([
@@ -295,12 +297,12 @@ export default function ProductDetail() {
         title={productMeta(product).title}
         description={productMeta(product).description}
         canonical={canonicalUrl}
-        image={currentImage}
+        image={ownImages[0]?.url || product.image}
         type="product"
         schema={[jsonLdProduct, productBreadcrumb]}
       />
 
-      <div className="container-page py-6 sm:py-10">
+      <div className="container-page py-section-sm">
         {/* ── Breadcrumb ──────────────────────────────────────── */}
         <nav className="flex items-center gap-1.5 text-xs text-ink-muted">
           <Link to="/" className="transition hover:text-gold-deep">Home</Link>
@@ -317,13 +319,13 @@ export default function ProductDetail() {
           <div className="space-y-3.5 lg:col-span-6 lg:sticky lg:top-24">
             <div className="group relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-hairline/80 bg-[#F5F2EB] p-2 sm:p-4 shadow-sm flex items-center justify-center">
               {/* Premium Badge */}
-              <div className="absolute top-3.5 left-3.5 z-10 flex items-center gap-1.5 rounded-full bg-bone/90 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-gold-deep shadow-sm backdrop-blur-md border border-gold/30">
+              <div className="absolute top-3.5 left-3.5 z-10 flex items-center gap-1.5 rounded-full bg-bone/90 px-3 py-1 text-[0.6875rem] font-bold uppercase tracking-[0.16em] text-gold-deep shadow-sm backdrop-blur-md border border-gold/30">
                 <span>✦ Museum Grade Canvas</span>
               </div>
 
               <MediaImage
                 src={currentImage}
-                alt={gallery.length > 1 ? `${product.title}, photo ${activeImg + 1}` : product.title}
+                alt={gallery[activeImg]?.alt || `${product.title}, photo ${activeImg + 1}`}
                 label={product.title}
                 width={1200}
                 height={1500}
@@ -367,7 +369,7 @@ export default function ProductDetail() {
 
               {/* Image Counter Pill */}
               {gallery.length > 1 && (
-                <div className="absolute top-3.5 right-3.5 z-10 rounded-full bg-black/60 px-2.5 py-1 text-[10px] font-semibold text-white/90 backdrop-blur-md border border-white/10">
+                <div className="absolute top-3.5 right-3.5 z-10 rounded-full bg-black/60 px-2.5 py-1 text-[0.6875rem] font-semibold text-white/90 backdrop-blur-md border border-white/10">
                   {activeImg + 1} / {gallery.length}
                 </div>
               )}
@@ -377,7 +379,7 @@ export default function ProductDetail() {
                 type="button"
                 onClick={() => setLightboxOpen(true)}
                 aria-label="View fullscreen artwork"
-                className="absolute right-3.5 bottom-3.5 flex items-center gap-1.5 rounded-full bg-bone/95 px-3.5 py-1.5 text-[11px] font-medium text-ink shadow-md backdrop-blur-md transition-all hover:bg-bone hover:text-gold-deep hover:scale-105 active:scale-95 border border-hairline"
+                className="absolute right-3.5 bottom-3.5 flex items-center gap-1.5 rounded-full bg-bone/95 px-3.5 py-1.5 text-[0.75rem] font-medium text-ink shadow-md backdrop-blur-md transition-all hover:bg-bone hover:text-gold-deep hover:scale-105 active:scale-95 border border-hairline"
               >
                 <FiMaximize2 size={13} />
                 <span>Fullscreen View</span>
@@ -400,7 +402,7 @@ export default function ProductDetail() {
                   >
                     <MediaImage
                       src={img.url}
-                      alt={`${product.title}, photo ${index + 1}`}
+                      alt={img.alt || `${product.title}, photo ${index + 1}`}
                       label={product.title}
                       width={240}
                       height={300}
@@ -429,7 +431,7 @@ export default function ProductDetail() {
             
             {/* Category & Badge */}
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-[0.24em] text-gold-deep">
+              <span className="text-[0.75rem] font-bold uppercase tracking-[0.24em] text-gold-deep">
                 {categoryLabel}
               </span>
               <h1 className="mt-1 font-display text-2xl font-bold leading-tight text-ink sm:text-3xl lg:text-4xl">
@@ -452,7 +454,7 @@ export default function ProductDetail() {
                   </span>
                 </div>
                 <span className="text-hairline">|</span>
-                <span className="text-xs text-ink-muted">({product.reviews || 0} customer reviews)</span>
+                <span className="text-xs text-ink-muted">({product.reviews} customer review{product.reviews === 1 ? '' : 's'})</span>
                 <span className="text-hairline">|</span>
                 </>
               )}
@@ -495,7 +497,7 @@ export default function ProductDetail() {
                   <span className="text-xs font-bold uppercase tracking-wider text-ink">
                     1. Select Canvas Size (Inches)
                   </span>
-                  <span className="text-[11px] font-medium text-gold-deep">
+                  <span className="text-[0.75rem] font-medium text-gold-deep">
                     Standard &amp; Gallery Sizes
                   </span>
                 </div>
@@ -518,7 +520,7 @@ export default function ProductDetail() {
                           {formatVariantSize(option)}
                         </span>
                         {optVariant?.price != null && (
-                          <span className={`mt-0.5 text-[11px] sm:text-xs ${isSelected ? 'font-bold text-gold-deep' : 'text-ink-muted'}`}>
+                          <span className={`mt-0.5 text-[0.75rem] sm:text-xs ${isSelected ? 'font-bold text-gold-deep' : 'text-ink-muted'}`}>
                             {formatINR(optVariant.price)}
                           </span>
                         )}
@@ -561,7 +563,7 @@ export default function ProductDetail() {
                 {isOutOfStock ? (
                   <span className="text-xs font-bold text-sale">Out of Stock</span>
                 ) : availableStock <= 5 ? (
-                  <span className="rounded-md bg-amber-50 border border-amber-200 px-2 py-0.5 text-[11px] font-bold text-amber-800">
+                  <span className="rounded-md bg-amber-50 border border-amber-200 px-2 py-0.5 text-[0.75rem] font-bold text-amber-800">
                     ⚠️ Only {availableStock} left in stock — order soon!
                   </span>
                 ) : (
@@ -667,7 +669,7 @@ export default function ProductDetail() {
         </div>
 
         {/* ── 2. Craftsmanship & Quality Standards Section ─────── */}
-        <section className="mt-10 sm:mt-14 border-t border-hairline/70 pt-8 sm:pt-10">
+        <section className="mt-section border-t border-hairline/70 pt-section-sm">
           <div className="text-center max-w-2xl mx-auto">
             <span className="text-xs font-bold uppercase tracking-[0.24em] text-gold-deep">
               The DreamzDecors Standard
@@ -704,7 +706,7 @@ export default function ProductDetail() {
         </section>
 
         {/* ── 3. Tabs: Specifications, Description, Packaging + Studio Standard Card ── */}
-        <section className="mt-10 sm:mt-14 border-t border-hairline/70 pt-8 sm:pt-10">
+        <section className="mt-section border-t border-hairline/70 pt-section-sm">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             
             {/* Left Column (8 cols): Tabs & In-depth Details */}
@@ -816,7 +818,7 @@ export default function ProductDetail() {
                   </div>
                   <div>
                     <h4 className="font-display text-sm font-bold text-ink">DreamzDecors Studio Seal</h4>
-                    <p className="text-[11px] text-ink-muted">Museum Archival Certification</p>
+                    <p className="text-[0.75rem] text-ink-muted">Museum Archival Certification</p>
                   </div>
                 </div>
 
@@ -839,7 +841,7 @@ export default function ProductDetail() {
                   <p className="font-semibold text-gold-deep flex items-center gap-1.5">
                     <FiHelpCircle size={14} /> Need Bespoke Framing or Custom Size?
                   </p>
-                  <p className="mt-1 text-[11px] leading-relaxed text-ink-soft">
+                  <p className="mt-1 text-[0.75rem] leading-relaxed text-ink-soft">
                     Our art advisory concierge can customize dimensions or frame finishes tailored to your interior space.
                   </p>
                   <Link
@@ -856,7 +858,7 @@ export default function ProductDetail() {
         </section>
 
         {/* ── 4. Frequently Asked Questions (2-Column Grid) ────── */}
-        <section className="mt-10 sm:mt-14 border-t border-hairline/70 pt-8 sm:pt-10">
+        <section className="mt-section border-t border-hairline/70 pt-section-sm">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             {/* Left Column (4 cols): Section Intro & Concierge Support Card */}
             <div className="lg:col-span-4 space-y-4">
@@ -874,7 +876,7 @@ export default function ProductDetail() {
 
               <div className="rounded-2xl border border-hairline/80 bg-bone-soft p-5 text-xs text-ink-soft space-y-3">
                 <p className="font-semibold text-ink">Have a custom question?</p>
-                <p className="text-[11px] leading-relaxed">
+                <p className="text-[0.75rem] leading-relaxed">
                   Our private art concierge is ready to assist with sizing advice, bulk gallery curation, or bespoke framing options.
                 </p>
                 <Link
@@ -918,13 +920,11 @@ export default function ProductDetail() {
         </section>
 
         {/* ── 5. Customer Reviews ──────────────────────────────── */}
-        <section className="mt-10 sm:mt-12 border-t border-hairline/70 pt-8 sm:pt-10">
-          <ProductReviews productId={product.id} rating={product.rating} reviews={product.reviews} />
-        </section>
+        <ProductReviews productId={product.id} />
 
         {/* ── 6. You May Also Like / Related Artworks ──────────── */}
         {(related.loading || relatedList.length > 0) && (
-          <section className="mt-10 sm:mt-12 border-t border-hairline/70 pt-8 sm:pt-10">
+          <section className="mt-10 sm:mt-12 border-t border-hairline/70 pt-section-sm">
             <SectionHeader
               eyebrow="Curated For You"
               title="More Masterpieces To Explore"

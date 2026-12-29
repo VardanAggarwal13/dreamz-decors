@@ -123,7 +123,7 @@ export default function NavMenuEditor({ value, onChange }) {
           return (
             <div key={i} className="rounded-xl border border-hairline/60 bg-bone p-4 transition hover:border-gold/30">
               <div className="mb-3 flex items-center justify-between">
-                <span className="grid h-6 w-6 place-items-center rounded-full bg-ink text-[11px] font-semibold text-bone">
+                <span className="grid h-6 w-6 place-items-center rounded-full bg-ink text-[0.75rem] font-semibold text-bone">
                   {i + 1}
                 </span>
                 <div className="flex items-center gap-1">

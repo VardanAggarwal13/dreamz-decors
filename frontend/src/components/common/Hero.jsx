@@ -8,7 +8,7 @@ import { normalizeHref } from '@/lib/utils';
 import { DESKTOP_QUERY, HERO_FALLBACK_IMAGE, heroDesktop, heroMobile } from '@/lib/imageSets';
 
 const ctaClass =
-  'h-auto min-h-12 flex-1 px-3 py-2 text-center text-[11px] leading-tight tracking-[0.08em] sm:h-14 sm:min-h-0 sm:flex-none sm:px-8 sm:py-0 sm:text-sm sm:tracking-[0.22em]';
+  'h-auto min-h-12 flex-1 px-3 py-2 text-center text-[0.75rem] leading-tight tracking-[0.08em] sm:h-14 sm:min-h-0 sm:flex-none sm:px-8 sm:py-0 sm:text-sm sm:tracking-[0.22em]';
 
 function subscribeToViewport(onChange) {
   const media = window.matchMedia(DESKTOP_QUERY);
@@ -33,7 +33,7 @@ export default function Hero() {
 
   return (
     <section className="border-b border-hairline/60 bg-bone overflow-hidden">
-      <div className="container-page py-7 sm:py-10 lg:py-12">
+      <div className="container-page py-section-sm">
         <div className="grid grid-cols-1 items-center gap-7 sm:gap-9 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
 
           {/* ── Left: Copy & Actions ───────────────────────── */}
@@ -60,12 +60,12 @@ export default function Hero() {
 
             {/* ── Mobile Hero Image Showcase (Shown on mobile screens < lg) ── */}
             <div className="mt-4 block lg:hidden">
-              <div className="relative aspect-[4/5] max-h-[420px] w-full overflow-hidden rounded-2xl border border-hairline/80 bg-bone-soft shadow-[0_10px_30px_rgba(22,22,22,0.08)]">
+              <div className="relative aspect-[4/5] max-h-[26.25rem] w-full overflow-hidden rounded-2xl border border-hairline/80 bg-bone-soft shadow-[0_10px_30px_rgba(22,22,22,0.08)]">
                 {!isDesktop && (
                   <img
                     {...heroMobile(hero.image)}
                     alt={hero.imageAlt || 'Framed canvas artwork displayed in a living room'}
-                    fetchPriority="high"
+                    fetchpriority="high"
                     decoding="async"
                     onError={(e) => {
                       if (e.currentTarget.src !== HERO_FALLBACK_IMAGE) {
@@ -83,7 +83,7 @@ export default function Hero() {
                     className="absolute bottom-3 left-3 flex items-center gap-2 rounded-full border border-white/20 bg-black/25 px-3 py-1.5 backdrop-blur-md shadow-sm"
                   >
                     <span className="flex h-2 w-2 rounded-full bg-gold" style={{ boxShadow: '0 0 6px rgba(197,158,89,0.9)' }} />
-                    <span className="text-[9px] sm:text-[10px] uppercase font-bold tracking-[0.2em] text-white/95">{hero.badge}</span>
+                    <span className="text-[0.6875rem] sm:text-[0.6875rem] uppercase font-bold tracking-[0.2em] text-white/95">{hero.badge}</span>
                   </div>
                 )}
               </div>
@@ -108,7 +108,7 @@ export default function Hero() {
               {stats.map(({ value, label }, i) => (
                 <div key={`${label}-${i}`} className="flex flex-col items-center gap-1 text-center">
                   <span className="font-display text-lg sm:text-2xl font-bold leading-none text-gold-deep">{value}</span>
-                  <span className="text-[9px] uppercase tracking-[0.16em] text-ink-muted sm:text-[10px] sm:tracking-[0.24em]">
+                  <span className="text-[0.6875rem] uppercase tracking-[0.16em] text-ink-muted sm:text-[0.6875rem] sm:tracking-[0.24em]">
                     {label}
                   </span>
                 </div>
@@ -118,12 +118,12 @@ export default function Hero() {
 
           {/* ── Right: Desktop Hero Image Showcase (Shown on lg+) ── */}
           <div className="hidden lg:block">
-            <div className="relative aspect-[4/5] w-full max-h-[560px] overflow-hidden rounded-3xl border border-hairline/70 bg-bone-soft shadow-[0_14px_40px_rgba(22,22,22,0.08)] group">
+            <div className="relative aspect-[4/5] w-full max-h-[35rem] overflow-hidden rounded-3xl border border-hairline/70 bg-bone-soft shadow-[0_14px_40px_rgba(22,22,22,0.08)] group">
               {isDesktop && (
                 <img
                   {...heroDesktop(hero.image)}
                   alt={hero.imageAlt || 'Framed canvas artwork displayed in a living room'}
-                  fetchPriority="high"
+                  fetchpriority="high"
                   decoding="async"
                   onError={(e) => {
                     if (e.currentTarget.src !== HERO_FALLBACK_IMAGE) {
@@ -142,7 +142,7 @@ export default function Hero() {
                   style={{ boxShadow: '0 6px 20px rgba(0,0,0,0.2)' }}
                 >
                   <span className="flex h-2 w-2 rounded-full bg-gold" style={{ boxShadow: '0 0 8px rgba(197,158,89,0.9)' }} />
-                  <span className="text-[10px] uppercase font-bold tracking-[0.24em] text-white/95">{hero.badge}</span>
+                  <span className="text-[0.6875rem] uppercase font-bold tracking-[0.24em] text-white/95">{hero.badge}</span>
                 </div>
               )}
             </div>

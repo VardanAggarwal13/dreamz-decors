@@ -36,7 +36,7 @@ export function mailFrom() {
     if (process.env.MAIL_FROM && !process.env.MAIL_FROM.includes('gmail.com')) {
       return process.env.MAIL_FROM;
     }
-    return 'DreamzDecor <onboarding@resend.dev>';
+    return 'DreamzDecor <noreply@dreamdecords.com>';
   }
   return process.env.MAIL_FROM || process.env.SMTP_USER || 'DreamzDecor <dreamzdecor30@gmail.com>';
 }
@@ -84,7 +84,9 @@ function getTransporter() {
  * Supports both Resend HTTPS API (Port 443 - unblocked on cloud hosts like Render)
  * and standard SMTP (Nodemailer). Never throws.
  */
-export async function sendEmail({ to, subject, html, text, replyTo }, retryCount = 0) {
+export async function sendEmail({ to, subject, html, text, replyTo: replyToArg }, retryCount = 0) {
+  // noreply@ has no inbox, so a customer's reply goes to the shop's.
+  const replyTo = replyToArg || process.env.MAIL_REPLY_TO || 'dreamzdecor30@gmail.com';
   if (!isValidRecipient(to)) {
     console.warn(`✦ [email] Skipping unroutable/invalid email address: "${to}"`);
     return false;

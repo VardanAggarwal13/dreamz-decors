@@ -26,7 +26,7 @@ function TestimonialCard({ item }) {
     >
       <div className="flex items-center justify-between gap-2">
         <StarRow />
-        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10.5px] font-medium text-emerald-700">
+        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[0.75rem] font-medium text-emerald-700">
           <svg className="h-3 w-3" viewBox="0 0 20 20" fill="currentColor">
             <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
           </svg>
@@ -45,7 +45,7 @@ function TestimonialCard({ item }) {
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-medium text-ink">{item.author}</p>
           {item.role && (
-            <p className="mt-0.5 truncate text-[11px] text-ink-muted">{item.role}</p>
+            <p className="mt-0.5 truncate text-[0.75rem] text-ink-muted">{item.role}</p>
           )}
         </div>
       </div>
@@ -193,7 +193,7 @@ export default function TestimonialGrid({ items = [] }) {
 
       {/* Controls */}
       {rawTotal > 1 && (
-        <div className="mt-5 sm:mt-6 flex items-center justify-center gap-3 sm:gap-4">
+        <div className="mt-5 sm:mt-6 flex items-center justify-center gap-2 sm:gap-4">
           <button
             aria-label="Previous review"
             onClick={() => { prev(); resetTimer(); }}
@@ -202,7 +202,7 @@ export default function TestimonialGrid({ items = [] }) {
             <FiChevronLeft size={15} />
           </button>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center sm:gap-1.5">
             {items.map((_, i) => (
               <button
                 key={i}

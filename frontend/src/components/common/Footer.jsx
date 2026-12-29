@@ -70,9 +70,9 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-ink/8 bg-bone/85 text-ink">
-      <div className="container-page py-8 sm:py-10">
-        <div className="grid gap-10 lg:grid-cols-[1.1fr_1.6fr_1fr] lg:gap-12">
-          <div className="text-center sm:text-left lg:-mt-2">
+      <div className="container-page py-section-sm">
+        <div className="grid gap-6 lg:grid-cols-[1.1fr_1.6fr_1fr] lg:gap-12">
+          <div className="text-center sm:text-left">
             <Link to="/" aria-label="Dreamz Decor home" className="inline-block">
               <Logo variant="horizontal" className="mx-auto h-12 w-auto sm:mx-0" />
             </Link>
@@ -81,12 +81,12 @@ export default function Footer() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-8 text-center sm:grid-cols-3 sm:text-left">
+          <div className="grid grid-cols-3 gap-3 text-center sm:gap-8 sm:text-left">
             {navColumns.map((column) => (
               <div key={column.title}>
-                <h4 className="text-[11px] font-semibold uppercase tracking-[0.25em] text-ink">{column.title}</h4>
+                <h4 className="text-[0.75rem] font-semibold uppercase tracking-[0.25em] text-ink">{column.title}</h4>
                 <span className="mx-auto mt-2 block h-px w-8 bg-gold sm:mx-0" />
-                <ul className="mt-4 space-y-3 text-sm text-ink-soft">
+                <ul className="mt-2 space-y-1 text-sm text-ink-soft">
                   {column.links.map(([label, href]) => (
                     <li key={label}>
                       <Link to={href} className="inline-block py-1 transition hover:text-accent">
@@ -99,10 +99,10 @@ export default function Footer() {
             ))}
           </div>
 
-          <div className="border-t border-hairline pt-8 text-center sm:text-left lg:border-t-0 lg:pt-0">
-            <h4 className="text-[11px] font-semibold uppercase tracking-[0.25em] text-ink">Support</h4>
+          <div className="border-t border-hairline pt-5 text-center sm:text-left lg:border-t-0 lg:pt-0">
+            <h4 className="text-[0.75rem] font-semibold uppercase tracking-[0.25em] text-ink">Support</h4>
             <span className="mx-auto mt-2 block h-px w-8 bg-gold sm:mx-0" />
-            <ul className="mt-4 space-y-4 text-sm text-ink-soft">
+            <ul className="mt-3 space-y-2 text-sm text-ink-soft">
               <li className="flex justify-center gap-3 sm:justify-start">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                 <a href={`mailto:${footerEmail}`} className="hover:text-accent">{footerEmail}</a>
@@ -118,7 +118,7 @@ export default function Footer() {
                 </li>
               )}
             </ul>
-            <div className="mt-6 flex flex-wrap justify-center gap-3 text-ink-soft sm:justify-start">
+            <div className="mt-4 flex flex-wrap justify-center gap-3 text-ink-soft sm:justify-start">
               {socialToShow.map(({ key, Icon }) => (
                 <a
                   key={key}
@@ -135,7 +135,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-hairline pt-5 text-center text-xs text-ink-muted lg:flex-row lg:text-left">
+        <div className="mt-5 flex flex-col items-center justify-between gap-3 border-t border-hairline pt-4 text-center text-xs text-ink-muted lg:flex-row lg:text-left">
           <p className="shrink-0">
             &copy; {new Date().getFullYear()} {brand?.name || 'Dreamz Decor'}. Proudly made in India.
           </p>

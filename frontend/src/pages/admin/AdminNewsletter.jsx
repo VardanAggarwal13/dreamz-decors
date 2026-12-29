@@ -12,7 +12,7 @@ const fmtDate = (iso) =>
 
 const StatusBadge = ({ status }) => (
   <span
-    className={`inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${
+    className={`inline-block rounded-full px-2 py-0.5 text-[0.6875rem] font-semibold uppercase tracking-wide ${
       status === 'subscribed' ? 'bg-gold/15 text-gold-deep' : 'bg-bone-muted text-ink-muted'
     }`}
   >
@@ -141,7 +141,7 @@ export default function AdminNewsletter() {
           { label: 'Total', value: stats.total },
         ].map((s) => (
           <div key={s.label} className="rounded-xl border border-hairline/60 bg-bone px-2 py-2.5 sm:px-3">
-            <span className="block text-[9px] font-medium uppercase leading-tight tracking-normal text-ink-muted sm:text-[10px] sm:tracking-[0.16em]">
+            <span className="block text-[0.6875rem] font-medium uppercase leading-tight tracking-normal text-ink-muted sm:text-[0.6875rem] sm:tracking-[0.16em]">
               {s.label}
             </span>
             <span className="mt-1 block text-base font-semibold text-ink sm:text-sm">{s.value}</span>
@@ -196,9 +196,9 @@ export default function AdminNewsletter() {
 
       {/* Desktop: table */}
       <div className="mt-4 hidden overflow-x-auto rounded-2xl border border-hairline/60 bg-bone lg:block">
-        <table className="w-full min-w-[640px] text-sm">
+        <table className="w-full min-w-[40rem] text-sm">
           <thead>
-            <tr className="border-b border-hairline/60 text-left text-[11px] uppercase tracking-wide text-ink-muted">
+            <tr className="border-b border-hairline/60 text-left text-[0.75rem] uppercase tracking-wide text-ink-muted">
               <th className="px-4 py-3 font-medium">Actions</th>
               <th className="px-4 py-3 font-medium">Email</th>
               <th className="px-4 py-3 font-medium">Status</th>
@@ -332,7 +332,7 @@ export default function AdminNewsletter() {
                 sandbox=""
               />
             </div>
-            <p className="mt-2 shrink-0 text-center text-[11px] text-ink-muted">Exactly what subscribers receive.</p>
+            <p className="mt-2 shrink-0 text-center text-[0.75rem] text-ink-muted">Exactly what subscribers receive.</p>
           </div>
         </div>
       </Modal>

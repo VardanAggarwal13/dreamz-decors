@@ -70,7 +70,7 @@ export function normalizeProduct(p) {
     price: p.price,
     mrp: p.mrp,
     badge: p.badge,
-    rating: p.rating ?? 4.8,
+    rating: p.rating ?? 0,
     reviews: p.reviewsCount ?? p.reviews ?? 0,
     image,
     hover,
@@ -104,3 +104,6 @@ export function normalizeHref(href) {
   }
   return href;
 }
+
+/** "36×48" · Antique Frame" for a cart or order line; empty when it has neither. */
+export const optionsText = (options) => [options?.size, options?.frame].filter(Boolean).join(' · ');

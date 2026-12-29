@@ -2,7 +2,7 @@ import asyncHandler from 'express-async-handler';
 import mongoose from 'mongoose';
 import User from '../models/User.js';
 
-const PRODUCT_SELECT = 'title slug description price mrp badge images rating reviewsCount stock category';
+const PRODUCT_SELECT = 'title slug description price mrp badge images rating reviewsCount stock category variants';
 
 const validId = (id) => mongoose.isValidObjectId(id);
 

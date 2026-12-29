@@ -137,7 +137,7 @@ export default function Shop() {
           <div className="scrollbar-hide -mx-4 flex items-center gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
             <button
               onClick={() => setCategory(null)}
-              className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] transition ${
+              className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-1 text-[0.75rem] font-semibold uppercase tracking-[0.16em] transition ${
                 !category
                   ? 'bg-gold text-ink'
                   : 'border border-hairline text-ink-soft hover:border-gold/60 hover:text-ink'
@@ -149,7 +149,7 @@ export default function Shop() {
               <button
                 key={cat.slug}
                 onClick={() => setCategory(cat.slug)}
-                className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] transition ${
+                className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-1 text-[0.75rem] font-semibold uppercase tracking-[0.16em] transition ${
                   category === cat.slug
                     ? 'bg-gold text-ink'
                     : 'border border-hairline text-ink-soft hover:border-gold/60 hover:text-ink'
@@ -163,9 +163,10 @@ export default function Shop() {
           {/* Sort dropdown — full-width on mobile so it never crowds the pills */}
           <div className="relative w-full shrink-0 sm:w-auto">
             <select
+              aria-label="Sort products"
               value={sort}
               onChange={(e) => setSort(e.target.value)}
-              className="w-full appearance-none cursor-pointer rounded-full border border-hairline bg-bone py-1.5 pl-3.5 pr-7 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-soft transition focus:border-gold focus:outline-none sm:w-auto"
+              className="w-full appearance-none cursor-pointer rounded-full border border-hairline bg-bone py-1.5 pl-3.5 pr-7 text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-ink-soft transition focus:border-gold focus:outline-none sm:w-auto"
             >
               {sortOptions.map((opt) => (
                 <option key={opt.value} value={opt.value}>{opt.label}</option>
@@ -180,11 +181,11 @@ export default function Shop() {
       </div>
 
       {/* ── 3. Grid ───────────────────────────────────────────── */}
-      <div className="container-page py-6 sm:py-8 lg:py-10">
+      <div className="container-page py-section-sm">
         {gridLoading ? (
           <ProductGridSkeleton columns={4} count={PAGE_SIZE} />
         ) : error ? (
-          <div className="flex flex-col items-center justify-center py-16 text-center">
+          <div className="flex flex-col items-center justify-center py-section-lg text-center">
             <p className="text-base font-medium text-ink">Could not load products</p>
             <p className="mt-1 text-sm text-ink-muted">Please check your connection and try again.</p>
             <button
@@ -241,8 +242,8 @@ export default function Shop() {
             )}
           </>
         ) : (
-          <div className="py-24 text-center text-sm text-ink-muted">
-            No products in this collection yet — check back soon.
+          <div className="py-section-lg text-center text-sm text-ink-muted">
+            {search ? `Nothing matched “${search}”. Try a shorter or different word.` : 'No products in this collection yet — check back soon.'}
           </div>
         )}
 

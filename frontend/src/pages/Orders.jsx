@@ -196,7 +196,7 @@ export default function Orders() {
             </Button>
           </div>
         ) : orders.length === 0 ? (
-          <div className="rounded-2xl border border-hairline/60 bg-bone px-6 py-16 text-center shadow-2xs">
+          <div className="rounded-2xl border border-hairline/60 bg-bone px-6 py-section-lg text-center shadow-2xs">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-hairline bg-bone-muted/60 text-ink-muted">
               <FiShoppingBag size={24} />
             </div>
@@ -242,19 +242,19 @@ export default function Orders() {
                   <header className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline/60 bg-bone-muted/40 px-5 py-3.5 text-xs text-ink-soft">
                     <div className="flex flex-wrap items-center gap-x-6 gap-y-1.5">
                       <div>
-                        <span className="text-[10px] font-medium uppercase tracking-wider text-ink-muted">
+                        <span className="text-[0.6875rem] font-medium uppercase tracking-wider text-ink-muted">
                           Placed On
                         </span>
                         <p className="font-medium text-ink">{fmtDate(order.createdAt)}</p>
                       </div>
                       <div>
-                        <span className="text-[10px] font-medium uppercase tracking-wider text-ink-muted">
+                        <span className="text-[0.6875rem] font-medium uppercase tracking-wider text-ink-muted">
                           Order ID
                         </span>
                         <p className="font-mono font-semibold text-ink">{shortId(order._id)}</p>
                       </div>
                       <div>
-                        <span className="text-[10px] font-medium uppercase tracking-wider text-ink-muted">
+                        <span className="text-[0.6875rem] font-medium uppercase tracking-wider text-ink-muted">
                           Total Amount
                         </span>
                         <p className="font-semibold text-ink">{formatINR(order.total)}</p>

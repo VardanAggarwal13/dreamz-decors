@@ -1,10 +1,11 @@
 import express from 'express';
 import Review from '../models/Review.js';
+import { cached } from '../middleware/responseCache.js';
 
 const router = express.Router();
 
 // GET /api/reviews  — public, returns featured reviews ordered by `order`
-router.get('/', async (req, res, next) => {
+router.get('/', cached, async (req, res, next) => {
   try {
     const reviews = await Review.find({ featured: true })
       .sort({ order: 1, createdAt: 1 })

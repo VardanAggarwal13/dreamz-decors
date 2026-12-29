@@ -75,7 +75,7 @@ export default function MediaImage({
         <div className="mt-2.5 max-w-[85%] text-xs font-semibold uppercase tracking-[0.2em] text-ink/70">
           {fallbackInitials(label || alt || 'DreamzDecors')}
         </div>
-        <div className="mt-0.5 text-[10px] uppercase tracking-[0.24em] text-ink-muted">
+        <div className="mt-0.5 text-[0.6875rem] uppercase tracking-[0.24em] text-ink-muted">
           Curated Art
         </div>
       </div>
@@ -94,7 +94,8 @@ export default function MediaImage({
         sizes={effectiveSizes}
         alt={alt || label || 'DreamzDecors Art'}
         loading={priority ? 'eager' : 'lazy'}
-        fetchPriority={priority ? 'high' : 'auto'}
+        // Lower case: React 18.2 does not know the camelCase name.
+        fetchpriority={priority ? 'high' : 'auto'}
         decoding="async"
         onLoad={() => setLoaded(true)}
         onError={() => setFailed(true)}

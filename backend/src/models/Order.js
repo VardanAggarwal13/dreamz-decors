@@ -142,9 +142,8 @@ orderSchema.index({ 'payment.razorpayOrderId': 1 }, { unique: true, sparse: true
 orderSchema.index({ 'payment.razorpayPaymentId': 1 }, { unique: true, sparse: true });
 
 // Keep the legacy `status` field consistent with orderStatus on every save.
-orderSchema.pre('save', function syncLegacyStatus(next) {
+orderSchema.pre('save', function syncLegacyStatus() {
   this.status = legacyStatusFor(this.orderStatus);
-  next();
 });
 
 export default mongoose.model('Order', orderSchema);

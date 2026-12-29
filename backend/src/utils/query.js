@@ -66,3 +66,6 @@ export const paginationPresets = {
   product: { defaultLimit: DEFAULT_LIMIT, maxLimit: MAX_LIMIT },
   order: { defaultLimit: DEFAULT_ORDER_LIMIT, maxLimit: MAX_ORDER_LIMIT },
 };
+
+// Public catalogue responses: repeat visits within a minute skip the server.
+export const PUBLIC_CACHE = 'public, max-age=60, stale-while-revalidate=60';

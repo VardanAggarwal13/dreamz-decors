@@ -10,6 +10,12 @@ export default {
       },
     },
     extend: {
+      // Vertical rhythm that grows with the screen instead of jumping at breakpoints
+      spacing: {
+        'section-sm': 'clamp(1rem, 0.5rem + 1vw, 1.5rem)',
+        section: 'clamp(1.5rem, 0.75rem + 1.5vw, 2.25rem)',
+        'section-lg': 'clamp(2rem, 1rem + 2.5vw, 3rem)',
+      },
       fontFamily: {
         sans: ['Inter', 'ui-sans-serif', 'system-ui'],
         display: ['"Playfair Display"', 'serif'],

@@ -121,7 +121,7 @@ export default function AccountProfile() {
             <Button type="submit" variant="primary" size="lg" disabled={savingPw} className="mt-6 w-full">
               {savingPw ? 'Updating…' : 'Change password'}
             </Button>
-            <p className="mt-3 text-[11px] leading-5 text-ink-muted">If you signed up with Google, you don’t have a password to change.</p>
+            <p className="mt-3 text-[0.75rem] leading-5 text-ink-muted">If you signed up with Google, you don’t have a password to change.</p>
           </form>
         </div>
     </div>
@@ -131,7 +131,7 @@ export default function AccountProfile() {
 function Field({ label, children }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.18em] text-ink-muted">{label}</span>
+      <span className="mb-1.5 block text-[0.75rem] font-medium uppercase tracking-[0.18em] text-ink-muted">{label}</span>
       {children}
     </label>
   );

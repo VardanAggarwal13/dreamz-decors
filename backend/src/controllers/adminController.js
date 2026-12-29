@@ -196,7 +196,8 @@ export const listCustomers = asyncHandler(async (req, res) => {
   const ids = users.map((u) => u._id);
   const orderAgg = await Order.aggregate([
     { $match: { user: { $in: ids } } },
-    { $group: { _id: '$user', orders: { $sum: 1 }, spend: { $sum: '$total' } } },
+    // Unpaid and cancelled orders count as orders, not as money spent.
+    { $group: { _id: '$user', orders: { $sum: 1 }, spend: { $sum: { $cond: [{ $in: ['$status', PAID_STATUSES] }, '$total', 0] } } } },
   ]);
   const byUser = new Map(orderAgg.map((o) => [String(o._id), o]));
 
@@ -216,7 +217,7 @@ export const updateUserRole = asyncHandler(async (req, res) => {
     res.status(400);
     throw new Error('Invalid role');
   }
-  const user = await User.findByIdAndUpdate(req.params.id, { role }, { new: true }).select('name email role');
+  const user = await User.findByIdAndUpdate(req.params.id, { role }, { returnDocument: 'after' }).select('name email role');
   if (!user) {
     res.status(404);
     throw new Error('User not found');

@@ -120,9 +120,9 @@ function PaymentsTab() {
       ) : (
         <>
           <div className="mt-6 overflow-x-auto rounded-2xl border border-hairline/60 bg-bone">
-            <table className="w-full min-w-[860px] text-sm">
+            <table className="w-full min-w-[53.75rem] text-sm">
               <thead>
-                <tr className="border-b border-hairline/60 text-left text-[11px] uppercase tracking-wide text-ink-muted">
+                <tr className="border-b border-hairline/60 text-left text-[0.75rem] uppercase tracking-wide text-ink-muted">
                   <th className="px-4 py-3 font-medium">Date</th>
                   <th className="px-4 py-3 font-medium">Order</th>
                   <th className="px-4 py-3 font-medium">Customer</th>
@@ -229,9 +229,9 @@ function WebhooksTab() {
       ) : (
         <>
           <div className="mt-6 overflow-x-auto rounded-2xl border border-hairline/60 bg-bone">
-            <table className="w-full min-w-[760px] text-sm">
+            <table className="w-full min-w-[47.5rem] text-sm">
               <thead>
-                <tr className="border-b border-hairline/60 text-left text-[11px] uppercase tracking-wide text-ink-muted">
+                <tr className="border-b border-hairline/60 text-left text-[0.75rem] uppercase tracking-wide text-ink-muted">
                   <th className="px-4 py-3 font-medium">Received</th>
                   <th className="px-4 py-3 font-medium">Event</th>
                   <th className="px-4 py-3 font-medium">Event ID</th>
@@ -247,10 +247,10 @@ function WebhooksTab() {
                     <td className="px-4 py-3"><span className="break-all font-mono text-xs text-ink-soft">{e.eventId}</span></td>
                     <td className="px-4 py-3 text-ink-soft">{e.order ? shortId(e.order) : '—'}</td>
                     <td className="px-4 py-3">
-                      <span className={`inline-flex items-center rounded-full border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] ${WEBHOOK_TONE[e.status] || WEBHOOK_TONE.processing}`}>
+                      <span className={`inline-flex items-center rounded-full border px-2.5 py-1 text-[0.6875rem] font-semibold uppercase tracking-[0.16em] ${WEBHOOK_TONE[e.status] || WEBHOOK_TONE.processing}`}>
                         {e.status}
                       </span>
-                      {e.error && <span className="mt-1 block max-w-[220px] truncate text-xs text-sale" title={e.error}>{e.error}</span>}
+                      {e.error && <span className="mt-1 block max-w-[13.75rem] truncate text-xs text-sale" title={e.error}>{e.error}</span>}
                     </td>
                   </tr>
                 ))}
@@ -275,7 +275,7 @@ function WebhooksTab() {
 function Stat({ Icon, label, value, tone }) {
   return (
     <div className="rounded-2xl border border-hairline/60 bg-bone p-4">
-      <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-ink-muted">
+      <div className="flex items-center gap-2 text-[0.75rem] font-medium uppercase tracking-[0.16em] text-ink-muted">
         <Icon size={14} className={tone} /> {label}
       </div>
       <p className="mt-2 font-display text-xl text-ink sm:text-2xl">{value}</p>

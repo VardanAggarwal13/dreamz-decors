@@ -21,7 +21,7 @@ export default function AnnouncementBar() {
       <div className="flex w-max animate-marquee whitespace-nowrap group-hover:[animation-play-state:paused]">
         {items.map((item, index) => (
           <span key={index} className="inline-flex shrink-0 items-center">
-            <span className="text-[10px] uppercase tracking-[0.28em] text-ink-muted">{item}</span>
+            <span className="text-[0.6875rem] uppercase tracking-[0.28em] text-ink-muted">{item}</span>
             <Dot />
           </span>
         ))}

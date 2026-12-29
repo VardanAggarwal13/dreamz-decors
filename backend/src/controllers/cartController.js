@@ -2,12 +2,13 @@ import asyncHandler from 'express-async-handler';
 import Cart from '../models/Cart.js';
 import Product from '../models/Product.js';
 import { createOptionsFingerprint } from '../utils/query.js';
-import { resolveLine } from '../services/catalogService.js';
+import { resolveLine, needsSize } from '../services/catalogService.js';
 
 const populateCart = (cart) =>
   cart.populate({
     path: 'items.product',
-    select: 'title slug price mrp images stock isActive variants frameOptions',
+    select: 'title slug description category price mrp images stock isActive variants frameOptions',
+    populate: { path: 'category', select: 'title slug' },
   });
 
 // Each line carries the price and stock of its chosen size/frame, so the client
@@ -19,7 +20,7 @@ const present = async (cart) => {
     if (!item.product) return item;
     const line = resolveLine(item.product, item.options);
     const { variants, frameOptions, ...product } = item.product;
-    return { ...item, product, unitPrice: line?.price ?? product.price, stock: line?.stock ?? 0 };
+    return { ...item, product, unitPrice: line?.price ?? product.price, stock: line?.stock ?? 0, needsSize: needsSize(item.product, item.options) };
   });
   return data;
 };

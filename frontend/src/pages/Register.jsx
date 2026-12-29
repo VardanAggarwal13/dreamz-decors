@@ -13,7 +13,7 @@ import { useAuthStore } from '@/store/authStore';
 
 function FieldLabel({ children }) {
   return (
-    <label className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.2em] text-ink-muted">
+    <label className="mb-1.5 block text-[0.75rem] font-medium uppercase tracking-[0.2em] text-ink-muted">
       {children}
     </label>
   );
@@ -160,7 +160,7 @@ export default function Register() {
         </p>
 
         {/* Legal */}
-        <p className="mt-5 text-center text-[11px] leading-5 text-ink-muted">
+        <p className="mt-5 text-center text-[0.75rem] leading-5 text-ink-muted">
           By creating an account you agree to our{' '}
           <Link to="/terms" className="underline hover:text-ink-soft">Terms</Link>
           {' '}and{' '}

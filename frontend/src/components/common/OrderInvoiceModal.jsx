@@ -325,7 +325,7 @@ export default function OrderInvoiceModal({ open, onClose, order }) {
         <div className="no-print flex shrink-0 items-center justify-between border-b border-gray-200 bg-gray-50 px-5 py-3.5">
           <div className="flex items-center gap-2">
             <span className="font-semibold text-gray-900 text-sm">Invoice Preview</span>
-            <span className="rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-semibold px-2 py-0.5 tracking-wider uppercase">
+            <span className="rounded-full bg-emerald-100 text-emerald-800 text-[0.6875rem] font-semibold px-2 py-0.5 tracking-wider uppercase">
               Delivered
             </span>
           </div>
@@ -355,7 +355,7 @@ export default function OrderInvoiceModal({ open, onClose, order }) {
           <div
             ref={printRef}
             id="standard-tax-invoice"
-            className="invoice-paper mx-auto w-full max-w-[800px] bg-white p-6 sm:p-10 shadow-sm border border-gray-200 text-gray-900 font-sans text-xs leading-normal"
+            className="invoice-paper mx-auto w-full max-w-[50rem] bg-white p-6 sm:p-10 shadow-sm border border-gray-200 text-gray-900 font-sans text-xs leading-normal"
           >
             {/* Header: Company & Invoice Title */}
             <div className="flex flex-col sm:flex-row justify-between items-start gap-4 border-b-2 border-gray-900 pb-5">
@@ -363,10 +363,10 @@ export default function OrderInvoiceModal({ open, onClose, order }) {
                 <h1 className="font-serif text-2xl font-bold tracking-wider text-gray-950 uppercase">
                   DREAMZ DECOR
                 </h1>
-                <p className="text-[11px] font-medium tracking-widest text-amber-700 uppercase mt-0.5">
+                <p className="text-[0.75rem] font-medium tracking-widest text-amber-700 uppercase mt-0.5">
                   Luxury Handcrafted Canvas Art Studio
                 </p>
-                <div className="mt-2 text-[11px] text-gray-600 leading-relaxed">
+                <div className="mt-2 text-[0.75rem] text-gray-600 leading-relaxed">
                   <p>Grand Trunk Road, Baba Phoola Singh</p>
                   <p>Amritsar, Punjab – 143001, India</p>
                   <p>Email: dreamzdecor30@gmail.com · Phone: +91 82848 65051</p>
@@ -377,10 +377,10 @@ export default function OrderInvoiceModal({ open, onClose, order }) {
                 <div className="inline-block bg-gray-950 text-white px-4 py-1.5 font-bold text-xs uppercase tracking-widest rounded-xs">
                   INVOICE
                 </div>
-                <p className="text-[10px] text-gray-500 mt-1 uppercase tracking-wider">
+                <p className="text-[0.6875rem] text-gray-500 mt-1 uppercase tracking-wider">
                   Customer Receipt
                 </p>
-                <div className="mt-2 space-y-1 text-[11px]">
+                <div className="mt-2 space-y-1 text-[0.75rem]">
                   <p>
                     <span className="text-gray-500">Invoice No:</span>{' '}
                     <strong className="font-mono font-semibold">{invoiceNo}</strong>
@@ -403,7 +403,7 @@ export default function OrderInvoiceModal({ open, onClose, order }) {
             {/* Billed To & Shipped To Grid */}
             <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4 border-b border-gray-200 pb-5">
               <div className="bg-gray-50/70 p-3.5 rounded-lg border border-gray-100">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-gray-500">
+                <p className="text-[0.6875rem] font-bold uppercase tracking-wider text-gray-500">
                   Billed To / Customer
                 </p>
                 <p className="font-semibold text-gray-950 mt-1 text-sm">
@@ -414,7 +414,7 @@ export default function OrderInvoiceModal({ open, onClose, order }) {
               </div>
 
               <div className="bg-gray-50/70 p-3.5 rounded-lg border border-gray-100">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-gray-500">
+                <p className="text-[0.6875rem] font-bold uppercase tracking-wider text-gray-500">
                   Delivery Destination
                 </p>
                 <div className="mt-1 text-gray-700 leading-snug">
@@ -428,9 +428,9 @@ export default function OrderInvoiceModal({ open, onClose, order }) {
 
             {/* Itemized Table (Clean retail invoice: no GST/tax columns) */}
             <div className="mt-5 overflow-x-auto">
-              <table className="w-full text-left border-collapse border border-gray-200 text-[11px]">
+              <table className="w-full text-left border-collapse border border-gray-200 text-[0.75rem]">
                 <thead>
-                  <tr className="bg-gray-100 text-gray-700 uppercase font-semibold text-[10px] border-b border-gray-200">
+                  <tr className="bg-gray-100 text-gray-700 uppercase font-semibold text-[0.6875rem] border-b border-gray-200">
                     <th className="py-2.5 px-3 border-r border-gray-200 w-10 text-center">#</th>
                     <th className="py-2.5 px-3 border-r border-gray-200">Description of Artwork &amp; Finish</th>
                     <th className="py-2.5 px-3 border-r border-gray-200 text-center w-16">Qty</th>
@@ -453,11 +453,11 @@ export default function OrderInvoiceModal({ open, onClose, order }) {
                         <td className="py-3 px-3 border-r border-gray-200">
                           <p className="font-semibold text-gray-900">{it.title || 'Handcrafted Canvas Artwork'}</p>
                           {optionParts.length > 0 && (
-                            <p className="text-[10px] text-gray-600 mt-0.5">
+                            <p className="text-[0.6875rem] text-gray-600 mt-0.5">
                               {optionParts.join(' · ')}
                             </p>
                           )}
-                          <p className="text-[9px] text-gray-400 mt-0.5 italic">
+                          <p className="text-[0.6875rem] text-gray-400 mt-0.5 italic">
                             Museum-Grade 380 GSM Cotton Canvas · Price includes all taxes
                           </p>
                         </td>
@@ -480,7 +480,7 @@ export default function OrderInvoiceModal({ open, onClose, order }) {
             {/* Calculations & Summary Section */}
             <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
               {/* Payment & Delivery Status */}
-              <div className="border border-gray-200 rounded-lg p-3.5 bg-gray-50 text-[11px] space-y-2">
+              <div className="border border-gray-200 rounded-lg p-3.5 bg-gray-50 text-[0.75rem] space-y-2">
                 <div className="flex items-center gap-1.5 text-emerald-800 font-bold text-xs uppercase tracking-wide">
                   <FiCheckCircle size={14} className="text-emerald-600" />
                   <span>Order Successfully Delivered</span>
@@ -495,17 +495,17 @@ export default function OrderInvoiceModal({ open, onClose, order }) {
                   </p>
                 )}
                 {order.payment?.razorpayPaymentId && (
-                  <p className="text-gray-600 font-mono text-[10px]">
+                  <p className="text-gray-600 font-mono text-[0.6875rem]">
                     <strong>Txn Ref:</strong> {order.payment.razorpayPaymentId}
                   </p>
                 )}
-                <p className="text-[10px] text-gray-500 pt-1 border-t border-gray-200 leading-normal">
+                <p className="text-[0.6875rem] text-gray-500 pt-1 border-t border-gray-200 leading-normal">
                   All DreamzDecor orders are backed by our 100% Free Doorstep Replacement Guarantee for transit damages.
                 </p>
               </div>
 
               {/* Financial Totals */}
-              <div className="text-[11px] space-y-1.5">
+              <div className="text-[0.75rem] space-y-1.5">
                 <div className="flex justify-between py-1 border-b border-gray-100 text-gray-600">
                   <span>Subtotal ({items.length} {items.length === 1 ? 'item' : 'items'}):</span>
                   <span className="font-mono font-medium text-gray-900">
@@ -535,14 +535,14 @@ export default function OrderInvoiceModal({ open, onClose, order }) {
                   <span className="font-mono text-base">{formatINR(totalAmount)}</span>
                 </div>
 
-                <p className="text-[10px] text-gray-600 italic text-right pt-0.5">
+                <p className="text-[0.6875rem] text-gray-600 italic text-right pt-0.5">
                   {numberToWordsINR(totalAmount)}
                 </p>
               </div>
             </div>
 
             {/* Signatory & Terms */}
-            <div className="mt-8 border-t border-gray-300 pt-5 flex flex-col sm:flex-row justify-between items-end gap-4 text-[10px] text-gray-500">
+            <div className="mt-8 border-t border-gray-300 pt-5 flex flex-col sm:flex-row justify-between items-end gap-4 text-[0.6875rem] text-gray-500">
               <div className="max-w-md space-y-1">
                 <p className="font-bold text-gray-700 uppercase tracking-wider">Terms &amp; Conditions:</p>
                 <p>1. All product prices are inclusive of all taxes.</p>
@@ -554,7 +554,7 @@ export default function OrderInvoiceModal({ open, onClose, order }) {
                 <p className="text-gray-700 font-semibold uppercase tracking-wider">For DREAMZ DECOR</p>
                 <div className="my-2 border-b border-gray-400 w-36 ml-auto" />
                 <p className="font-serif italic text-gray-900 text-sm font-bold">Dreamz Decor</p>
-                <p className="text-[9px] uppercase tracking-wider text-gray-600">Authorized Signatory</p>
+                <p className="text-[0.6875rem] uppercase tracking-wider text-gray-600">Authorized Signatory</p>
               </div>
             </div>
           </div>

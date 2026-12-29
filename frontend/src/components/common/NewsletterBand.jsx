@@ -30,7 +30,7 @@ export default function NewsletterBand({ content }) {
   };
 
   return (
-    <section className="border-t border-hairline/60 bg-bone-muted py-10 sm:py-12 lg:py-14">
+    <section className="border-t border-hairline/60 bg-bone-muted py-section">
       <div className="container-page">
         <div className="mx-auto max-w-2xl text-center">
 
@@ -78,7 +78,7 @@ export default function NewsletterBand({ content }) {
                   <button
                     type="submit"
                     disabled={status === 'loading'}
-                    className="flex shrink-0 items-center justify-center gap-2 rounded-xl border border-gold-deep bg-gold-deep px-7 py-3.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-bone transition hover:bg-gold disabled:opacity-60"
+                    className="flex shrink-0 items-center justify-center gap-2 rounded-xl border border-gold-deep bg-gold-deep px-7 py-3.5 text-[0.75rem] font-semibold uppercase tracking-[0.22em] text-bone transition hover:bg-gold disabled:opacity-60"
                   >
                     {status === 'loading' ? 'Subscribing…' : c.buttonLabel}
                     {status !== 'loading' && <FiArrowRight size={14} />}

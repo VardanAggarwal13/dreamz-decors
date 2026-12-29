@@ -20,7 +20,7 @@ import useBodyScrollLock from '@/hooks/useBodyScrollLock';
 import NotificationBell from '@/components/common/NotificationBell';
 
 // Bell styling shared by the admin header placements.
-const bellBadge = 'absolute -right-2 -top-2 grid h-4 min-w-[16px] place-items-center rounded-full bg-gold-deep px-1 text-[10px] font-bold text-bone';
+const bellBadge = 'absolute -right-2 -top-2 grid h-4 min-w-[1rem] place-items-center rounded-full bg-gold-deep px-1 text-[0.6875rem] font-bold text-bone';
 
 const NAV = [
   { to: '/admin', label: 'Dashboard', Icon: FiGrid, end: true },

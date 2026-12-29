@@ -165,8 +165,8 @@ function SubPanel({ title, count, children }) {
   return (
     <div className="rounded-xl bg-bone-soft/50 p-4 ring-1 ring-hairline/50">
       <div className="mb-3 flex items-center gap-2">
-        <span className="h-3.5 w-[2px] shrink-0 rounded-full bg-gold/70" />
-        <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-soft">{title}</span>
+        <span className="h-3.5 w-[0.125rem] shrink-0 rounded-full bg-gold/70" />
+        <span className="text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-ink-soft">{title}</span>
         {count != null && <span className="text-xs text-ink-muted">({count})</span>}
       </div>
       {children}
@@ -202,8 +202,8 @@ function ArrayBody({ keyName, value, onChange, depth }) {
             <div key={i} className="rounded-xl border border-hairline/60 bg-white p-4 transition hover:border-gold/30">
               <div className="mb-3.5 flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <span className="grid h-6 w-6 place-items-center rounded-full bg-ink text-[11px] font-semibold text-bone">{i + 1}</span>
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-soft">{singular}</span>
+                  <span className="grid h-6 w-6 place-items-center rounded-full bg-ink text-[0.75rem] font-semibold text-bone">{i + 1}</span>
+                  <span className="text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-ink-soft">{singular}</span>
                 </div>
                 <button type="button" onClick={() => removeItem(i)} className="text-ink-muted transition hover:text-sale" aria-label={`Remove ${singular} ${i + 1}`}>
                   <FiTrash2 size={15} />
@@ -217,7 +217,7 @@ function ArrayBody({ keyName, value, onChange, depth }) {
         <div className="space-y-2.5">
           {items.map((it, i) => (
             <div key={i} className="flex items-start gap-2.5">
-              <span className="mt-3 w-4 shrink-0 text-right text-[11px] font-medium text-ink-muted">{i + 1}</span>
+              <span className="mt-3 w-4 shrink-0 text-right text-[0.75rem] font-medium text-ink-muted">{i + 1}</span>
               <div className="min-w-0 flex-1">
                 <Control value={it} onChange={(nv) => setItem(i, nv)} keyName={keyName} />
               </div>
@@ -259,7 +259,7 @@ function Section({ title, count, badge, defaultOpen, children }) {
         aria-expanded={open}
         className="flex w-full items-center gap-3 px-5 py-4 text-left transition hover:bg-bone-soft/60"
       >
-        <span className="h-5 w-[3px] shrink-0 rounded-full bg-gold" />
+        <span className="h-5 w-[0.1875rem] shrink-0 rounded-full bg-gold" />
         <span className="flex-1 font-display text-lg leading-tight text-ink">{title}</span>
         {badge != null && (
           <span className="rounded-full bg-gold/12 px-2.5 py-0.5 text-xs font-semibold text-gold-deep">{badge}</span>

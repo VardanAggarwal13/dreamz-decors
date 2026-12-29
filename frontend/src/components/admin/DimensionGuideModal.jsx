@@ -1,5 +1,7 @@
 import { FiX, FiCheck, FiInfo, FiImage } from 'react-icons/fi';
 
+import useDialog from '@/hooks/useDialog';
+
 const guideData = [
   {
     type: 'Single Canvas / Portrait Wall Art',
@@ -46,13 +48,14 @@ const guideData = [
 ];
 
 export default function DimensionGuideModal({ open, onClose }) {
+  const dialogRef = useDialog(open, onClose);
   if (!open) return null;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6">
       <div className="fixed inset-0 bg-ink/60 backdrop-blur-sm" onClick={onClose} />
 
-      <div className="relative flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-hairline/80 bg-bone-soft shadow-2xl">
+      <div ref={dialogRef} role="dialog" aria-modal="true" tabIndex={-1} className="relative flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-hairline/80 bg-bone-soft shadow-2xl">
         {/* Header */}
         <div className="flex shrink-0 items-center justify-between border-b border-hairline/60 bg-bone px-5 py-4 sm:px-6">
           <div className="flex items-center gap-2.5">
@@ -61,7 +64,7 @@ export default function DimensionGuideModal({ open, onClose }) {
             </div>
             <div>
               <h2 className="font-display text-base font-semibold text-ink sm:text-lg">Image Upload Dimension Guide</h2>
-              <p className="text-[11px] text-ink-muted">Optimal pixel resolutions and aspect ratios for all storefront sections</p>
+              <p className="text-[0.75rem] text-ink-muted">Optimal pixel resolutions and aspect ratios for all storefront sections</p>
             </div>
           </div>
           <button

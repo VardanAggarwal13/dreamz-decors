@@ -30,7 +30,7 @@ export function AdminListSkeleton({ rows = 6, cols = 5, withAvatar = true }) {
         {Array.from({ length: rows }).map((_, i) => (
           <div key={i} className="flex items-center gap-6 border-b border-hairline/40 px-4 py-4 last:border-0">
             {Array.from({ length: cols }).map((_, c) => (
-              <Skeleton key={c} className={`h-4 flex-1 ${c === cols - 1 ? 'max-w-[80px]' : ''}`} />
+              <Skeleton key={c} className={`h-4 flex-1 ${c === cols - 1 ? 'max-w-[5rem]' : ''}`} />
             ))}
           </div>
         ))}

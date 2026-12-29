@@ -1,5 +1,6 @@
 import { FiX } from 'react-icons/fi';
 import useBodyScrollLock from '@/hooks/useBodyScrollLock';
+import useDialog from '@/hooks/useDialog';
 
 /**
  * Shared admin modal: fixed dim overlay (never scrolls), centered panel with a
@@ -18,6 +19,7 @@ export default function Modal({
   bodyClassName,
 }) {
   useBodyScrollLock(open);
+  const dialogRef = useDialog(open, onClose);
   if (!open) return null;
   return (
     <div
@@ -27,6 +29,7 @@ export default function Modal({
     >
       <div className="absolute inset-0 bg-ink/50" onClick={onClose} aria-hidden="true" />
       <div
+        ref={dialogRef} role="dialog" aria-modal="true" tabIndex={-1}
         className={`relative flex w-full flex-col overflow-hidden rounded-2xl border border-hairline/60 bg-bone-soft ${
           fullScreen ? 'h-full max-w-none' : `max-h-[calc(100dvh-2rem)] ${maxWidth}`
         }`}
@@ -56,7 +59,7 @@ export default function Modal({
 export function ViewStat({ label, value }) {
   return (
     <div className="rounded-xl border border-hairline/60 bg-bone px-3 py-2.5">
-      <span className="block text-[10px] font-medium uppercase tracking-[0.16em] text-ink-muted">{label}</span>
+      <span className="block text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-ink-muted">{label}</span>
       <span className="mt-1 block truncate text-sm font-medium text-ink">{value}</span>
     </div>
   );

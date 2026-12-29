@@ -3,33 +3,13 @@ import mongoose from 'mongoose';
 import ProductReview from '../models/ProductReview.js';
 import Product from '../models/Product.js';
 import Order from '../models/Order.js';
+import { listReviews, recomputeRating } from '../services/reviewService.js';
 
-// Recompute a product's average rating + review count from its reviews (considering ratings >= 4).
-async function recomputeRating(productId) {
-  const agg = await ProductReview.aggregate([
-    { $match: { product: new mongoose.Types.ObjectId(String(productId)), rating: { $gte: 4 } } },
-    { $group: { _id: null, avg: { $avg: '$rating' }, count: { $sum: 1 } } },
-  ]);
-  const { avg = 5, count = 0 } = agg[0] || {};
-  await Product.findByIdAndUpdate(productId, {
-    rating: Math.round(avg * 10) / 10,
-    reviewsCount: count,
-  });
-  return { rating: Math.round(avg * 10) / 10, reviewsCount: count };
-}
-
-// GET /api/products/:id/reviews — public list (only reviews >= 4 stars)
+// GET /api/products/:id/reviews — public list, every rating
 export const listProductReviews = asyncHandler(async (req, res) => {
   if (!mongoose.isValidObjectId(req.params.id)) return res.json({ success: true, data: [] });
   res.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
-  const reviews = await ProductReview.find({
-    product: req.params.id,
-    rating: { $gte: 4 }, // Only display verified top-tier reviews (>= 4 stars)
-  })
-    .sort({ createdAt: -1 })
-    .limit(50)
-    .lean();
-  res.json({ success: true, data: reviews });
+  res.json({ success: true, data: await listReviews(req.params.id) });
 });
 
 // POST /api/products/:id/reviews — create or update the user's review (verified buyers only)
@@ -55,7 +35,7 @@ export const upsertProductReview = asyncHandler(async (req, res) => {
     createdAt: { $gte: thirtyDaysAgo },
   }).lean();
 
-  if (!eligibleOrder && req.user.role !== 'admin') {
+  if (!eligibleOrder) {
     const anyOrder = await Order.findOne({
       user: req.user._id,
       'items.product': productId,
@@ -81,7 +61,7 @@ export const upsertProductReview = asyncHandler(async (req, res) => {
   const review = await ProductReview.findOneAndUpdate(
     { product: productId, user: req.user._id },
     { name: req.user.name, rating, title: req.body.title || '', comment: req.body.comment || '' },
-    { new: true, upsert: true, setDefaultsOnInsert: true }
+    { returnDocument: 'after', upsert: true, setDefaultsOnInsert: true }
   );
 
   const stats = await recomputeRating(productId);

@@ -12,10 +12,10 @@ export default function SectionShell({
   children,
 }) {
   return (
-    <section className={cn('py-10 sm:py-12 lg:py-14', className)}>
+    <section className={cn('py-section', className)}>
       <div className={cn('container-page', innerClassName)}>
         {(eyebrow || title || description || link) && (
-          <div className="flex flex-col items-start gap-3 pb-6 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-6 sm:pb-8">
+          <div className="flex flex-col items-start gap-3 pb-4 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-6 sm:pb-5">
             <div className="max-w-3xl">
               {eyebrow && (
                 <div>

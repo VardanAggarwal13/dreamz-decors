@@ -3,12 +3,13 @@ import { Link, useNavigate } from 'react-router-dom';
 import { FiChevronRight, FiLock, FiPlus } from 'react-icons/fi';
 import { toast } from 'sonner';
 import Seo from '@/components/common/Seo';
+import MediaImage from '@/components/ui/MediaImage';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Skeleton } from '@/components/ui/Skeleton';
 import api from '@/lib/api';
 import { loadRazorpay } from '@/lib/loadRazorpay';
-import { formatINR } from '@/lib/utils';
+import { formatINR, optionsText } from '@/lib/utils';
 import { useCartStore, transformBackendCartItem } from '@/store/cartStore';
 import { useAuthStore } from '@/store/authStore';
 
@@ -67,7 +68,7 @@ export default function Checkout() {
   if (items.length === 0) {
     return (
       <div className="bg-bone">
-        <div className="container-page flex min-h-[50vh] flex-col items-center justify-center py-24 text-center">
+        <div className="container-page flex min-h-[50vh] flex-col items-center justify-center py-section-lg text-center">
           <h1 className="font-display text-3xl text-ink">Your cart is empty</h1>
           <Button asChild variant="primary" size="lg" className="mt-6">
             <Link to="/shop">Browse the collection</Link>
@@ -84,6 +85,10 @@ export default function Checkout() {
         toast.error('Please complete the shipping address.');
         return false;
       }
+    }
+    if (!/^(\+?91|0)?[6-9]\d{9}$/.test(addr.phone.replace(/[\s-]/g, ''))) {
+      toast.error('Enter a valid 10-digit mobile number.');
+      return false;
     }
     if (!/^\d{6}$/.test(addr.pincode.trim())) {
       toast.error('Enter a valid 6-digit pincode.');
@@ -200,7 +205,7 @@ export default function Checkout() {
     <div className="bg-bone">
       <Seo title="Checkout — DreamzDecor" canonical="/checkout" noIndex />
 
-      <div className="container-page py-8 sm:py-10">
+      <div className="container-page py-section-sm">
         <nav className="flex items-center gap-1.5 text-xs text-ink-muted">
           <Link to="/cart" className="transition hover:text-gold-deep">Cart</Link>
           <FiChevronRight size={12} />
@@ -209,14 +214,14 @@ export default function Checkout() {
 
         <h1 className="mt-4 font-display text-3xl text-ink sm:text-4xl">Checkout</h1>
 
-        <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_380px] xl:gap-10">
+        <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_23.75rem] xl:gap-10">
           {/* Shipping address */}
           <div className="rounded-2xl border border-hairline/60 bg-bone-soft p-6 sm:p-7">
             <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-ink">Shipping address</h2>
 
             {addrLoading && (
               <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {[0, 1].map((i) => <Skeleton key={i} className="h-[68px] rounded-xl" />)}
+                {[0, 1].map((i) => <Skeleton key={i} className="h-[4.25rem] rounded-xl" />)}
               </div>
             )}
 
@@ -251,13 +256,13 @@ export default function Checkout() {
 
             {!addrLoading && mode === 'new' && (
             <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <Field label="Full name"><Input value={addr.name} onChange={set('name')} placeholder="Your name" /></Field>
-              <Field label="Phone"><Input value={addr.phone} onChange={set('phone')} placeholder="10-digit mobile" /></Field>
-              <Field label="Address line 1" full><Input value={addr.line1} onChange={set('line1')} placeholder="House no, street" /></Field>
-              <Field label="Address line 2 (optional)" full><Input value={addr.line2} onChange={set('line2')} placeholder="Area, landmark" /></Field>
-              <Field label="City"><Input value={addr.city} onChange={set('city')} placeholder="City" /></Field>
-              <Field label="State"><Input value={addr.state} onChange={set('state')} placeholder="State" /></Field>
-              <Field label="Pincode"><Input value={addr.pincode} onChange={set('pincode')} placeholder="6-digit" /></Field>
+              <Field label="Full name"><Input value={addr.name} onChange={set('name')} autoComplete="name" placeholder="Your name" /></Field>
+              <Field label="Phone"><Input value={addr.phone} onChange={set('phone')} type="tel" autoComplete="tel" placeholder="10-digit mobile" /></Field>
+              <Field label="Address line 1" full><Input value={addr.line1} onChange={set('line1')} autoComplete="address-line1" placeholder="House no, street" /></Field>
+              <Field label="Address line 2 (optional)" full><Input value={addr.line2} onChange={set('line2')} autoComplete="address-line2" placeholder="Area, landmark" /></Field>
+              <Field label="City"><Input value={addr.city} onChange={set('city')} autoComplete="address-level2" placeholder="City" /></Field>
+              <Field label="State"><Input value={addr.state} onChange={set('state')} autoComplete="address-level1" placeholder="State" /></Field>
+              <Field label="Pincode"><Input value={addr.pincode} onChange={set('pincode')} inputMode="numeric" maxLength={6} autoComplete="postal-code" placeholder="6-digit" /></Field>
             </div>
             )}
 
@@ -284,10 +289,11 @@ export default function Checkout() {
                 {items.map((i) => (
                   <li key={i.key} className="flex items-center gap-3">
                     <span className="h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-hairline bg-bone-muted">
-                      {i.image && <img src={i.image} alt={i.title} className="h-full w-full object-cover" />}
+                      {i.image && <MediaImage src={i.image} alt={i.title} label={i.title} width={96} height={96} />}
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-sm text-ink">{i.title}</span>
+                      {optionsText(i.options) && <span className="block text-xs text-ink-soft">{optionsText(i.options)}</span>}
                       <span className="text-xs text-ink-muted">Qty {i.qty}</span>
                     </span>
                     <span className="text-sm font-medium text-ink">{formatINR(i.price * i.qty)}</span>
@@ -312,7 +318,7 @@ export default function Checkout() {
               <div className="mt-4 flex items-baseline justify-between border-t border-hairline/70 pt-4">
                 <div>
                   <span className="text-base font-semibold text-ink">Total</span>
-                  <span className="block text-[11px] font-normal text-ink-muted">(includes all taxes)</span>
+                  <span className="block text-[0.75rem] font-normal text-ink-muted">(includes all taxes)</span>
                 </div>
                 <span className="font-display text-2xl text-gold-deep">{formatINR(total)}</span>
               </div>
@@ -326,7 +332,7 @@ export default function Checkout() {
               >
                 {placing ? 'Processing…' : <><FiLock size={15} /> Place order</>}
               </Button>
-              <p className="mt-3 text-center text-[11px] text-ink-muted">Secure checkout · 100% encrypted</p>
+              <p className="mt-3 text-center text-[0.75rem] text-ink-muted">Secure checkout · 100% encrypted</p>
             </div>
           </aside>
         </div>
@@ -338,7 +344,7 @@ export default function Checkout() {
 function Field({ label, full, children }) {
   return (
     <label className={`block ${full ? 'sm:col-span-2' : ''}`}>
-      <span className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.18em] text-ink-muted">{label}</span>
+      <span className="mb-1.5 block text-[0.75rem] font-medium uppercase tracking-[0.18em] text-ink-muted">{label}</span>
       {children}
     </label>
   );

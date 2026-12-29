@@ -48,7 +48,7 @@ import { useSettingsStore } from '@/store/settingsStore';
 
 function Eyebrow({ children }) {
   return (
-    <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-gold-deep">
+    <p className="text-[0.75rem] font-medium uppercase tracking-[0.28em] text-gold-deep">
       {children}
     </p>
   );
@@ -64,7 +64,7 @@ function Divider() {
 function PageHero({ eyebrow, title, tagline, stats = [] }) {
   return (
     <div className="border-b border-hairline/60 bg-bone">
-      <div className="container-page py-6 sm:py-8 lg:py-10">
+      <div className="container-page py-section-sm">
         <Eyebrow>{eyebrow}</Eyebrow>
         <h1 className="mt-2 font-display text-3xl leading-[1.05] text-ink sm:text-4xl lg:text-5xl">
           {title}
@@ -78,7 +78,7 @@ function PageHero({ eyebrow, title, tagline, stats = [] }) {
               {stats.map(({ value, label }) => (
                 <div key={label}>
                   <div className="font-display text-lg text-gold sm:text-xl">{value}</div>
-                  <div className="mt-0.5 text-[9px] uppercase tracking-[0.22em] text-ink-muted sm:text-[10px]">{label}</div>
+                  <div className="mt-0.5 text-[0.6875rem] uppercase tracking-[0.22em] text-ink-muted sm:text-[0.6875rem]">{label}</div>
                 </div>
               ))}
             </div>
@@ -126,7 +126,7 @@ function FaqItem({ faq, defaultOpen = false, searchActive = false }) {
         }`}
       >
         <div className="min-h-0 border-t border-hairline/50 px-4 pt-2.5 pb-3.5 sm:px-5 sm:pt-3 sm:pb-4">
-          <p className="text-xs sm:text-[13px] leading-relaxed text-ink-soft">
+          <p className="text-xs sm:text-[0.8125rem] leading-relaxed text-ink-soft">
             {faq.answer}
           </p>
         </div>
@@ -174,9 +174,9 @@ function FaqPage({ page }) {
       />
 
       {/* ── 1. Luxury Concierge Hero ─────────────────────────────── */}
-      <div className="border-b border-hairline/60 bg-gradient-to-b from-bone-soft/60 to-bone py-10 sm:py-14">
+      <div className="border-b border-hairline/60 bg-gradient-to-b from-bone-soft/60 to-bone py-section">
         <div className="container-page text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.25em] text-gold-deep">
+          <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-4 py-1.5 text-[0.6875rem] font-semibold uppercase tracking-[0.25em] text-gold-deep">
             <HelpCircle size={13} />
             <span>Concierge Support &amp; Knowledge Base</span>
           </div>
@@ -244,7 +244,7 @@ function FaqPage({ page }) {
       </div>
 
       {/* ── 2. Interactive Asymmetric 2-Column Content ───────────── */}
-      <div className="container-page py-10 sm:py-14">
+      <div className="container-page py-section">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
 
           {/* Left Column (Sticky Sidebar, 4 cols) */}
@@ -269,7 +269,7 @@ function FaqPage({ page }) {
                     <Sparkles size={14} className={activeCategory === 'all' ? 'text-gold-deep' : 'text-gold'} />
                     Browse All Questions
                   </span>
-                  <span className="rounded-full bg-bone px-2 py-0.5 text-[10px] text-ink-muted">
+                  <span className="rounded-full bg-bone px-2 py-0.5 text-[0.6875rem] text-ink-muted">
                     {allFaqs.length}
                   </span>
                 </button>
@@ -289,7 +289,7 @@ function FaqPage({ page }) {
                       <ChevronRight size={14} className={activeCategory === sec.title ? 'text-gold-deep' : 'text-hairline'} />
                       {sec.title}
                     </span>
-                    <span className="rounded-full bg-bone px-2 py-0.5 text-[10px] text-ink-muted">
+                    <span className="rounded-full bg-bone px-2 py-0.5 text-[0.6875rem] text-ink-muted">
                       {sec.faqs.length}
                     </span>
                   </button>
@@ -337,7 +337,7 @@ function FaqPage({ page }) {
                 </a>
               </div>
 
-              <div className="mt-4 flex items-center justify-center gap-1.5 border-t border-hairline/60 pt-3 text-[11px] text-ink-muted">
+              <div className="mt-4 flex items-center justify-center gap-1.5 border-t border-hairline/60 pt-3 text-[0.75rem] text-ink-muted">
                 <Clock size={12} className="text-gold" />
                 <span>Mon–Sat: 10:00 AM – 7:00 PM</span>
               </div>
@@ -491,14 +491,14 @@ function AboutPage({ page }) {
             
             {/* Visual Frame: Compact, Refined Gallery Scale */}
             <div className="lg:col-span-5 flex flex-col items-center">
-              <div className="overflow-hidden rounded-xl border border-hairline/80 bg-bone-soft shadow-xs w-full max-w-[300px] sm:max-w-[340px]">
+              <div className="overflow-hidden rounded-xl border border-hairline/80 bg-bone-soft shadow-xs w-full max-w-[18.75rem] sm:max-w-[21.25rem]">
                 <img
                   src={page.storyImage || 'https://res.cloudinary.com/pla77unx/image/upload/v1790006408/dreamzdecors/products/lord-ganesha-handcrafted-relief-art.jpg'}
                   alt="Dreamz Decor handcrafted relief canvas artwork"
-                  className="aspect-[4/5] max-h-[380px] w-full object-cover"
+                  className="aspect-[4/5] max-h-[23.75rem] w-full object-cover"
                 />
               </div>
-              <p className="mt-2 text-center text-[11px] italic text-ink-muted">
+              <p className="mt-2 text-center text-[0.75rem] italic text-ink-muted">
                 Lord Ganesha Handcrafted Relief Art · Archival Canvas
               </p>
             </div>
@@ -530,7 +530,7 @@ function AboutPage({ page }) {
                 <p className="font-serif text-xs sm:text-sm italic text-ink leading-snug">
                   &ldquo;We don&apos;t create art for fleeting trends. We create art to be lived with, cherished, and passed down.&rdquo;
                 </p>
-                <p className="mt-1 text-[10px] uppercase tracking-widest text-gold-deep font-semibold">
+                <p className="mt-1 text-[0.6875rem] uppercase tracking-widest text-gold-deep font-semibold">
                   Dreamz Decor Studio Guild · Amritsar
                 </p>
               </div>
@@ -556,7 +556,7 @@ function AboutPage({ page }) {
 
           <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
             <div className="border-t border-hairline/80 pt-3.5">
-              <span className="font-display text-[11px] font-bold text-gold-deep tracking-widest uppercase">
+              <span className="font-display text-[0.75rem] font-bold text-gold-deep tracking-widest uppercase">
                 01 / Canvas
               </span>
               <h3 className="mt-1 font-display text-sm sm:text-base font-bold text-ink">
@@ -568,7 +568,7 @@ function AboutPage({ page }) {
             </div>
 
             <div className="border-t border-hairline/80 pt-3.5">
-              <span className="font-display text-[11px] font-bold text-gold-deep tracking-widest uppercase">
+              <span className="font-display text-[0.75rem] font-bold text-gold-deep tracking-widest uppercase">
                 02 / Detailing
               </span>
               <h3 className="mt-1 font-display text-sm sm:text-base font-bold text-ink">
@@ -580,7 +580,7 @@ function AboutPage({ page }) {
             </div>
 
             <div className="border-t border-hairline/80 pt-3.5">
-              <span className="font-display text-[11px] font-bold text-gold-deep tracking-widest uppercase">
+              <span className="font-display text-[0.75rem] font-bold text-gold-deep tracking-widest uppercase">
                 03 / Framing
               </span>
               <h3 className="mt-1 font-display text-sm sm:text-base font-bold text-ink">
@@ -592,7 +592,7 @@ function AboutPage({ page }) {
             </div>
 
             <div className="border-t border-hairline/80 pt-3.5">
-              <span className="font-display text-[11px] font-bold text-gold-deep tracking-widest uppercase">
+              <span className="font-display text-[0.75rem] font-bold text-gold-deep tracking-widest uppercase">
                 04 / Transit
               </span>
               <h3 className="mt-1 font-display text-sm sm:text-base font-bold text-ink">
@@ -676,7 +676,7 @@ function AboutPage({ page }) {
             </Button>
           </div>
 
-          <div className="mt-4 pt-3 border-t border-hairline/60 flex flex-wrap items-center justify-center gap-4 text-[11px] text-ink-muted">
+          <div className="mt-4 pt-3 border-t border-hairline/60 flex flex-wrap items-center justify-center gap-4 text-[0.75rem] text-ink-muted">
             <span>Amritsar, Punjab</span>
             <span>·</span>
             <span>+91 82848 65051</span>
@@ -748,9 +748,9 @@ function ContactPage({ page }) {
       />
 
       {/* ── 1. Luxury Concierge Hero ─────────────────────────────── */}
-      <div className="border-b border-hairline/60 bg-gradient-to-b from-bone-soft/60 to-bone py-10 sm:py-14">
+      <div className="border-b border-hairline/60 bg-gradient-to-b from-bone-soft/60 to-bone py-section">
         <div className="container-page text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.25em] text-gold-deep">
+          <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-4 py-1.5 text-[0.6875rem] font-semibold uppercase tracking-[0.25em] text-gold-deep">
             <MessageCircle size={13} />
             <span>Private Art Advisory · Studio Concierge</span>
           </div>
@@ -792,7 +792,7 @@ function ContactPage({ page }) {
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600/15 text-emerald-600">
                   <MessageCircle size={20} />
                 </div>
-                <span className="rounded-full bg-emerald-600/15 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-700">
+                <span className="rounded-full bg-emerald-600/15 px-2.5 py-0.5 text-[0.6875rem] font-semibold text-emerald-700">
                   Fastest Reply
                 </span>
               </div>
@@ -819,7 +819,7 @@ function ContactPage({ page }) {
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gold/15 text-gold-deep">
                   <Phone size={19} />
                 </div>
-                <span className="rounded-full bg-gold/15 px-2.5 py-0.5 text-[10px] font-semibold text-gold-deep">
+                <span className="rounded-full bg-gold/15 px-2.5 py-0.5 text-[0.6875rem] font-semibold text-gold-deep">
                   Mon–Sat 10–7
                 </span>
               </div>
@@ -844,7 +844,7 @@ function ContactPage({ page }) {
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gold/15 text-gold-deep">
                   <Mail size={19} />
                 </div>
-                <span className="rounded-full bg-gold/15 px-2.5 py-0.5 text-[10px] font-semibold text-gold-deep">
+                <span className="rounded-full bg-gold/15 px-2.5 py-0.5 text-[0.6875rem] font-semibold text-gold-deep">
                   Priority Inbox
                 </span>
               </div>
@@ -869,7 +869,7 @@ function ContactPage({ page }) {
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-ink/10 text-ink">
                   <MapPin size={19} />
                 </div>
-                <span className="rounded-full bg-bone px-2.5 py-0.5 text-[10px] font-semibold text-ink-muted">
+                <span className="rounded-full bg-bone px-2.5 py-0.5 text-[0.6875rem] font-semibold text-ink-muted">
                   Amritsar, PB
                 </span>
               </div>
@@ -879,7 +879,7 @@ function ContactPage({ page }) {
               </p>
               <p className="mt-2.5 text-xs text-ink leading-relaxed">Grand Trunk Road, Baba Phoola Singh, Amritsar</p>
             </div>
-            <div className="mt-4 text-center rounded-xl bg-bone border border-hairline/60 py-2 text-[11px] font-medium text-ink-muted">
+            <div className="mt-4 text-center rounded-xl bg-bone border border-hairline/60 py-2 text-[0.75rem] font-medium text-ink-muted">
               Pan-India Insured Dispatch
             </div>
           </div>
@@ -888,7 +888,7 @@ function ContactPage({ page }) {
       </div>
 
       {/* ── 3. Main Form & Guarantees (Balanced 12-Column Grid) ─── */}
-      <div className="container-page py-8 sm:py-12">
+      <div className="container-page py-section-sm">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
 
           {/* Form Left (7 cols) */}
@@ -905,7 +905,7 @@ function ContactPage({ page }) {
 
             {/* Inquiry Topic Selector Tabs */}
             <div className="mt-6">
-              <label className="text-[10px] uppercase tracking-[0.22em] text-ink-muted block mb-2">
+              <label className="text-[0.6875rem] uppercase tracking-[0.22em] text-ink-muted block mb-2">
                 What can we help you with?
               </label>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -919,7 +919,7 @@ function ContactPage({ page }) {
                     key={t.id}
                     type="button"
                     onClick={() => handleInquiryType(t.id, t.subj)}
-                    className={`rounded-xl border px-3 py-2 text-[11px] font-medium transition text-center ${
+                    className={`rounded-xl border px-3 py-2 text-[0.75rem] font-medium transition text-center ${
                       inquiryType === t.id
                         ? 'border-gold bg-gold/15 text-gold-deep font-semibold shadow-2xs'
                         : 'border-hairline bg-bone text-ink-soft hover:border-gold/40'
@@ -934,7 +934,7 @@ function ContactPage({ page }) {
             <form onSubmit={submit} className="mt-6 space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-[10px] uppercase tracking-[0.22em] text-ink-muted" htmlFor="c-name">
+                  <label className="text-[0.6875rem] uppercase tracking-[0.22em] text-ink-muted" htmlFor="c-name">
                     Full Name *
                   </label>
                   <Input
@@ -947,7 +947,7 @@ function ContactPage({ page }) {
                   />
                 </div>
                 <div>
-                  <label className="text-[10px] uppercase tracking-[0.22em] text-ink-muted" htmlFor="c-phone">
+                  <label className="text-[0.6875rem] uppercase tracking-[0.22em] text-ink-muted" htmlFor="c-phone">
                     Phone Number (Optional)
                   </label>
                   <Input
@@ -961,7 +961,7 @@ function ContactPage({ page }) {
               </div>
 
               <div>
-                <label className="text-[10px] uppercase tracking-[0.22em] text-ink-muted" htmlFor="c-email">
+                <label className="text-[0.6875rem] uppercase tracking-[0.22em] text-ink-muted" htmlFor="c-email">
                   Email Address *
                 </label>
                 <Input
@@ -976,7 +976,7 @@ function ContactPage({ page }) {
               </div>
 
               <div>
-                <label className="text-[10px] uppercase tracking-[0.22em] text-ink-muted" htmlFor="c-subject">
+                <label className="text-[0.6875rem] uppercase tracking-[0.22em] text-ink-muted" htmlFor="c-subject">
                   Subject
                 </label>
                 <Input
@@ -989,7 +989,7 @@ function ContactPage({ page }) {
               </div>
 
               <div>
-                <label className="text-[10px] uppercase tracking-[0.22em] text-ink-muted" htmlFor="c-msg">
+                <label className="text-[0.6875rem] uppercase tracking-[0.22em] text-ink-muted" htmlFor="c-msg">
                   Message *
                 </label>
                 <textarea
@@ -1019,7 +1019,7 @@ function ContactPage({ page }) {
                 {sending ? 'Dispatching Message…' : <>Send Message to Studio <FiArrowRight /></>}
               </Button>
 
-              <div className="flex items-center justify-center gap-1.5 text-[11px] text-ink-muted">
+              <div className="flex items-center justify-center gap-1.5 text-[0.75rem] text-ink-muted">
                 <Lock size={12} className="text-gold" />
                 <span>Your contact details are strictly confidential. No marketing spam, ever.</span>
               </div>
@@ -1088,7 +1088,7 @@ function ContactPage({ page }) {
       </div>
 
       {/* ── 4. Studio Location Map & Dispatch Center ─────────────── */}
-      <div className="border-t border-hairline/60 bg-bone-soft/40 py-12 sm:py-16">
+      <div className="border-t border-hairline/60 bg-bone-soft/40 py-section">
         <div className="container-page">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
             
@@ -1286,14 +1286,14 @@ function ShippingPage({ page }) {
       />
 
       {/* ── 1. Hero: Balanced 2-Column Presentation ────────────────────────── */}
-      <section className="border-b border-hairline/70 bg-bone-soft/40 py-12 sm:py-16">
-        <div className="w-full max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
+      <section className="border-b border-hairline/70 bg-bone-soft/40 py-section">
+        <div className="w-full max-w-[96rem] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14 items-center">
             
             {/* Left Column (7 cols): Editorial info & Delivery Assurances */}
             <div className="lg:col-span-7 flex flex-col justify-center">
               <div>
-                <div className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-3.5 py-1 text-[11px] font-semibold tracking-wide text-gold-deep">
+                <div className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-3.5 py-1 text-[0.75rem] font-semibold tracking-wide text-gold-deep">
                   <Sparkles size={13} />
                   <span>Pan-India Insured Art Logistics • 19,000+ PIN Codes</span>
                 </div>
@@ -1316,7 +1316,7 @@ function ShippingPage({ page }) {
                     </span>
                     <div>
                       <p className="text-xs font-semibold text-ink">Pan-India Reach</p>
-                      <p className="text-[11px] text-ink-muted leading-tight mt-0.5">Delivery across 19,000+ PIN codes</p>
+                      <p className="text-[0.75rem] text-ink-muted leading-tight mt-0.5">Delivery across 19,000+ PIN codes</p>
                     </div>
                   </div>
 
@@ -1326,7 +1326,7 @@ function ShippingPage({ page }) {
                     </span>
                     <div>
                       <p className="text-xs font-semibold text-ink">100% Transit Insured</p>
-                      <p className="text-[11px] text-ink-muted leading-tight mt-0.5">Free replacement on damage</p>
+                      <p className="text-[0.75rem] text-ink-muted leading-tight mt-0.5">Free replacement on damage</p>
                     </div>
                   </div>
 
@@ -1336,7 +1336,7 @@ function ShippingPage({ page }) {
                     </span>
                     <div>
                       <p className="text-xs font-semibold text-ink">Ready To Hang</p>
-                      <p className="text-[11px] text-ink-muted leading-tight mt-0.5">Mounting kit included</p>
+                      <p className="text-[0.75rem] text-ink-muted leading-tight mt-0.5">Mounting kit included</p>
                     </div>
                   </div>
                 </div>
@@ -1365,10 +1365,10 @@ function ShippingPage({ page }) {
               <div className="rounded-2xl border border-hairline/80 bg-bone p-6 sm:p-7 shadow-[0_8px_30px_rgba(0,0,0,0.03)]">
                 <div className="flex items-center justify-between border-b border-hairline/60 pb-4">
                   <div>
-                    <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-deep">Fulfillment Operations</span>
+                    <span className="text-[0.6875rem] font-semibold uppercase tracking-[0.2em] text-gold-deep">Fulfillment Operations</span>
                     <h3 className="text-lg font-serif font-bold text-ink">Delivery Highlights</h3>
                   </div>
-                  <span className="flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-[11px] font-medium text-emerald-700">
+                  <span className="flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-[0.75rem] font-medium text-emerald-700">
                     <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
                     Studio Active
                   </span>
@@ -1416,7 +1416,7 @@ function ShippingPage({ page }) {
                   <span className="inline-flex items-center gap-1.5 text-emerald-700 font-medium">
                     <ShieldCheck size={14} /> Guaranteed Safe Delivery
                   </span>
-                  <span className="text-[11px] text-ink-muted">Mon–Sat Dispatches</span>
+                  <span className="text-[0.75rem] text-ink-muted">Mon–Sat Dispatches</span>
                 </div>
               </div>
             </div>
@@ -1427,7 +1427,7 @@ function ShippingPage({ page }) {
 
       {/* ── 2. Full-Width 4-Metric Trust Strip ─────────────────────────────── */}
       <section className="border-b border-hairline/70 bg-bone py-6 sm:py-8">
-        <div className="w-full max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
+        <div className="w-full max-w-[96rem] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 divide-y sm:divide-y-0 sm:divide-x divide-hairline/60">
             <div className="flex items-center gap-3.5 px-2 py-2">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold/15 text-gold-deep">
@@ -1473,8 +1473,8 @@ function ShippingPage({ page }) {
       </section>
 
       {/* ── 3. Step Journey: Horizontal Connected Workflow ─────────────────── */}
-      <section id="shipping-journey" className="border-b border-hairline/70 bg-bone-soft/30 py-12 sm:py-16">
-        <div className="w-full max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
+      <section id="shipping-journey" className="border-b border-hairline/70 bg-bone-soft/30 py-section">
+        <div className="w-full max-w-[96rem] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
           <div className="border-b border-hairline/60 pb-6">
             <p className="eyebrow-gold">From Studio To Sanctuary</p>
             <h2 className="mt-2 font-display text-2xl sm:text-3xl text-ink">
@@ -1512,7 +1512,7 @@ function ShippingPage({ page }) {
                   </p>
                 </div>
 
-                <div className="mt-5 border-t border-hairline/40 pt-3 flex items-center justify-between text-[11px] text-ink-muted">
+                <div className="mt-5 border-t border-hairline/40 pt-3 flex items-center justify-between text-[0.75rem] text-ink-muted">
                   <span>Milestone 0{i + 1}</span>
                   <span className="text-emerald-700 font-medium">✓ Tracked</span>
                 </div>
@@ -1523,8 +1523,8 @@ function ShippingPage({ page }) {
       </section>
 
       {/* ── 4. 4-Layer Museum-Grade Packaging: Editorial 2-Column Showcase ─── */}
-      <section className="border-b border-hairline/70 bg-bone py-12 sm:py-16">
-        <div className="w-full max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
+      <section className="border-b border-hairline/70 bg-bone py-section">
+        <div className="w-full max-w-[96rem] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             
             {/* Left Column (5 cols): The Packaging Engineering & Track Record */}
@@ -1557,7 +1557,7 @@ function ShippingPage({ page }) {
                   <span className="text-xs font-semibold text-gold-deep">
                     100% Free Doorstep Replacement
                   </span>
-                  <span className="rounded-lg bg-bone/90 border border-gold/25 px-2.5 py-1 text-[11px] font-medium text-ink-soft">
+                  <span className="rounded-lg bg-bone/90 border border-gold/25 px-2.5 py-1 text-[0.75rem] font-medium text-ink-soft">
                     Zero Return Paperwork
                   </span>
                 </div>
@@ -1580,7 +1580,7 @@ function ShippingPage({ page }) {
                         <h3 className="font-serif text-base font-bold text-ink">
                           {layer.title}
                         </h3>
-                        <span className="rounded bg-gold/15 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-gold-deep">
+                        <span className="rounded bg-gold/15 px-2 py-0.5 text-[0.6875rem] font-semibold uppercase tracking-wider text-gold-deep">
                           {layer.badge}
                         </span>
                       </div>
@@ -1591,7 +1591,7 @@ function ShippingPage({ page }) {
                   </div>
 
                   <div className="shrink-0 self-start sm:self-center">
-                    <span className="inline-flex items-center gap-1 rounded-lg border border-emerald-600/20 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-800">
+                    <span className="inline-flex items-center gap-1 rounded-lg border border-emerald-600/20 bg-emerald-500/10 px-2.5 py-1 text-[0.75rem] font-medium text-emerald-800">
                       ✓ QC Verified
                     </span>
                   </div>
@@ -1604,8 +1604,8 @@ function ShippingPage({ page }) {
       </section>
 
       {/* ── 5. Delivery Timelines by Region ─────────────────────────────────── */}
-      <section className="border-b border-hairline/70 bg-bone-soft/40 py-12 sm:py-16">
-        <div className="w-full max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
+      <section className="border-b border-hairline/70 bg-bone-soft/40 py-section">
+        <div className="w-full max-w-[96rem] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
           <div className="border-b border-hairline/60 pb-6">
             <p className="eyebrow-gold">Predictable Schedules</p>
             <h2 className="mt-2 font-display text-2xl sm:text-3xl text-ink">
@@ -1625,10 +1625,10 @@ function ShippingPage({ page }) {
               >
                 <div>
                   <div className="flex items-center justify-between border-b border-hairline/50 pb-3">
-                    <span className="rounded bg-gold/10 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-gold-deep">
+                    <span className="rounded bg-gold/10 px-2 py-0.5 text-[0.6875rem] font-semibold uppercase tracking-wider text-gold-deep">
                       {item.badge}
                     </span>
-                    <span className="text-[11px] font-medium text-ink-muted">Insured Cargo</span>
+                    <span className="text-[0.75rem] font-medium text-ink-muted">Insured Cargo</span>
                   </div>
 
                   <h3 className="mt-3 font-serif text-base font-bold text-ink">
@@ -1636,7 +1636,7 @@ function ShippingPage({ page }) {
                   </h3>
 
                   <div className="mt-2.5">
-                    <span className="text-[10px] uppercase tracking-wider text-ink-muted">Expected Doorstep Days</span>
+                    <span className="text-[0.6875rem] uppercase tracking-wider text-ink-muted">Expected Doorstep Days</span>
                     <p className="font-serif text-xl font-bold text-gold-deep">{item.days}</p>
                   </div>
 
@@ -1645,7 +1645,7 @@ function ShippingPage({ page }) {
                   </p>
                 </div>
 
-                <div className="mt-5 border-t border-hairline/50 pt-3 flex items-center justify-between text-[11px] text-ink-soft">
+                <div className="mt-5 border-t border-hairline/50 pt-3 flex items-center justify-between text-[0.75rem] text-ink-soft">
                   <span className="text-ink-muted">Transit Mode:</span>
                   <span className="font-medium text-ink">{item.mode}</span>
                 </div>
@@ -1672,8 +1672,8 @@ function ShippingPage({ page }) {
       </section>
 
       {/* ── 6. Concierge & Delivery FAQs (Unified Split Layout) ─────────────── */}
-      <section id="shipping-faqs" className="bg-bone py-12 sm:py-16">
-        <div className="w-full max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
+      <section id="shipping-faqs" className="bg-bone py-section">
+        <div className="w-full max-w-[96rem] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             
             {/* Left Column (5 cols): Dedicated Concierge & Guarantees */}
@@ -1791,9 +1791,9 @@ function TermsPage({ page }) {
       />
 
       {/* ── 1. Executive Legal Hero ──────────────────────────────── */}
-      <div className="border-b border-hairline/60 bg-gradient-to-b from-bone-soft/60 to-bone py-10 sm:py-14">
+      <div className="border-b border-hairline/60 bg-gradient-to-b from-bone-soft/60 to-bone py-section">
         <div className="container-page text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.25em] text-gold-deep">
+          <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-4 py-1.5 text-[0.6875rem] font-semibold uppercase tracking-[0.25em] text-gold-deep">
             <FileText size={13} />
             <span>Governance &amp; Plain-Language Transparency</span>
           </div>
@@ -1825,7 +1825,7 @@ function TermsPage({ page }) {
       </div>
 
       {/* ── 2. Interactive 2-Column Portal Layout ────────────────── */}
-      <div className="container-page py-10 sm:py-14">
+      <div className="container-page py-section">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
 
           {/* Left Column (Sticky TOC & Highlights, 4 cols) */}
@@ -1848,7 +1848,7 @@ function TermsPage({ page }) {
                         : 'text-ink-soft hover:bg-bone hover:text-ink'
                     }`}
                   >
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-bone text-[10px] font-mono text-ink-muted">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-bone text-[0.6875rem] font-mono text-ink-muted">
                       {i + 1}
                     </span>
                     <span className="truncate">{sec.title}</span>

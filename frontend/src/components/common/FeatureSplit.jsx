@@ -38,7 +38,7 @@ export default function FeatureSplit({
 }) {
   const cards = (Array.isArray(points) && points.length ? points : DEFAULT_POINTS).map(normalizePoint);
   return (
-    <section className={cn('bg-bone-muted py-10 sm:py-12 lg:py-14', className)}>
+    <section className={cn('bg-bone-muted py-section', className)}>
       <div className="container-page">
 
         {/* ── Section header ─────────────────────────────────── */}
@@ -64,7 +64,7 @@ export default function FeatureSplit({
         </div>
 
         {/* ── Feature cards ──────────────────────────────────── */}
-        <div className="mt-8 sm:mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 sm:gap-5">
+        <div className="mt-5 sm:mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 sm:gap-5">
           {cards.map(({ Icon, title: cardTitle, text }, i) => (
             <div
               key={`${cardTitle}-${i}`}
@@ -73,7 +73,7 @@ export default function FeatureSplit({
               <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-gold/25 bg-gold/10">
                 <Icon size={18} className="text-gold-deep" />
               </div>
-              <h3 className="mt-4 text-[14px] sm:text-[15px] font-medium text-ink">{cardTitle}</h3>
+              <h3 className="mt-4 text-[0.875rem] sm:text-[0.9375rem] font-medium text-ink">{cardTitle}</h3>
               {text && <p className="mt-1.5 text-xs sm:text-sm leading-relaxed sm:leading-6 text-ink-soft">{text}</p>}
             </div>
           ))}
@@ -81,12 +81,12 @@ export default function FeatureSplit({
 
         {/* ── CTA ────────────────────────────────────────────── */}
         {cta && (
-          <div className="mt-7 sm:mt-8 text-center">
+          <div className="mt-5 sm:mt-6 text-center">
             <Button
               asChild
               variant="primary"
               size="lg"
-              className="h-12 px-5 text-[11px] tracking-[0.08em] sm:h-14 sm:px-8 sm:text-sm sm:tracking-[0.22em]"
+              className="h-12 px-5 text-[0.75rem] tracking-[0.08em] sm:h-14 sm:px-8 sm:text-sm sm:tracking-[0.22em]"
             >
               <Link to={cta.href}>
                 {cta.label}

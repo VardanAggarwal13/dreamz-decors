@@ -15,7 +15,7 @@ const buttonVariants = cva(
         link: 'bg-transparent text-ink underline-offset-4 hover:underline',
       },
       size: {
-        sm: 'h-8 whitespace-nowrap px-3 text-[11px] uppercase tracking-[0.14em] sm:h-9 sm:px-4 sm:text-xs sm:tracking-[0.18em]',
+        sm: 'h-8 whitespace-nowrap px-3 text-[0.75rem] uppercase tracking-[0.14em] sm:h-9 sm:px-4 sm:text-xs sm:tracking-[0.18em]',
         md: 'h-10 whitespace-nowrap px-4 text-xs uppercase tracking-[0.12em] sm:h-11 sm:px-6 sm:text-sm sm:tracking-[0.18em]',
         lg: 'h-12 whitespace-nowrap px-4 text-xs uppercase tracking-[0.1em] sm:h-14 sm:px-8 sm:text-sm sm:tracking-[0.22em]',
         icon: 'h-9 w-9 sm:h-10 sm:w-10',

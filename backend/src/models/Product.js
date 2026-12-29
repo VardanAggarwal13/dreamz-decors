@@ -37,7 +37,7 @@ const productSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-productSchema.pre('validate', function (next) {
+productSchema.pre('validate', function () {
   if (this.slug) {
     this.slug = String(this.slug)
       .toLowerCase()
@@ -51,7 +51,6 @@ productSchema.pre('validate', function (next) {
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-+|-+$/g, '');
   }
-  next();
 });
 
 productSchema.index({ title: 'text', description: 'text', tags: 'text' });

@@ -84,9 +84,9 @@ export default function AdminCustomers() {
 
       {/* Desktop: table */}
       <div className="mt-6 hidden overflow-x-auto rounded-2xl border border-hairline/60 bg-bone lg:block">
-        <table className="w-full min-w-[640px] text-sm">
+        <table className="w-full min-w-[40rem] text-sm">
           <thead>
-            <tr className="border-b border-hairline/60 text-left text-[11px] uppercase tracking-wide text-ink-muted">
+            <tr className="border-b border-hairline/60 text-left text-[0.75rem] uppercase tracking-wide text-ink-muted">
               <th className="px-4 py-3 font-medium">Actions</th>
               <th className="px-4 py-3 font-medium">Name</th>
               <th className="px-4 py-3 font-medium">Email</th>
@@ -158,7 +158,7 @@ export default function AdminCustomers() {
               <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-ink font-display text-lg text-bone">{initials(viewing.name)}</span>
               <div className="min-w-0">
                 <p className="truncate font-medium text-ink">{viewing.name}</p>
-                <span className={`mt-1 inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase ${viewing.role === 'admin' ? 'bg-gold/15 text-gold-deep' : 'bg-bone-muted text-ink-muted'}`}>
+                <span className={`mt-1 inline-block rounded-full px-2 py-0.5 text-[0.6875rem] font-semibold uppercase ${viewing.role === 'admin' ? 'bg-gold/15 text-gold-deep' : 'bg-bone-muted text-ink-muted'}`}>
                   {viewing.role}
                 </span>
               </div>

@@ -19,13 +19,13 @@ export default function AuthShell({ eyebrow, title, description, points = [], ct
 
           <div className="my-auto">
             {eyebrow && (
-              <p className="text-[10px] uppercase tracking-[0.38em] text-gold-deep">{eyebrow}</p>
+              <p className="text-[0.6875rem] uppercase tracking-[0.38em] text-gold-deep">{eyebrow}</p>
             )}
             <h1 className="mt-3 font-display text-[2.4rem] leading-tight text-ink">
               {title}
             </h1>
             {description && (
-              <p className="mt-3 max-w-[300px] text-sm leading-7 text-ink-soft">{description}</p>
+              <p className="mt-3 max-w-[18.75rem] text-sm leading-7 text-ink-soft">{description}</p>
             )}
 
             {points.length > 0 && (
@@ -45,7 +45,7 @@ export default function AuthShell({ eyebrow, title, description, points = [], ct
           {cta && (
             <Link
               to={cta.href}
-              className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.28em] text-ink-muted transition-colors hover:text-gold-deep"
+              className="inline-flex items-center gap-2 text-[0.6875rem] uppercase tracking-[0.28em] text-ink-muted transition-colors hover:text-gold-deep"
             >
               {cta.label}
               <FiArrowRight size={12} />
@@ -56,7 +56,7 @@ export default function AuthShell({ eyebrow, title, description, points = [], ct
 
       {/* ── Right: form panel ───────────────────────────────── */}
       <div className="flex flex-1 items-center justify-center bg-bone-soft px-6 py-10 sm:px-14 sm:py-14">
-        <div className="w-full max-w-[400px]">
+        <div className="w-full max-w-[25rem]">
 
           <div className="mb-8 flex justify-center sm:mb-10 lg:hidden lg:justify-start">
             <Logo variant="horizontal" />

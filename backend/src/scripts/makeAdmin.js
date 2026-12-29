@@ -16,7 +16,7 @@ const run = async () => {
   const user = await User.findOneAndUpdate(
     { email: email.toLowerCase().trim() },
     { role: 'admin' },
-    { new: true }
+    { returnDocument: 'after' }
   ).select('name email role');
 
   if (!user) console.error(`✗ No user found with email: ${email}`);

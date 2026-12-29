@@ -92,7 +92,7 @@ export default function ImageInput({
         <button
           type="button"
           onClick={() => setGuideOpen(true)}
-          className="inline-flex items-center gap-1 text-[11px] font-medium text-gold-deep transition hover:text-ink hover:underline"
+          className="inline-flex items-center gap-1 text-[0.75rem] font-medium text-gold-deep transition hover:text-ink hover:underline"
         >
           <FiHelpCircle size={13} /> Dimension Guide
         </button>
@@ -121,12 +121,12 @@ export default function ImageInput({
 
             {/* Detected Dimensions Floating Pill */}
             {info && (
-              <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between rounded-lg bg-ink/80 px-2.5 py-1 text-[11px] font-medium text-bone backdrop-blur-md">
+              <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between rounded-lg bg-ink/80 px-2.5 py-1 text-[0.75rem] font-medium text-bone backdrop-blur-md">
                 <span className="flex items-center gap-1.5 font-mono">
                   {info.width} × {info.height} px
                   <span className="text-gold font-sans font-semibold">({info.ratio})</span>
                 </span>
-                <span className="flex items-center gap-1 text-[10px]">
+                <span className="flex items-center gap-1 text-[0.6875rem]">
                   {info.isOptimal ? (
                     <span className="text-emerald-400 flex items-center gap-1">
                       <FiCheckCircle size={12} /> Optimal
@@ -145,7 +145,7 @@ export default function ImageInput({
 
           {/* Dimension Details Info Banner */}
           {info && info.isLowRes && (
-            <div className="rounded-lg border border-amber-300/50 bg-amber-50 p-2 text-[11px] text-amber-800 flex items-start gap-1.5">
+            <div className="rounded-lg border border-amber-300/50 bg-amber-50 p-2 text-[0.75rem] text-amber-800 flex items-start gap-1.5">
               <FiAlertCircle size={14} className="mt-0.5 shrink-0" />
               <span>Image resolution is below the recommended minimum ({recommendedDimensions}). Sharpness on larger displays may be reduced.</span>
             </div>
@@ -164,7 +164,7 @@ export default function ImageInput({
             <span className="text-xs font-semibold text-ink-soft group-hover:text-gold-deep">
               {uploading ? 'Uploading to Cloudinary…' : 'Click to browse & upload image'}
             </span>
-            <span className="text-[11px] text-ink-muted">
+            <span className="text-[0.75rem] text-ink-muted">
               Recommended: {recommendedDimensions}
             </span>
           </button>
@@ -193,7 +193,7 @@ export default function ImageInput({
       )}
 
       <input ref={fileRef} type="file" accept="image/*" onChange={upload} className="hidden" />
-      {hint && <span className="mt-1.5 block text-[11px] text-ink-muted">{hint}</span>}
+      {hint && <span className="mt-1.5 block text-[0.75rem] text-ink-muted">{hint}</span>}
 
       {/* Guide Modal */}
       <DimensionGuideModal open={guideOpen} onClose={() => setGuideOpen(false)} />

@@ -106,7 +106,7 @@ export default function ProductCarousel({
             <div
               key={i}
               data-carousel-item
-              className="w-[195px] xs:w-[215px] sm:w-[240px] md:w-[250px] shrink-0 snap-start rounded-2xl border border-hairline/60 bg-bone-soft p-3"
+              className="w-[clamp(11rem,55vw,15.625rem)] shrink-0 snap-start rounded-2xl border border-hairline/60 bg-bone-soft p-3"
             >
               <div className="aspect-[3/4] w-full animate-pulse rounded-xl bg-bone-muted" />
               <div className="mt-3 space-y-2">
@@ -121,7 +121,7 @@ export default function ProductCarousel({
             <div
               key={product.id || product.slug}
               data-carousel-item
-              className="w-[195px] xs:w-[215px] sm:w-[240px] md:w-[250px] shrink-0 snap-start"
+              className="w-[clamp(11rem,55vw,15.625rem)] shrink-0 snap-start"
             >
               <ProductCard product={product} />
             </div>

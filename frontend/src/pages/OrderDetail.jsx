@@ -76,7 +76,7 @@ function ProgressTracker({ status }) {
               {/* Connector line for desktop */}
               {i < TRACKER_STEPS.length - 1 && (
                 <div
-                  className={`hidden sm:block absolute left-[50%] top-4 h-[2px] w-full transition-colors ${
+                  className={`hidden sm:block absolute left-[50%] top-4 h-[0.125rem] w-full transition-colors ${
                     i < current ? 'bg-gold' : 'bg-hairline'
                   }`}
                   aria-hidden="true"
@@ -103,7 +103,7 @@ function ProgressTracker({ status }) {
                 >
                   {step.label}
                 </p>
-                <p className="mt-0.5 text-[11px] text-ink-muted hidden sm:block">
+                <p className="mt-0.5 text-[0.75rem] text-ink-muted hidden sm:block">
                   {step.desc}
                 </p>
               </div>
@@ -214,7 +214,7 @@ export default function OrderDetail() {
       {loading ? (
         <div className="mt-6 space-y-6">
           <div className="h-28 animate-pulse rounded-2xl border border-hairline/60 bg-bone" />
-          <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
             <div className="space-y-6">
               <div className="h-56 animate-pulse rounded-2xl border border-hairline/60 bg-bone" />
               <div className="h-44 animate-pulse rounded-2xl border border-hairline/60 bg-bone" />
@@ -247,7 +247,7 @@ export default function OrderDetail() {
                     type="button"
                     onClick={copyOrderId}
                     title="Copy full Order ID"
-                    className="inline-flex items-center gap-1 rounded-md border border-hairline bg-bone-muted/60 px-2 py-0.5 text-[11px] font-mono font-medium text-ink-muted transition hover:border-gold hover:text-gold-deep"
+                    className="inline-flex items-center gap-1 rounded-md border border-hairline bg-bone-muted/60 px-2 py-0.5 text-[0.75rem] font-mono font-medium text-ink-muted transition hover:border-gold hover:text-gold-deep"
                   >
                     {copied ? <FiCheck size={12} className="text-accent" /> : <FiCopy size={12} />}
                     <span>{copied ? 'Copied' : 'Copy'}</span>
@@ -292,7 +292,7 @@ export default function OrderDetail() {
           </section>
 
           {/* Balanced 2-Column Grid Architecture */}
-          <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-[1.45fr_1fr]">
+          <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
             {/* ── LEFT COLUMN: Items, Shipping Address & Transit Guarantee ── */}
             <div className="space-y-6 min-w-0">
               {/* Card 1: Ordered Artworks */}
@@ -362,7 +362,7 @@ export default function OrderDetail() {
                                 {opts.map((o, optIdx) => (
                                   <span
                                     key={optIdx}
-                                    className="inline-flex items-center rounded-md border border-hairline bg-bone-soft px-2 py-0.5 text-[11px] text-ink-soft"
+                                    className="inline-flex items-center rounded-md border border-hairline bg-bone-soft px-2 py-0.5 text-[0.75rem] text-ink-soft"
                                   >
                                     <strong className="mr-1 text-ink">{o.label}:</strong> {o.val}
                                   </span>
@@ -400,12 +400,12 @@ export default function OrderDetail() {
                       Delivery &amp; Shipping Address
                     </h2>
                   </div>
-                  <span className="text-[11px] font-medium text-accent">Insured Express Courier</span>
+                  <span className="text-[0.75rem] font-medium text-accent">Insured Express Courier</span>
                 </div>
 
                 <div className="mt-4 grid gap-4 sm:grid-cols-2">
                   <div className="text-xs leading-relaxed text-ink-soft">
-                    <p className="text-[11px] font-medium uppercase tracking-wider text-ink-muted">
+                    <p className="text-[0.75rem] font-medium uppercase tracking-wider text-ink-muted">
                       Recipient
                     </p>
                     <p className="mt-1 font-semibold text-ink text-sm">
@@ -419,7 +419,7 @@ export default function OrderDetail() {
                   </div>
 
                   <div className="text-xs leading-relaxed text-ink-soft">
-                    <p className="text-[11px] font-medium uppercase tracking-wider text-ink-muted">
+                    <p className="text-[0.75rem] font-medium uppercase tracking-wider text-ink-muted">
                       Destination Address
                     </p>
                     <address className="mt-1 not-italic">
@@ -524,13 +524,13 @@ export default function OrderDetail() {
                   {order.payment?.razorpayPaymentId && (
                     <div className="flex items-center justify-between">
                       <span className="text-ink-muted">Payment Ref:</span>
-                      <span className="font-mono text-[11px] font-medium text-ink">
+                      <span className="font-mono text-[0.75rem] font-medium text-ink">
                         {order.payment.razorpayPaymentId}
                       </span>
                     </div>
                   )}
 
-                  <div className="mt-3 flex items-center gap-1.5 rounded-lg border border-hairline/60 bg-bone-soft/60 px-3 py-2 text-[11px] text-ink-muted">
+                  <div className="mt-3 flex items-center gap-1.5 rounded-lg border border-hairline/60 bg-bone-soft/60 px-3 py-2 text-[0.75rem] text-ink-muted">
                     <FiCheckCircle size={13} className="text-accent shrink-0" />
                     <span>256-Bit SSL Encrypted &amp; Verified</span>
                   </div>

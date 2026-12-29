@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { FiX, FiBell } from 'react-icons/fi';
 import { toast } from 'sonner';
 import { useAuthStore } from '@/store/authStore';
@@ -12,12 +13,14 @@ import { isPushSupported, isSubscribed, enablePush, pushPermission } from '@/lib
 const seenKey = (userId) => `dd:push-prompt-seen:${userId}`;
 
 export default function PushOptInModal() {
+  // Never interrupt work in the admin panel.
+  const onAdmin = useLocation().pathname.startsWith('/admin');
   const userId = useAuthStore((s) => s.user?.id);
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    if (!userId) {
+    if (!userId || onAdmin) {
       setOpen(false);
       return undefined;
     }
@@ -43,7 +46,7 @@ export default function PushOptInModal() {
       cancelled = true;
       if (timer) clearTimeout(timer);
     };
-  }, [userId]);
+  }, [userId, onAdmin]);
 
   const markSeen = () => {
     try {

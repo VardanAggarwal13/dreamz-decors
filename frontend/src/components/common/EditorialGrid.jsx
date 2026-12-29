@@ -18,7 +18,7 @@ export default function EditorialGrid({ items = [], columns = 3, className = '' 
           key={item.href || item.title}
           as={Link}
           to={item.href}
-          className="group relative min-h-[420px] sm:min-h-[460px] overflow-hidden rounded-3xl border border-hairline/70 bg-bone-soft shadow-[0_12px_36px_rgba(22,22,22,0.06)] transition-all duration-500 hover:border-gold/70 hover:shadow-[0_20px_48px_rgba(22,22,22,0.14)]"
+          className="group relative min-h-[26.25rem] sm:min-h-[28.75rem] overflow-hidden rounded-3xl border border-hairline/70 bg-bone-soft shadow-[0_12px_36px_rgba(22,22,22,0.06)] transition-all duration-500 hover:border-gold/70 hover:shadow-[0_20px_48px_rgba(22,22,22,0.14)]"
           interactive
         >
           {/* Image */}
@@ -44,7 +44,7 @@ export default function EditorialGrid({ items = [], columns = 3, className = '' 
           <div className="relative flex h-full flex-col justify-end p-5 sm:p-7">
             {/* Eyebrow chip */}
             {item.eyebrow && (
-              <span className="mb-2.5 inline-block w-fit rounded-full border border-gold/40 bg-black/60 px-3 py-0.5 text-[9px] font-bold uppercase tracking-[0.24em] text-gold shadow-sm backdrop-blur-md">
+              <span className="mb-2.5 inline-block w-fit rounded-full border border-gold/40 bg-black/60 px-3 py-0.5 text-[0.6875rem] font-bold uppercase tracking-[0.24em] text-gold shadow-sm backdrop-blur-md">
                 {item.eyebrow}
               </span>
             )}
@@ -62,7 +62,7 @@ export default function EditorialGrid({ items = [], columns = 3, className = '' 
             )}
 
             {/* CTA Pill */}
-            <span className="mt-4 inline-flex w-fit items-center gap-2 rounded-full border border-white/30 bg-white/15 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-white backdrop-blur-sm transition-all duration-300 group-hover:border-gold group-hover:bg-gold group-hover:text-ink group-hover:shadow-[0_4px_16px_rgba(197,158,89,0.3)]">
+            <span className="mt-4 inline-flex w-fit items-center gap-2 rounded-full border border-white/30 bg-white/15 px-3.5 py-1.5 text-[0.6875rem] font-semibold uppercase tracking-[0.22em] text-white backdrop-blur-sm transition-all duration-300 group-hover:border-gold group-hover:bg-gold group-hover:text-ink group-hover:shadow-[0_4px_16px_rgba(197,158,89,0.3)]">
               {item.ctaLabel || 'Explore'}
               <FiArrowRight size={11} className="transition-transform duration-300 group-hover:translate-x-1" />
             </span>

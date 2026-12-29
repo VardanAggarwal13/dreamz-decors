@@ -27,12 +27,12 @@ export default function OrderSuccess() {
     <div className="bg-bone">
       <Seo title="Order Confirmed — DreamzDecor" canonical={`/order-success/${orderId}`} noIndex />
 
-      <div className="container-page flex min-h-[70vh] flex-col items-center justify-center py-16 text-center">
+      <div className="container-page flex min-h-[70vh] flex-col items-center justify-center py-section-lg text-center">
         <div className="flex h-16 w-16 items-center justify-center rounded-full border border-gold/30 bg-gold/15">
           <FiCheck size={30} className="text-gold-deep" />
         </div>
 
-        <p className="mt-6 text-[11px] font-medium uppercase tracking-[0.3em] text-gold-deep">Thank you</p>
+        <p className="mt-6 text-[0.75rem] font-medium uppercase tracking-[0.3em] text-gold-deep">Thank you</p>
         <h1 className="mt-3 font-display text-4xl text-ink sm:text-5xl">Order confirmed</h1>
         <p className="mt-3 max-w-md text-sm leading-7 text-ink-soft">
           Your order <span className="font-medium text-ink">{shortId(orderId)}</span> has been placed.

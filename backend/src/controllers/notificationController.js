@@ -50,7 +50,7 @@ export const markRead = asyncHandler(async (req, res) => {
   const notif = await Notification.findOneAndUpdate(
     { _id: req.params.id, user: req.user._id },
     { read: true, readAt: new Date() },
-    { new: true }
+    { returnDocument: 'after' }
   );
   if (!notif) {
     res.status(404);
@@ -110,7 +110,7 @@ export const subscribePush = asyncHandler(async (req, res) => {
       keys,
       userAgent: req.headers['user-agent'],
     },
-    { new: true, upsert: true, setDefaultsOnInsert: true }
+    { returnDocument: 'after', upsert: true, setDefaultsOnInsert: true }
   );
 
   res.status(201).json({ success: true, data: { _id: sub._id } });

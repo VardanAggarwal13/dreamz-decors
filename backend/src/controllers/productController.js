@@ -1,7 +1,7 @@
 import asyncHandler from 'express-async-handler';
 import Product from '../models/Product.js';
 import Category from '../models/Category.js';
-import { buildPagination, buildPaginationMeta, paginationPresets, parseNumber } from '../utils/query.js';
+import { buildPagination, buildPaginationMeta, paginationPresets, parseNumber, PUBLIC_CACHE } from '../utils/query.js';
 
 import mongoose from 'mongoose';
 
@@ -79,7 +79,19 @@ export const listProducts = asyncHandler(async (req, res) => {
     limit,
     paginationPresets.product
   );
-  const sortBy = normalizedSearch
+  // Text search matches whole words only. When it finds nothing ("ganesh" for
+  // "Ganesha"), fall back to matching parts of words.
+  let ranked = Boolean(normalizedSearch);
+  if (normalizedSearch && !(await Product.exists(filter))) {
+    delete filter.$text;
+    ranked = false;
+    filter.$and = normalizedSearch.split(/\s+/).slice(0, 8).map((word) => {
+      const rx = new RegExp(escapeRegex(word), 'i');
+      return { $or: [{ title: rx }, { tags: rx }, { description: rx }] };
+    });
+  }
+
+  const sortBy = ranked
     ? { score: { $meta: 'textScore' }, createdAt: -1, _id: -1 }
     : SORT_MAP[sort] || SORT_MAP.new;
   const query = Product.find(filter)
@@ -95,7 +107,7 @@ export const listProducts = asyncHandler(async (req, res) => {
     Product.countDocuments(filter),
   ]);
 
-  res.set('Cache-Control', 'no-cache, no-store, must-revalidate');
+  res.set('Cache-Control', PUBLIC_CACHE);
   res.json({
     success: true,
     data: items,
@@ -165,7 +177,7 @@ export const getProduct = asyncHandler(async (req, res) => {
     res.status(404);
     throw new Error('Product not found');
   }
-  res.set('Cache-Control', 'no-cache, no-store, must-revalidate');
+  res.set('Cache-Control', PUBLIC_CACHE);
   res.json({ success: true, data: product });
 });
 
@@ -222,7 +234,7 @@ export const updateProduct = asyncHandler(async (req, res) => {
     }
   }
   const product = await Product.findByIdAndUpdate(req.params.id, payload, {
-    new: true,
+    returnDocument: 'after',
     runValidators: true,
   });
   if (!product) {

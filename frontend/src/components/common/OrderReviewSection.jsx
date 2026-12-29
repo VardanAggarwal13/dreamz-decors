@@ -122,7 +122,7 @@ function ReviewModal({ open, onClose, order, item, existingReview, onSuccess }) 
         {/* Modal Header */}
         <div className="flex items-center gap-2 text-gold-deep mb-1.5 sm:mb-2 pr-8">
           <FiShield size={17} />
-          <span className="text-[10px] font-bold uppercase tracking-[0.2em]">
+          <span className="text-[0.6875rem] font-bold uppercase tracking-[0.2em]">
             Verified Collector Review
           </span>
         </div>
@@ -147,9 +147,9 @@ function ReviewModal({ open, onClose, order, item, existingReview, onSuccess }) 
               {item.title}
             </h4>
             {optionString && (
-              <p className="text-[11px] text-ink-muted truncate mt-0.5">{optionString}</p>
+              <p className="text-[0.75rem] text-ink-muted truncate mt-0.5">{optionString}</p>
             )}
-            <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700 mt-1">
+            <span className="inline-flex items-center gap-1 text-[0.6875rem] font-semibold text-emerald-700 mt-1">
               <FiCheck size={11} /> Delivered &amp; Verified Purchase
             </span>
           </div>
@@ -190,7 +190,7 @@ function ReviewModal({ open, onClose, order, item, existingReview, onSuccess }) 
               Detailed Collector Review
             </label>
             <textarea
-              className="w-full rounded-xl border border-hairline/80 bg-white px-3.5 py-2.5 text-xs text-ink placeholder:text-ink-muted/70 outline-none focus:border-gold focus:ring-1 focus:ring-gold transition resize-y min-h-[90px]"
+              className="w-full rounded-xl border border-hairline/80 bg-white px-3.5 py-2.5 text-xs text-ink placeholder:text-ink-muted/70 outline-none focus:border-gold focus:ring-1 focus:ring-gold transition resize-y min-h-[5.625rem]"
               rows={3}
               placeholder="Share thoughts on the canvas texture, colors, print depth, framing, or doorstep delivery..."
               value={comment}
@@ -200,7 +200,7 @@ function ReviewModal({ open, onClose, order, item, existingReview, onSuccess }) 
           </div>
 
           {/* Note */}
-          <div className="rounded-lg bg-gold/10 border border-gold/30 p-2.5 text-[11px] text-ink-soft leading-relaxed">
+          <div className="rounded-lg bg-gold/10 border border-gold/30 p-2.5 text-[0.75rem] text-ink-soft leading-relaxed">
             🛡️ <strong>Collector Authenticity Guarantee:</strong> Your review will be published as an authenticated buyer review. Reviews can be added or updated within 30 days of placing your order.
           </div>
 
@@ -271,7 +271,7 @@ export default function OrderReviewSection({ order }) {
       <div className="border-b border-hairline/70 pb-4">
         <div className="flex items-center gap-2">
           <FiMessageSquare className="text-gold-deep" size={17} />
-          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-deep">
+          <span className="text-[0.6875rem] font-bold uppercase tracking-[0.2em] text-gold-deep">
             Collector Feedback
           </span>
         </div>
@@ -338,12 +338,12 @@ export default function OrderReviewSection({ order }) {
                     </h4>
                   )}
                   {optionString && (
-                    <p className="text-[11px] sm:text-xs text-ink-muted truncate mt-0.5">{optionString}</p>
+                    <p className="text-[0.75rem] sm:text-xs text-ink-muted truncate mt-0.5">{optionString}</p>
                   )}
                   {hasReviewed && (
                     <div className="mt-1.5 flex flex-wrap items-center gap-2">
                       <Stars value={review.rating || 5} size={14} />
-                      <span className="text-[10px] sm:text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                      <span className="text-[0.6875rem] sm:text-[0.75rem] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
                         ✓ Reviewed ({review.rating}/5)
                       </span>
                     </div>
@@ -379,11 +379,11 @@ export default function OrderReviewSection({ order }) {
                     </button>
                   )
                 ) : !isDelivered ? (
-                  <span className="text-[11px] text-center w-full sm:w-auto text-ink-muted bg-bone-soft px-3 py-1.5 rounded-lg border border-hairline/60">
+                  <span className="text-[0.75rem] text-center w-full sm:w-auto text-ink-muted bg-bone-soft px-3 py-1.5 rounded-lg border border-hairline/60">
                     Awaiting Delivery
                   </span>
                 ) : (
-                  <span className="text-[11px] text-center w-full sm:w-auto text-ink-muted bg-stone-50 px-3 py-1.5 rounded-lg border border-stone-200">
+                  <span className="text-[0.75rem] text-center w-full sm:w-auto text-ink-muted bg-stone-50 px-3 py-1.5 rounded-lg border border-stone-200">
                     Review Expired
                   </span>
                 )}

@@ -17,6 +17,9 @@ const frameKey = (frame) => {
   return RENAMED_FRAMES[key] || key;
 };
 
+// A product sold in sizes cannot be made or shipped until one is chosen.
+export const needsSize = (product, options) => Boolean(product.variants?.some((v) => v.size) && !options?.size);
+
 /**
  * Resolve a product + options ({ size, frame }) to its price and stock.
  * Mirrors the variant selection on the product page.

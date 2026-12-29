@@ -68,7 +68,7 @@ export default function AccountMenu() {
       >
         {initial}
         {unread > 0 && (
-          <span className="absolute -top-1 -right-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-accent px-1 text-[9px] font-bold text-bone ring-2 ring-bone shadow-sm">
+          <span className="absolute -top-1 -right-1 flex h-4 min-w-[1rem] items-center justify-center rounded-full bg-accent px-1 text-[0.6875rem] font-bold text-bone ring-2 ring-bone shadow-sm">
             {unread > 99 ? '99+' : unread}
           </span>
         )}
@@ -96,7 +96,7 @@ export default function AccountMenu() {
                 Cart
               </span>
               {cartCount > 0 && (
-                <span className="grid h-5 min-w-[20px] place-items-center rounded-full bg-accent px-1 text-[10px] font-bold text-bone">
+                <span className="grid h-5 min-w-[1.25rem] place-items-center rounded-full bg-accent px-1 text-[0.6875rem] font-bold text-bone">
                   {cartCount}
                 </span>
               )}
@@ -113,7 +113,7 @@ export default function AccountMenu() {
                   {label}
                 </span>
                 {to === '/account/notifications' && unread > 0 && (
-                  <span className="grid h-5 min-w-[20px] place-items-center rounded-full bg-accent px-1 text-[10px] font-bold text-bone">
+                  <span className="grid h-5 min-w-[1.25rem] place-items-center rounded-full bg-accent px-1 text-[0.6875rem] font-bold text-bone">
                     {unread}
                   </span>
                 )}

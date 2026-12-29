@@ -31,11 +31,10 @@ const newsletterSubscriberSchema = new mongoose.Schema(
 );
 
 // Generate an unsubscribe token on first create if one isn't set.
-newsletterSubscriberSchema.pre('save', function ensureToken(next) {
+newsletterSubscriberSchema.pre('save', function ensureToken() {
   if (!this.unsubscribeToken) {
     this.unsubscribeToken = crypto.randomBytes(24).toString('hex');
   }
-  next();
 });
 
 export default mongoose.model('NewsletterSubscriber', newsletterSubscriberSchema);

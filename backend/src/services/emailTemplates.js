@@ -19,7 +19,7 @@ const COLORS = {
   muted: '#9a948a',
 };
 
-export function normalizeOrigin(input) {
+function parseOrigin(input) {
   if (!input || typeof input !== 'string') return null;
   const trimmed = input.trim();
   if (!trimmed.startsWith('http://') && !trimmed.startsWith('https://')) return null;
@@ -29,6 +29,23 @@ export function normalizeOrigin(input) {
   } catch {
     return null;
   }
+}
+
+// Origins come from request headers, which anyone can set. Email links may only
+// ever point at our own site, or a reset link could hand its token to a stranger.
+export function normalizeOrigin(input) {
+  const origin = parseOrigin(input);
+  if (!origin) return null;
+  const ours = [
+    ...(process.env.CLIENT_URL || '').split(','),
+    process.env.LIVE_SITE_URL,
+    process.env.SITE_URL,
+    'https://www.dreamdecords.com',
+    'https://dreamdecords.com',
+  ].map(parseOrigin);
+  if (ours.includes(origin)) return origin;
+  const local = ['localhost', '127.0.0.1'].includes(new URL(origin).hostname);
+  return local && process.env.NODE_ENV !== 'production' ? origin : null;
 }
 
 export function isLocalhost(urlStr) {

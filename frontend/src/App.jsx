@@ -35,6 +35,7 @@ const Orders = lazy(() => import('@/pages/Orders'));
 const OrderDetail = lazy(() => import('@/pages/OrderDetail'));
 const Wishlist = lazy(() => import('@/pages/Wishlist'));
 const ContentPage = lazy(() => import('@/pages/ContentPage'));
+const SizeGuide = lazy(() => import('@/pages/SizeGuide'));
 import ScrollToTop from '@/components/common/ScrollToTop';
 import MobileCartToast from '@/components/common/MobileCartToast';
 import { NotificationBootstrap } from '@/components/common/NotificationBootstrap';
@@ -203,6 +204,7 @@ export default function App() {
             <Route path="notifications" element={<AccountNotifications />} />
             <Route path="profile" element={<AccountProfile />} />
           </Route>
+          <Route path="/size-guide" element={<SizeGuide />} />
           <Route path="/about" element={<ContentPage pageKey="about" />} />
           <Route path="/shipping" element={<ContentPage pageKey="shipping" />} />
           <Route path="/faq" element={<ContentPage pageKey="faq" />} />

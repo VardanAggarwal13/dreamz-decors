@@ -25,15 +25,14 @@ import {
   faqSchema,
 } from '../src/lib/seo.js';
 import { HOME_META, SHOP_META, PAGE_META, categoryMeta, productMeta } from '../src/lib/seoContent.js';
+import { SIZE_GUIDE } from '../src/lib/guides.js';
+import { esc, page as screen, homeScreen, listScreen, productScreen, textScreen } from '../src/lib/shell.js';
 import { listUrl } from '../src/lib/pageData.js';
-import { contentPages, homeContent } from '../src/lib/siteContent.js';
+import { contentPages, homeContent, navMenu as defaultMenu } from '../src/lib/siteContent.js';
 import { DESKTOP_QUERY, HERO_FALLBACK_IMAGE, heroMobile, heroDesktop, productMain } from '../src/lib/imageSets.js';
 
 const DIST = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../dist');
 const API = (process.env.SEO_API_URL || process.env.VITE_API_URL || 'https://api.dreamdecords.com/api').replace(/\/$/, '');
-
-const esc = (value = '') =>
-  String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 async function getJson(endpoint) {
   // The API may be waking from sleep, so allow it time.
@@ -56,9 +55,7 @@ const preload = ({ srcSet, sizes }, media) =>
     ? `<link rel="preload" as="image" fetchpriority="high" imagesrcset="${esc(srcSet)}" imagesizes="${esc(sizes)}"${media ? ` media="${media}"` : ''} />`
     : '';
 
-const link = (href, text) => `<li><a href="${esc(href)}">${esc(text)}</a></li>`;
-
-function render(template, { route, title, description, image, type = 'website', schema = [], heading, body = '', preloads = [], data }) {
+function render(template, { route, title, description, image, type = 'website', schema = [], heading, content, preloads = [], data }) {
   const url = absoluteUrl(route);
   const ogImage = absoluteUrl(image || DEFAULT_OG_IMAGE);
   const meta = (attr, name, content) =>
@@ -73,8 +70,6 @@ function render(template, { route, title, description, image, type = 'website', 
     ),
     ...(data ? [`<script type="application/json" id="page-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`] : []),
   ].join('\n    ');
-
-  const content = `<main class="container-page py-10"><h1 class="font-display text-3xl text-ink">${esc(heading)}</h1><p class="mt-3 text-ink-soft">${esc(description)}</p>${body}</main>`;
 
   return [
     meta('name', 'description', description),
@@ -106,34 +101,43 @@ async function main() {
   }
 
   const override = async (key) => (await getJson(`/content/${key}`).catch(() => null))?.data;
-  const categoryLinks = `<ul>${categories.map((c) => link(`/${c.slug}`, c.title)).join('')}</ul>`;
-  const productList = (items) => `<ul class="mt-6">${items.map((p) => link(`/product/${p.slug}`, p.title)).join('')}</ul>`;
-
   const listData = async (category) => {
     const url = listUrl({ category });
     const body = await getJson(url).catch(() => null);
     return body && { url, body };
   };
 
-  const heroImage = (await override('home'))?.hero?.image || homeContent.hero.image || HERO_FALLBACK_IMAGE;
+  const homeOverride = await override('home');
+  const hero = { ...homeContent.hero, ...(homeOverride?.hero || {}) };
+  hero.image = hero.image || HERO_FALLBACK_IMAGE;
+
+  // Header as the app draws it: announcement and menu come from the admin panel.
+  const settings = (await getJson('/settings').catch(() => null))?.data;
+  const chrome = {
+    announcement: settings?.announcement,
+    menu: (await override('navigation'))?.menu?.length ? (await override('navigation')).menu : defaultMenu,
+  };
+  const newest = products.slice(0, 12);
+  const bestsellers = (await getJson('/products?sort=bestselling&limit=8').catch(() => null))?.data || newest.slice(0, 8);
 
   const pages = [
     {
       route: '/',
       preloads: [
-        preload(heroMobile(heroImage), `not all and ${DESKTOP_QUERY}`),
-        preload(heroDesktop(heroImage), DESKTOP_QUERY),
+        preload(heroMobile(hero.image), `not all and ${DESKTOP_QUERY}`),
+        preload(heroDesktop(hero.image), DESKTOP_QUERY),
       ],
       ...HOME_META,
       schema: [organizationSchema(), websiteSchema()],
-      body: categoryLinks + productList(products.slice(0, 12)),
+      content: homeScreen(hero, bestsellers),
     },
     {
       route: '/shop',
       data: await listData(),
       ...SHOP_META,
       schema: [collectionSchema({ name: SHOP_META.title, path: '/shop', products })],
-      body: categoryLinks + productList(products),
+      // The first page only; every product is listed in the sitemap.
+      content: listScreen({ heading: SHOP_META.heading, blurb: SHOP_META.description, categories, products: newest }),
     },
   ];
 
@@ -151,19 +155,42 @@ async function main() {
         breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Shop', path: '/shop' }, { name: category.title, path: route }]),
         collectionSchema({ name: meta.title, path: route, products: items }),
       ],
-      body: productList(items),
+      content: listScreen({
+        heading: meta.heading,
+        blurb: category.blurb || meta.description,
+        categories,
+        products: items.slice(0, 12),
+        intro: meta.intro,
+      }),
     });
   }
+
+  pages.push({
+    route: '/size-guide',
+    ...SIZE_GUIDE,
+    schema: [breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Size Guide', path: '/size-guide' }])],
+    content: textScreen({
+      heading: SIZE_GUIDE.heading,
+      intro: SIZE_GUIDE.intro,
+      body: `<table class="w-full text-left"><tr><th>Inches</th><th>Centimetres</th><th>Frame options</th></tr>${SIZE_GUIDE.sizes
+        .map((r) => `<tr><td>${r.size}</td><td>${r.cm}</td><td>${esc(r.frames)}</td></tr>`)
+        .join('')}</table>${SIZE_GUIDE.tips.map((t) => `<h2 class="font-display text-xl text-ink">${esc(t.title)}</h2><p>${esc(t.text)}</p>`).join('')}`,
+    }),
+  });
 
   for (const [key, meta] of Object.entries(PAGE_META)) {
     const page = (await override(key)) || contentPages[key];
     const faqs = key === 'faq' ? (page.sections || []).flatMap((s) => s.faqs || []) : [];
+    const heading = page.title || meta.title.split(' | ')[0];
     pages.push({
       route: `/${key}`,
       ...meta,
-      heading: page.title || meta.title.split(' | ')[0],
       schema: faqs.length ? [faqSchema(faqs)] : [],
-      body: faqs.map((f) => `<h2 class="mt-6">${esc(f.question)}</h2><p>${esc(f.answer)}</p>`).join(''),
+      content: textScreen({
+        heading,
+        intro: page.intro || meta.description,
+        body: faqs.map((f) => `<h2 class="font-semibold text-ink">${esc(f.question)}</h2><p>${esc(f.answer)}</p>`).join(''),
+      }),
     });
   }
 
@@ -177,7 +204,6 @@ async function main() {
       route,
       data: detail && { url: `/products/${p.slug}`, body: detail },
       ...productMeta(p),
-      heading: p.title,
       type: 'product',
       image,
       preloads: image ? [preload(productMain(image))] : [],
@@ -190,19 +216,14 @@ async function main() {
           { name: p.title, path: route },
         ]),
       ],
-      body:
-        (image
-          ? `<img src="${esc(productMain(image).src)}" srcset="${esc(productMain(image).srcSet || '')}" sizes="${productMain(image).sizes}" alt="${esc(p.title)}" />`
-          : '') +
-        `<p>${esc(p.description || '')}</p><p>From ₹${Number(p.price).toLocaleString('en-IN')}</p>` +
-        (category ? `<ul>${link(`/${category}`, `More ${p.category.title}`)}</ul>` : ''),
+      content: productScreen(p),
     });
   }
 
   for (const page of pages) {
     const file = path.join(DIST, page.route, 'index.html');
     await mkdir(path.dirname(file), { recursive: true });
-    await writeFile(file, render(template, page));
+    await writeFile(file, render(template, { ...page, content: screen(chrome, page.content) }));
   }
 
   const today = new Date().toISOString().slice(0, 10);

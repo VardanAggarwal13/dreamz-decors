@@ -20,18 +20,29 @@ export const CATEGORY_META = {
   religious: {
     title: 'Religious Wall Art & Sikh Paintings Online | DreamzDecors',
     heading: 'Religious Wall Art & Canvas Paintings',
+    intro: [
+      'Bring devotional art into your prayer room, living room or entrance. The collection includes Sikh paintings of the Golden Temple (Sri Harmandir Sahib), Guru Nanak Dev Ji, Guru Ram Das Ji, Guru Tegh Bahadur Ji, Guru Gobind Singh Ji and Baba Deep Singh Ji, along with Hindu devotional art of Ganesha, Lakshmi, Durga, Hanuman, Rama, Vishnu and Radha Krishna.',
+      'Sizes start at 18×24 inches and go up to 108×60 inches. Choose a Black, Antique or Stretched frame on sizes up to 48×60 and 60×36, or order without a frame.',
+    ],
     description:
       'Golden Temple, Sikh Guru and Hindu devotional canvas paintings. Choose from 18×24" to 108×60", framed or unframed. Delivered across India.',
   },
   'wall-art': {
     title: 'Canvas Wall Paintings for Living Room | DreamzDecors',
     heading: 'Canvas Wall Art & Paintings',
+    intro: [
+      'Landscape and abstract canvas paintings for living rooms, bedrooms and offices: mountain lakes, forests, coastlines, desert skies and gold-toned abstracts.',
+      'Pick a size to suit your wall, from 18×24 to 108×60 inches, with or without a frame.',
+    ],
     description:
       'Landscape, nature and abstract canvas paintings for living rooms and bedrooms. Framed or unframed sizes up to 108×60". Delivered across India.',
   },
   'gallery-sets': {
     title: '3 Piece Wall Art Sets Online | DreamzDecors',
     heading: '3 Piece Wall Art Sets',
+    intro: [
+      'Each set is three canvases that continue one scene across the wall. They work well above a sofa, a bed or a console table, where a single painting would look small.',
+    ],
     description:
       'Framed sets of three canvas artworks, matched for a finished wall above a sofa or bed. Delivered across India.',
   },

@@ -1,12 +1,8 @@
+import { navMenu as defaultNavMenu } from '@/lib/siteContent';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { FiHeart, FiMenu, FiSearch, FiShoppingBag, FiUser, FiX, FiChevronRight } from 'react-icons/fi';
-const defaultNavMenu = [
-  { label: 'Wall Art', href: '/wall-art' },
-  { label: 'Gallery Sets', href: '/gallery-sets' },
-  { label: 'Religious Art', href: '/religious' },
-];
 import { brand } from '@/lib/brand';
 import useFetch from '@/hooks/useFetch';
 import { useCartStore } from '@/store/cartStore';

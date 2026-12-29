@@ -11,10 +11,23 @@ window.addEventListener('vite:preloadError', () => {
   window.location.reload();
 });
 
-ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
-  </React.StrictMode>
-);
+// These pages arrive pre-built. Fetch their code before React replaces the
+// content, so visitors don't see a spinner in between.
+const path = window.location.pathname.replace(/\/$/, '');
+const pageCode = ['/about', '/shipping', '/faq', '/contact', '/terms'].includes(path)
+  ? () => import('./pages/ContentPage')
+  : path === '/size-guide'
+    ? () => import('./pages/SizeGuide')
+    : null;
+
+Promise.resolve(pageCode?.())
+  .catch(() => {})
+  .finally(() => {
+    ReactDOM.createRoot(document.getElementById('root')).render(
+      <React.StrictMode>
+        <BrowserRouter>
+          <App />
+        </BrowserRouter>
+      </React.StrictMode>
+    );
+  });

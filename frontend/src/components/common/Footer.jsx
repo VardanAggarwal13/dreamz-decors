@@ -29,6 +29,7 @@ const STATIC_COLUMNS = [
       ['Shipping and Delivery', '/shipping'],
       ['Contact Us', '/contact'],
       ['FAQ', '/faq'],
+      ['Size Guide', '/size-guide'],
     ],
   },
   {

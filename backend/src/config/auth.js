@@ -29,7 +29,7 @@ const clientUrls = () =>
     .map((o) => o.trim().replace(/\/+$/, ''))
     .filter(Boolean);
 
-function resolveResetUrl(rawUrl, request) {
+export function resolveResetUrl(rawUrl, request) {
   let targetOrigin = null;
   if (request) {
     const rawOrigin = request.headers?.get?.('origin') || request.headers?.get?.('referer') || request.headers?.origin || request.headers?.referer;
@@ -64,9 +64,11 @@ function resolveResetUrl(rawUrl, request) {
       u.protocol = target.protocol;
       u.host = target.host;
       u.port = target.port;
-      // If pointed to backend /api/auth/reset-password, rewrite to frontend /reset-password
-      if (u.pathname.includes('/api/auth/reset-password')) {
+      // The emailed link opens the frontend page, which reads ?token=.
+      const token = u.pathname.split('/api/auth/reset-password/')[1];
+      if (token) {
         u.pathname = '/reset-password';
+        u.search = new URLSearchParams({ token }).toString();
       }
       safeUrl = u.toString();
     } catch {}

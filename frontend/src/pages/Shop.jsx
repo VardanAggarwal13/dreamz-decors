@@ -9,6 +9,7 @@ import { normalizeCategory, normalizeProduct } from '@/lib/utils';
 import { collectionSchema, breadcrumbSchema } from '@/lib/seo';
 import NotFound from '@/pages/NotFound';
 import { categoryMeta } from '@/lib/seoContent';
+import { Link } from 'react-router-dom';
 import { listUrl } from '@/lib/pageData';
 
 const PAGE_SIZE = 12; // skeleton count; matches listUrl()
@@ -242,6 +243,18 @@ export default function Shop() {
         ) : (
           <div className="py-24 text-center text-sm text-ink-muted">
             No products in this collection yet — check back soon.
+          </div>
+        )}
+
+        {/* About this collection, for shoppers and search engines */}
+        {!search && meta.intro && (
+          <div className="mx-auto mt-10 max-w-2xl space-y-3 text-center text-sm leading-7 text-ink-soft">
+            {meta.intro.map((text) => (
+              <p key={text}>{text}</p>
+            ))}
+            <Link to="/size-guide" className="inline-block py-1 font-semibold text-gold-deep underline">
+              See the size guide
+            </Link>
           </div>
         )}
       </div>

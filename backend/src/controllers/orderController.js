@@ -63,6 +63,12 @@ const ORDER_LIST_SELECT =
 
 export const createOrder = asyncHandler(async (req, res) => {
   const { shippingAddress, paymentMethod = 'razorpay', notes } = req.body;
+  // The shop sells online only. Cash on delivery stays off unless ALLOW_COD is set.
+  const cod = process.env.ALLOW_COD === 'true' && paymentMethod === 'cod';
+  if (paymentMethod !== 'razorpay' && !cod) {
+    res.status(400);
+    throw new Error('Please pay online to place this order');
+  }
   const cart = await Cart.findOne({ user: req.user._id }).populate({
     path: 'items.product',
     select: 'title price stock images isActive variants frameOptions',

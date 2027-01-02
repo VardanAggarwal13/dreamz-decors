@@ -55,10 +55,10 @@ export default function AuthShell({ eyebrow, title, description, points = [], ct
       </div>
 
       {/* ── Right: form panel ───────────────────────────────── */}
-      <div className="flex flex-1 items-center justify-center bg-bone-soft px-6 py-10 sm:px-14 sm:py-14">
+      <div className="flex flex-1 items-start justify-center bg-bone-soft px-4 py-3 sm:items-center sm:px-14 sm:py-14">
         <div className="w-full max-w-[25rem]">
 
-          <div className="mb-8 flex justify-center sm:mb-10 lg:hidden lg:justify-start">
+          <div className="mb-3 flex justify-center sm:mb-10 lg:hidden lg:justify-start">
             <Logo variant="horizontal" />
           </div>
 

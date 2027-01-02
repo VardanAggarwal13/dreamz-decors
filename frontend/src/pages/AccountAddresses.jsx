@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
 import { Skeleton } from '@/components/ui/Skeleton';
 import api from '@/lib/api';
+import useDialog from '@/hooks/useDialog';
 
 const empty = { label: '', line1: '', line2: '', city: '', state: '', pincode: '', phone: '', isDefault: false };
 
@@ -23,6 +24,7 @@ export default function AccountAddresses() {
   const openNew = () => { setForm(empty); setEditing({}); };
   const openEdit = (a) => { setForm({ ...empty, ...a }); setEditing(a); };
   const close = () => setEditing(null);
+  const dialogRef = useDialog(Boolean(editing), close);
   const set = (k, v) => setForm((f) => ({ ...f, [k]: v }));
 
   const save = async (e) => {
@@ -111,8 +113,8 @@ export default function AccountAddresses() {
       {editing && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-ink/50" onClick={close} />
-          <form onSubmit={save} className="relative max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl border border-hairline/60 bg-bone-soft p-6">
-            <button type="button" onClick={close} className="absolute right-4 top-4 text-ink-muted hover:text-ink"><FiX size={18} /></button>
+          <form onSubmit={save} ref={dialogRef} role="dialog" aria-modal="true" aria-label="Address" tabIndex={-1} className="relative max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl border border-hairline/60 bg-bone-soft p-6">
+            <button type="button" aria-label="Close" onClick={close} className="absolute right-4 top-4 text-ink-muted hover:text-ink"><FiX size={18} /></button>
             <h2 className="font-display text-xl text-ink">{editing._id ? 'Edit' : 'Add'} address</h2>
             <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field label="Label" full><Input value={form.label} onChange={(e) => set('label', e.target.value)} placeholder="Home, Office…" /></Field>

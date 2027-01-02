@@ -18,7 +18,9 @@ const pageCode = ['/about', '/shipping', '/faq', '/contact', '/terms'].includes(
   ? () => import('./pages/ContentPage')
   : path === '/size-guide'
     ? () => import('./pages/SizeGuide')
-    : null;
+    : path === '/gold-foil-wall-art'
+      ? () => import('./pages/GoldFoil')
+      : null;
 
 Promise.resolve(pageCode?.())
   .catch(() => {})

@@ -1,8 +1,9 @@
 import { lazy, Suspense } from 'react';
-import { Outlet, Route, Routes } from 'react-router-dom';
+import { Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import { Toaster } from 'sonner';
 import Navbar from '@/components/common/Navbar';
 import Footer from '@/components/common/Footer';
+import ErrorBoundary from '@/components/common/ErrorBoundary';
 import AnnouncementBar from '@/components/common/AnnouncementBar';
 import { AuthBootstrap, PublicOnlyRoute, RequireAuth, RequireAdmin } from '@/components/common/RouteGuards';
 
@@ -36,6 +37,7 @@ const OrderDetail = lazy(() => import('@/pages/OrderDetail'));
 const Wishlist = lazy(() => import('@/pages/Wishlist'));
 const ContentPage = lazy(() => import('@/pages/ContentPage'));
 const SizeGuide = lazy(() => import('@/pages/SizeGuide'));
+const GoldFoil = lazy(() => import('@/pages/GoldFoil'));
 import ScrollToTop from '@/components/common/ScrollToTop';
 import MobileCartToast from '@/components/common/MobileCartToast';
 import { NotificationBootstrap } from '@/components/common/NotificationBootstrap';
@@ -61,6 +63,7 @@ function PageFallback() {
 }
 
 function MainLayout() {
+  const { pathname } = useLocation();
   return (
     <div className="flex min-h-screen flex-col bg-bone text-ink">
       <AnnouncementBar />
@@ -68,9 +71,11 @@ function MainLayout() {
       <main className="flex flex-1 flex-col">
         {/* Suspend only the page, not the chrome — otherwise navigating between
             routes unmounts the navbar and footer and flashes a bare spinner. */}
-        <Suspense fallback={<PageFallback />}>
-          <Outlet />
-        </Suspense>
+        <ErrorBoundary resetKey={pathname}>
+          <Suspense fallback={<PageFallback />}>
+            <Outlet />
+          </Suspense>
+        </ErrorBoundary>
       </main>
       <Footer />
     </div>
@@ -78,6 +83,7 @@ function MainLayout() {
 }
 
 export default function App() {
+  const { pathname } = useLocation();
   return (
     <>
       {/* Resets window scroll position to the top on route transitions */}
@@ -110,6 +116,8 @@ export default function App() {
       {/* Sticky item added to cart notification on mobile only */}
       <MobileCartToast />
 
+      {/* Catches the pages that have no navbar, such as sign in and admin. */}
+      <ErrorBoundary resetKey={pathname}>
       <Suspense
         fallback={
           <div className="flex min-h-screen items-center justify-center bg-bone">
@@ -205,6 +213,7 @@ export default function App() {
             <Route path="profile" element={<AccountProfile />} />
           </Route>
           <Route path="/size-guide" element={<SizeGuide />} />
+          <Route path="/gold-foil-wall-art" element={<GoldFoil />} />
           <Route path="/about" element={<ContentPage pageKey="about" />} />
           <Route path="/shipping" element={<ContentPage pageKey="shipping" />} />
           <Route path="/faq" element={<ContentPage pageKey="faq" />} />
@@ -215,6 +224,7 @@ export default function App() {
         </Route>
       </Routes>
       </Suspense>
+      </ErrorBoundary>
     </>
   );
 }

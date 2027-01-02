@@ -8,7 +8,7 @@ import { normalizeHref } from '@/lib/utils';
 import { DESKTOP_QUERY, HERO_FALLBACK_IMAGE, heroDesktop, heroMobile } from '@/lib/imageSets';
 
 const ctaClass =
-  'h-auto min-h-12 flex-1 px-3 py-2 text-center text-[0.75rem] leading-tight tracking-[0.08em] sm:h-14 sm:min-h-0 sm:flex-none sm:px-8 sm:py-0 sm:text-sm sm:tracking-[0.22em]';
+  'h-auto min-h-12 whitespace-normal px-2 py-2 text-center text-[0.75rem] leading-tight tracking-[0.04em] sm:h-14 sm:min-h-0 sm:flex-none sm:px-8 sm:py-0 sm:text-sm sm:tracking-[0.22em]';
 
 function subscribeToViewport(onChange) {
   const media = window.matchMedia(DESKTOP_QUERY);
@@ -90,10 +90,11 @@ export default function Hero() {
             </div>
 
             {/* CTAs */}
-            <div className="mt-5 flex items-stretch gap-2.5 sm:mt-6 sm:gap-3">
+            {/* Always side by side: on narrow phones the labels wrap inside their button. */}
+            <div className="mt-5 grid auto-cols-fr grid-flow-col items-stretch gap-2 sm:mt-6 sm:flex sm:gap-3">
               <Button asChild variant="primary" size="lg" className={ctaClass}>
                 <Link to={hero.primaryCta?.href || '/shop'}>
-                  {hero.primaryCta?.label} <FiArrowRight className="shrink-0" />
+                  {hero.primaryCta?.label} <FiArrowRight className="hidden shrink-0 sm:block" />
                 </Link>
               </Button>
               {hero.secondaryCta?.label && (

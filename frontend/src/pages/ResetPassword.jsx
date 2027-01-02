@@ -47,12 +47,12 @@ export default function ResetPassword() {
         <div>
           <p className="eyebrow-gold">Reset</p>
           <span className="gold-rule" />
-          <h2 className="mt-4 font-display text-3xl text-ink">New password.</h2>
+          <h2 className="mt-2 font-display text-2xl text-ink sm:mt-4 sm:text-3xl">New password.</h2>
           <p className="mt-2 text-sm leading-6 text-ink-soft">Enter and confirm your new password.</p>
         </div>
 
         {invalid ? (
-          <div className="mt-7 rounded-xl border border-sale/25 bg-sale/8 px-5 py-6 text-center text-sm text-sale">
+          <div className="mt-4 rounded-xl sm:mt-7 border border-sale/25 bg-sale/8 px-5 py-6 text-center text-sm text-sale">
             This reset link is invalid or has expired.
             <div className="mt-3">
               <Link to="/forgot-password" className="font-medium text-accent hover:text-accent-deep">
@@ -61,7 +61,7 @@ export default function ResetPassword() {
             </div>
           </div>
         ) : (
-          <form onSubmit={onSubmit} className="mt-7 space-y-5">
+          <form onSubmit={onSubmit} className="mt-4 space-y-3.5 sm:mt-7 sm:space-y-5">
             {error && (
               <div className="rounded-xl border border-sale/25 bg-sale/8 px-4 py-3 text-sm text-sale">
                 {error}
@@ -97,7 +97,7 @@ export default function ResetPassword() {
           </form>
         )}
 
-        <p className="mt-7 text-center text-sm text-ink-soft">
+        <p className="mt-4 text-center text-sm text-ink-soft sm:mt-7">
           <Link to="/login" className="font-medium text-accent hover:text-accent-deep">
             Back to sign in
           </Link>

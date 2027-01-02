@@ -79,6 +79,20 @@ export default function AdminProducts() {
     setEditing({});
   };
 
+  // Starts a new product from the client's price list (every size and frame).
+  const fillFromPriceList = async () => {
+    const typed = form.variants.some((v) => v.price !== '');
+    if (typed && !window.confirm('Replace the sizes and prices entered so far with the price list?')) return;
+    try {
+      const res = await api.get('/admin/price-list');
+      const variants = res.data.map((v) => ({ ...v, mrp: '' }));
+      setForm((f) => ({ ...f, frameOptions: [...new Set(variants.map((v) => v.frame))], variants }));
+      toast.success('Price list filled in. Check the prices, then save.');
+    } catch (err) {
+      toast.error(err.message || 'Could not load the price list.');
+    }
+  };
+
   const openEdit = (p) => {
     const existingFrames = [
       ...new Set([
@@ -656,6 +670,15 @@ export default function AdminProducts() {
 
               return (
                 <div className="mt-5 rounded-2xl border border-gold/40 bg-gradient-to-b from-gold/[0.05] via-bone-soft to-bone p-4 sm:p-5 shadow-xs">
+                  {!editing._id && (
+                    <button
+                      type="button"
+                      onClick={fillFromPriceList}
+                      className="mb-3 rounded-lg border border-gold/60 bg-white px-3 py-2 text-xs font-semibold text-gold-deep transition hover:bg-gold/10"
+                    >
+                      Fill sizes and prices from price list
+                    </button>
+                  )}
                   {/* Top Bar: Section Title + Master View Switcher */}
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline/60 pb-3">
                     <div>

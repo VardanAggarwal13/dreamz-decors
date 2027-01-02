@@ -26,7 +26,7 @@ const STATIC_COLUMNS = [
   {
     title: 'Help',
     links: [
-      ['Shipping and Delivery', '/shipping'],
+      ['Shipping & Delivery', '/shipping'],
       ['Contact Us', '/contact'],
       ['FAQ', '/faq'],
       ['Size Guide', '/size-guide'],
@@ -52,7 +52,7 @@ export default function Footer() {
   const shopLinks = categories.length
     ? categories.slice(0, 6).map((c) => [c.title, `/${c.slug}`])
     : FALLBACK_SHOP_LINKS;
-  const navColumns = [{ title: 'Shop', links: shopLinks }, ...STATIC_COLUMNS];
+  const navColumns = [{ title: 'Shop', links: [...shopLinks, ['Gold Foil Wall Art', '/gold-foil-wall-art']] }, ...STATIC_COLUMNS];
 
   const rawDescription =
     !brand?.description || brand.description.includes('secure packaging and safe online checkout')
@@ -76,20 +76,20 @@ export default function Footer() {
             <Link to="/" aria-label="Dreamz Decor home" className="inline-block">
               <Logo variant="horizontal" className="mx-auto h-12 w-auto sm:mx-0" />
             </Link>
-            <p className="mx-auto mt-3 max-w-sm text-sm leading-7 text-ink-soft sm:mx-0">
+            <p className="mx-auto mt-3 max-w-sm text-[0.9375rem] leading-7 text-ink/80 sm:mx-0">
               {displayDescription}
             </p>
           </div>
 
-          <div className="grid grid-cols-3 gap-3 text-center sm:gap-8 sm:text-left">
+          <div className="grid grid-cols-1 content-start gap-5 border-t border-hairline pt-5 text-center sm:grid-cols-3 sm:gap-8 sm:text-left lg:border-t-0 lg:pt-0">
             {navColumns.map((column) => (
               <div key={column.title}>
-                <h2 className="text-[0.75rem] font-semibold uppercase tracking-[0.25em] text-ink">{column.title}</h2>
-                <span className="mx-auto mt-2 block h-px w-8 bg-gold sm:mx-0" />
-                <ul className="mt-2 space-y-1 text-sm text-ink-soft">
+                <h2 className="text-[0.9375rem] font-bold uppercase tracking-[0.25em] text-ink">{column.title}</h2>
+                <span className="mx-auto mt-2 block h-0.5 w-10 rounded-full bg-gold sm:mx-0" />
+                <ul className="mt-2.5 space-y-1 text-[0.9375rem] font-medium text-ink/80">
                   {column.links.map(([label, href]) => (
                     <li key={label}>
-                      <Link to={href} className="inline-block py-1 transition hover:text-accent">
+                      <Link to={href} className="inline-block py-1 transition hover:text-gold-deep">
                         {label}
                       </Link>
                     </li>
@@ -100,9 +100,9 @@ export default function Footer() {
           </div>
 
           <div className="border-t border-hairline pt-5 text-center sm:text-left lg:border-t-0 lg:pt-0">
-            <h2 className="text-[0.75rem] font-semibold uppercase tracking-[0.25em] text-ink">Support</h2>
-            <span className="mx-auto mt-2 block h-px w-8 bg-gold sm:mx-0" />
-            <ul className="mt-3 space-y-2 text-sm text-ink-soft">
+            <h2 className="text-[0.9375rem] font-bold uppercase tracking-[0.25em] text-ink">Support</h2>
+            <span className="mx-auto mt-2 block h-0.5 w-10 rounded-full bg-gold sm:mx-0" />
+            <ul className="mt-3 space-y-2.5 text-[0.9375rem] font-medium text-ink/80">
               <li className="flex justify-center gap-3 sm:justify-start">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                 <a href={`mailto:${footerEmail}`} className="hover:text-accent">{footerEmail}</a>
@@ -135,29 +135,18 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-5 flex flex-col items-center justify-between gap-3 border-t border-hairline pt-4 text-center text-xs text-ink-muted lg:flex-row lg:text-left">
+        <div className="mt-5 flex flex-col items-center gap-2.5 border-t border-hairline pt-4 text-center text-[0.8125rem] text-ink-soft lg:flex-row lg:justify-between lg:text-left">
           <p className="shrink-0">
             &copy; {new Date().getFullYear()} {brand?.name || 'Dreamz Decor'}. Proudly made in India.
           </p>
 
-          {/* Center: Essential trust & policies */}
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-ink-muted">
-            <Link to="/terms" className="inline-block py-1 transition hover:text-gold-deep">
-              Privacy &amp; Terms
-            </Link>
-            <span className="text-hairline select-none">•</span>
-            <Link to="/shipping" className="inline-block py-1 transition hover:text-gold-deep">
-              Shipping &amp; Delivery
-            </Link>
-            <span className="text-hairline select-none">•</span>
-            <span className="inline-flex items-center gap-1.5 font-medium text-ink-soft">
-              <svg className="h-3.5 w-3.5 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                <path d="M9 12l2 2 4-4" />
-              </svg>
-              100% Safe &amp; Secure Checkout
-            </span>
-          </div>
+          <p className="font-semibold text-ink">
+            <svg className="mr-1.5 inline-block h-4 w-4 align-text-bottom text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
+            Secure payments by Razorpay · UPI, cards, net banking
+          </p>
 
           <a
             href="https://www.smartvings.com/"

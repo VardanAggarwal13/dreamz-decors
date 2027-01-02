@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { FiDownload, FiX, FiCheckCircle } from 'react-icons/fi';
 import { formatINR } from '@/lib/utils';
 import useBodyScrollLock from '@/hooks/useBodyScrollLock';
+import useDialog from '@/hooks/useDialog';
 
 function numberToWordsINR(amount) {
   const num = Math.round(Number(amount) || 0);
@@ -251,6 +252,7 @@ function generateInvoiceHtml(order, addr, items, invoiceNo, invoiceDate, orderDa
 export default function OrderInvoiceModal({ open, onClose, order }) {
   useBodyScrollLock(open);
   const printRef = useRef(null);
+  const dialogRef = useDialog(Boolean(open && order), onClose);
 
   if (!open || !order) return null;
 
@@ -320,7 +322,7 @@ export default function OrderInvoiceModal({ open, onClose, order }) {
       />
 
       {/* Modal Dialog Container */}
-      <div className="relative z-10 flex w-full max-w-4xl flex-col rounded-2xl bg-white shadow-2xl border border-gray-200 overflow-hidden my-auto max-h-[92vh]">
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="Invoice preview" tabIndex={-1} className="relative z-10 flex w-full max-w-4xl flex-col rounded-2xl bg-white shadow-2xl border border-gray-200 overflow-hidden my-auto max-h-[92vh]">
         {/* Top Control Bar (Hidden when printing) */}
         <div className="no-print flex shrink-0 items-center justify-between border-b border-gray-200 bg-gray-50 px-5 py-3.5">
           <div className="flex items-center gap-2">

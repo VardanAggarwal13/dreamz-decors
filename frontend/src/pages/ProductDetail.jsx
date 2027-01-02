@@ -10,7 +10,7 @@ import { toast } from 'sonner';
 import { Button } from '@/components/ui/Button';
 import { Skeleton } from '@/components/ui/Skeleton';
 import Seo from '@/components/common/Seo';
-import { productMeta } from '@/lib/seoContent';
+import { productMeta, hasGoldFoil } from '@/lib/seoContent';
 import { productMain } from '@/lib/imageSets';
 import { withSharedImages } from '@/lib/sharedImages';
 import MediaImage from '@/components/ui/MediaImage';
@@ -26,6 +26,7 @@ import { useCartStore } from '@/store/cartStore';
 import { useWishlistStore } from '@/store/wishlistStore';
 import { useAuthStore } from '@/store/authStore';
 import { useAuthPrompt } from '@/store/authPromptStore';
+import useDialog from '@/hooks/useDialog';
 
 const formatVariantSize = (size = '') => {
   const clean = String(size).trim();
@@ -116,6 +117,7 @@ export default function ProductDetail() {
   const [tab, setTab] = useState(TABS[0]);
   const [added, setAdded] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const dialogRef = useDialog(lightboxOpen, () => setLightboxOpen(false));
   const [openFaq, setOpenFaq] = useState(0);
 
   const addItem = useCartStore((state) => state.addItem);
@@ -437,6 +439,11 @@ export default function ProductDetail() {
               <h1 className="mt-1 font-display text-2xl font-bold leading-tight text-ink sm:text-3xl lg:text-4xl">
                 {product.title}
               </h1>
+              {hasGoldFoil(product) && (
+                <Link to="/gold-foil-wall-art" className="mt-1 inline-block py-1 text-xs font-semibold text-gold-deep underline underline-offset-4">
+                  See all gold foil wall art
+                </Link>
+              )}
             </div>
 
             {/* Rating Stars & Quick Stats */}
@@ -646,7 +653,7 @@ export default function ProductDetail() {
                 <FiTruck className="mt-0.5 text-gold-deep shrink-0" size={16} />
                 <div>
                   <span className="font-semibold text-ink">Free Express Delivery: </span>
-                  Dispatches within 24–48 hours. Delivered in 4–7 business days across India.
+                  Dispatches within 3–5 days. Delivered within 7–10 days of your order, across India.
                 </div>
               </div>
               <div className="flex items-start gap-3">
@@ -659,8 +666,8 @@ export default function ProductDetail() {
               <div className="flex items-start gap-3">
                 <FiLock className="mt-0.5 text-gold-deep shrink-0" size={16} />
                 <div>
-                  <span className="font-semibold text-ink">Safe &amp; Secure Checkout: </span>
-                  Supports UPI, Credit/Debit Cards, NetBanking, and Wallets.
+                  <span className="font-semibold text-ink">Secure payments by Razorpay: </span>
+                  UPI, credit and debit cards, net banking and wallets.
                 </div>
               </div>
             </div>
@@ -794,7 +801,7 @@ export default function ProductDetail() {
                       <FiTruck className="mt-1 text-gold-deep shrink-0" size={18} />
                       <div>
                         <strong className="text-ink">Express Dispatch &amp; Delivery: </strong>
-                        Orders are hand-prepared and dispatched within 24–48 hours. Estimated delivery across metro cities is 4–6 business days and 6–8 business days for all other pin codes in India.
+                        Orders are hand-prepared and dispatched within 3–5 days. Estimated delivery is 7–10 days from your order date, across India.
                       </div>
                     </div>
                     <div className="flex items-start gap-3">
@@ -959,6 +966,7 @@ export default function ProductDetail() {
       {/* ── High-Resolution Lightbox Modal ──────────────────────── */}
       {lightboxOpen && (
         <div
+          ref={dialogRef} role="dialog" aria-modal="true" aria-label="Fullscreen artwork" tabIndex={-1}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-4 backdrop-blur-md animate-fadeIn"
           onClick={() => setLightboxOpen(false)}
         >

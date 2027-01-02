@@ -72,8 +72,8 @@ export default function Login() {
         <div>
           <p className="eyebrow-gold">Sign In</p>
           <span className="gold-rule" />
-          <h2 className="mt-4 font-display text-3xl text-ink">Welcome back.</h2>
-          <p className="mt-2 text-sm leading-6 text-ink-soft">
+          <h2 className="mt-2 font-display text-2xl text-ink sm:mt-4 sm:text-3xl">Welcome back.</h2>
+          <p className="mt-1 text-sm leading-6 text-ink-soft sm:mt-2">
             Sign in to access your orders and saved pieces.
           </p>
         </div>
@@ -97,7 +97,7 @@ export default function Login() {
         )}
 
         {/* Form */}
-        <form onSubmit={onSubmit} className="mt-7 space-y-5">
+        <form onSubmit={onSubmit} className="mt-4 space-y-3.5 sm:mt-7 sm:space-y-5">
           <div>
             <FieldLabel>Email address</FieldLabel>
             <Input
@@ -139,7 +139,7 @@ export default function Login() {
         </form>
 
         {/* Divider */}
-        <div className="my-6 flex items-center gap-4">
+        <div className="my-4 flex items-center gap-4 sm:my-6">
           <span className="h-px flex-1 bg-hairline" />
           <span className="text-xs text-ink-muted">or</span>
           <span className="h-px flex-1 bg-hairline" />
@@ -148,7 +148,7 @@ export default function Login() {
         <GoogleButton redirectTo={from} />
 
         {/* Switch */}
-        <p className="mt-7 text-center text-sm text-ink-soft">
+        <p className="mt-4 text-center text-sm text-ink-soft sm:mt-7">
           New to Dreamz Decor?{' '}
           <Link to={registerUrl} className="font-medium text-accent hover:text-accent-deep">
             Create an account

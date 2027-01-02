@@ -1,6 +1,7 @@
 import { FcGoogle } from 'react-icons/fc';
 import { toast } from 'sonner';
 import { authClient } from '@/lib/authClient';
+import { isInAppBrowser } from '@/lib/inAppBrowser';
 
 export default function GoogleButton({ label = 'Continue with Google', redirectTo = '/' }) {
   const handleClick = async () => {
@@ -18,6 +19,29 @@ export default function GoogleButton({ label = 'Continue with Google', redirectT
       toast.error('Google sign-in failed.');
     }
   };
+
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      toast.success('Link copied. Paste it in Chrome or Safari.');
+    } catch {
+      toast.error('Could not copy. Use the menu at the top to open in your browser.');
+    }
+  };
+
+  if (isInAppBrowser(navigator.userAgent)) {
+    return (
+      <div className="rounded-xl border border-hairline bg-bone-soft p-4 text-sm text-ink-soft">
+        <p>
+          Google sign-in does not work inside Instagram or Facebook. Open this page in Chrome or Safari
+          from the menu at the top, or use your email instead.
+        </p>
+        <button type="button" onClick={copyLink} className="mt-2 font-medium text-accent underline underline-offset-4">
+          Copy page link
+        </button>
+      </div>
+    );
+  }
 
   return (
     <button

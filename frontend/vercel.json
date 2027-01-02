@@ -4,6 +4,11 @@
   "outputDirectory": "dist",
   "redirects": [
     {
+      "source": "/best-seller",
+      "destination": "/shop?sort=bestselling",
+      "permanent": true
+    },
+    {
       "source": "/product/om-lotus-sacred-gallery-set",
       "destination": "/product/harmandir-sahib-sacred-devotional-canvas",
       "permanent": true

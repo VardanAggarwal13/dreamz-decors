@@ -80,7 +80,7 @@ export default function Cart() {
     .slice(0, 8);
 
   const WHY_SHOP = [
-    { Icon: ShieldCheck, title: 'Secure Payments', text: '100% encrypted & safe checkout' },
+    { Icon: ShieldCheck, title: 'Secure Payments', text: 'Protected by Razorpay' },
     { Icon: Package, title: 'Premium Packaging', text: 'Each piece carefully wrapped & boxed' },
     { Icon: RotateCcw, title: 'Damage Replacement', text: 'Free replacement if damaged in transit' },
     { Icon: Truck, title: 'Insured Delivery', text: 'Safe & tracked pan-India delivery' },
@@ -347,6 +347,7 @@ export default function Cart() {
                   <FiShoppingBag size={16} /> Proceed to Checkout
                 </Link>
               </Button>
+              <p className="mt-3 text-center text-[0.75rem] text-ink-muted">Secure payments by Razorpay · UPI, cards, net banking</p>
               <Button asChild variant="ghost" size="md" className="mt-2 w-full text-gold-deep hover:bg-gold/10">
                 <Link to="/shop"><FiArrowLeft size={14} /> Continue Shopping</Link>
               </Button>

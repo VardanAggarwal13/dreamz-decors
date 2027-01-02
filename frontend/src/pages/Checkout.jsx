@@ -273,7 +273,7 @@ export default function Checkout() {
                 value="razorpay" 
                 current={method} 
                 onSelect={setMethod} 
-                title="Pay Online (100% Secure)" 
+                title="Pay online, secured by Razorpay" 
                 desc="Instant checkout via UPI (Google Pay, PhonePe, Paytm), Credit/Debit Cards, Net Banking & Wallets" 
               />
             </div>
@@ -332,7 +332,7 @@ export default function Checkout() {
               >
                 {placing ? 'Processing…' : <><FiLock size={15} /> Place order</>}
               </Button>
-              <p className="mt-3 text-center text-[0.75rem] text-ink-muted">Secure checkout · 100% encrypted</p>
+              <p className="mt-3 text-center text-[0.75rem] text-ink-muted">Secure payments by Razorpay · UPI, cards, net banking</p>
             </div>
           </aside>
         </div>

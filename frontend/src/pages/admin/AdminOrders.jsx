@@ -409,8 +409,8 @@ export default function AdminOrders() {
       <div className="mt-6 space-y-3 lg:hidden">
         {orders.map((o) => (
           <div key={o._id} className="rounded-2xl border border-hairline/60 bg-bone p-4">
-            <div className="flex items-start justify-between gap-3">
-              <button type="button" onClick={() => setViewing(o)} className="font-medium text-ink hover:text-gold-deep">{shortId(o._id)}</button>
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <button type="button" onClick={() => setViewing(o)} className="shrink-0 whitespace-nowrap font-medium text-ink hover:text-gold-deep">{shortId(o._id)}</button>
               <OrderStatusBadge status={o.status} />
             </div>
             <div className="mt-2 space-y-0.5 text-sm">

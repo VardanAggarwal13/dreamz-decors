@@ -24,7 +24,7 @@ import {
   productSchema,
   faqSchema,
 } from '../src/lib/seo.js';
-import { HOME_META, SHOP_META, PAGE_META, categoryMeta, productMeta } from '../src/lib/seoContent.js';
+import { HOME_META, SHOP_META, PAGE_META, GOLD_FOIL, hasGoldFoil, categoryMeta, productMeta } from '../src/lib/seoContent.js';
 import { SIZE_GUIDE } from '../src/lib/guides.js';
 import { esc, page as screen, homeScreen, listScreen, productScreen, textScreen } from '../src/lib/shell.js';
 import { listUrl } from '../src/lib/pageData.js';
@@ -173,11 +173,34 @@ async function main() {
     });
   }
 
+  const foil = products.filter(hasGoldFoil);
+  if (foil.length) {
+    const route = '/gold-foil-wall-art';
+    pages.push({
+      route,
+      ...GOLD_FOIL,
+      data: { url: '/products?limit=100', body: { success: true, data: foil } },
+      image: foil[0].images?.[0]?.url,
+      schema: [
+        breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Gold Foil Wall Art', path: route }]),
+        collectionSchema({ name: GOLD_FOIL.title, path: route, products: foil }),
+      ],
+      content: listScreen({
+        heading: GOLD_FOIL.heading,
+        blurb: GOLD_FOIL.blurb,
+        categories: null,
+        products: foil.slice(0, 12),
+        intro: GOLD_FOIL.sections.map((s) => s.text),
+      }),
+    });
+  }
+
   pages.push({
     route: '/size-guide',
     ...SIZE_GUIDE,
     schema: [breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Size Guide', path: '/size-guide' }])],
     content: textScreen({
+      width: 'max-w-6xl',
       heading: SIZE_GUIDE.heading,
       intro: SIZE_GUIDE.intro,
       body: `<table class="w-full text-left"><tr><th>Inches</th><th>Centimetres</th><th>Frame options</th></tr>${SIZE_GUIDE.sizes
@@ -260,6 +283,7 @@ async function main() {
     '',
     '## Shop',
     link('All wall art', '/shop', SHOP_META.description),
+    ...(foil.length ? [link(GOLD_FOIL.heading, '/gold-foil-wall-art', GOLD_FOIL.description)] : []),
     ...categories.map((c) => link(c.title, `/${c.slug}`, c.blurb)),
     '',
     '## Artworks',

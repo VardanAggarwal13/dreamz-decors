@@ -52,14 +52,6 @@ export const websiteSchema = () => ({
   '@type': 'WebSite',
   name: SITE_NAME,
   url: SITE_URL,
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: {
-      '@type': 'EntryPoint',
-      urlTemplate: `${SITE_URL}/shop?q={search_term_string}`,
-    },
-    'query-input': 'required name=search_term_string',
-  },
 });
 
 /** BreadcrumbList schema. `items` = [{ name, path }] in order. */
@@ -167,14 +159,14 @@ export const productSchema = (product, { selectedPrice, currentImage, gallery = 
                 '@type': 'ShippingDeliveryTime',
                 handlingTime: {
                   '@type': 'QuantitativeValue',
-                  minValue: 1,
-                  maxValue: 3,
+                  minValue: 3,
+                  maxValue: 5,
                   unitCode: 'd',
                 },
                 transitTime: {
                   '@type': 'QuantitativeValue',
-                  minValue: 6,
-                  maxValue: 12,
+                  minValue: 4,
+                  maxValue: 5,
                   unitCode: 'd',
                 },
               },

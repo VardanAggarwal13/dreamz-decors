@@ -3,7 +3,7 @@
  * scripts/prerender.mjs, so keep this file free of imports.
  */
 export const HOME_META = {
-  title: 'Wall Art & Canvas Paintings Online in India | DreamzDecors',
+  title: 'Gold Foil Wall Art & Canvas Paintings Online | DreamzDecors',
   heading: 'Wall Art & Canvas Paintings Online',
   description:
     'Shop religious wall art, canvas paintings and 3-piece gallery sets for Indian homes. Choose your size and frame. Insured pan-India delivery.',
@@ -18,14 +18,14 @@ export const SHOP_META = {
 
 export const CATEGORY_META = {
   religious: {
-    title: 'Religious Wall Art & Sikh Paintings Online | DreamzDecors',
+    title: 'Gold Foil Religious Wall Art & Sikh Paintings | DreamzDecors',
     heading: 'Religious Wall Art & Canvas Paintings',
     intro: [
       'Bring devotional art into your prayer room, living room or entrance. The collection includes Sikh paintings of the Golden Temple (Sri Harmandir Sahib), Guru Nanak Dev Ji, Guru Ram Das Ji, Guru Tegh Bahadur Ji, Guru Gobind Singh Ji and Baba Deep Singh Ji, along with Hindu devotional art of Ganesha, Lakshmi, Durga, Hanuman, Rama, Vishnu and Radha Krishna.',
       'Sizes start at 18×24 inches and go up to 108×60 inches. Choose a Black, Antique or Stretched frame on sizes up to 48×60 and 60×36, or order without a frame.',
     ],
     description:
-      'Golden Temple, Sikh Guru and Hindu devotional canvas paintings. Choose from 18×24" to 108×60", framed or unframed. Delivered across India.',
+      'Golden Temple, Sikh Guru and Hindu devotional paintings with gold foil work. Sizes 18×24" to 108×60", framed or unframed.',
   },
   'wall-art': {
     title: 'Canvas Wall Paintings for Living Room | DreamzDecors',
@@ -72,6 +72,35 @@ export const PAGE_META = {
   },
 };
 
+/* The /gold-foil-wall-art page. */
+export const GOLD_FOIL = {
+  title: 'Gold Foil Wall Art & Paintings Online | DreamzDecors',
+  heading: 'Gold Foil Wall Art & Paintings',
+  description:
+    'Sikh and Hindu devotional paintings finished with gold foil work. Choose your size and frame. Delivered across India.',
+  blurb: 'Devotional artworks finished with gold foil work, in sizes from 18×24 to 108×60 inches.',
+  sections: [
+    {
+      title: 'What gold foil adds',
+      text: 'Gold foil work gives parts of the artwork a metallic gold finish. It catches the light as you move past, which flat printed colour does not.',
+    },
+    {
+      title: 'Where to hang it',
+      text: 'A prayer room, living room or entrance suits these pieces. Light falling from a lamp or window at an angle shows the foil well. Keep it away from harsh direct sun, damp walls and kitchen steam.',
+    },
+    {
+      title: 'How to care for it',
+      text: 'Dust gently with a soft, dry cloth. Do not use water, sprays or cleaners, and do not rub the foil.',
+    },
+    {
+      title: 'Sizes and frames',
+      text: 'Order without a frame, or with a Black, Antique or Stretched frame on sizes up to 48×60 and 60×36 inches.',
+    },
+  ],
+};
+
+export const hasGoldFoil = (product) => /gold[- ]foil/i.test(product?.description || '');
+
 export function categoryMeta(category) {
   if (!category) return SHOP_META;
   return (
@@ -94,5 +123,8 @@ export function productMeta(product) {
   const lead = text.length > room ? `${text.slice(0, room - 1).replace(/\s+\S*$/, '')}…` : text;
   const sentence = /[.!?…]$/.test(lead) ? lead : `${lead}.`;
 
-  return { title: `${product.title} | DreamzDecors`, description: `${sentence} ${offer}` };
+  let name = product.title;
+  if (hasGoldFoil(product)) name += /canvas/i.test(name) ? ' with Gold Foil' : ' – Gold Foil Painting';
+
+  return { title: `${name} | DreamzDecors`, description: `${sentence} ${offer}` };
 }

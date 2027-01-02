@@ -70,19 +70,19 @@ export default function Navbar() {
   // Shared search form. `autoFocus` only for the desktop toggle; `showClose`
   // hides the ✕ on the always-on mobile bar (nothing to close there).
   const searchForm = ({ autoFocus = false, showClose = false } = {}) => (
-    <form onSubmit={submitSearch} className="container-page flex items-center gap-3 py-3">
+    <form onSubmit={submitSearch} className="container-page flex items-center gap-2 py-3 sm:gap-3">
       <FiSearch size={18} className="shrink-0 text-ink-muted" />
       <input
         autoFocus={autoFocus}
         value={term}
         onChange={(e) => setTerm(e.target.value)}
-        placeholder="Search artworks, collections…"
+        placeholder="Search artworks…"
         aria-label="Search artworks and collections"
         className="min-w-0 flex-1 bg-transparent text-sm text-ink outline-none placeholder:text-ink-muted"
       />
       <button
         type="submit"
-        className="shrink-0 rounded-full bg-gold-deep px-5 py-2 text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-bone transition hover:bg-gold-deep/90"
+        className="shrink-0 rounded-full bg-gold-deep px-3.5 py-2 text-[0.75rem] font-semibold uppercase tracking-[0.1em] sm:px-5 sm:tracking-[0.16em] text-bone transition hover:bg-gold-deep/90"
       >
         Search
       </button>

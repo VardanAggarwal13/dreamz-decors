@@ -1,25 +1,20 @@
-import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { FiX, FiHeart } from 'react-icons/fi';
 import { useAuthPrompt } from '@/store/authPromptStore';
+import useDialog from '@/hooks/useDialog';
 
 export default function AuthPromptModal() {
   const { open, message, hide } = useAuthPrompt();
   const location = useLocation();
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e) => e.key === 'Escape' && hide();
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [open, hide]);
+  const dialogRef = useDialog(open, hide);
 
   if (!open) return null;
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-ink/50 backdrop-blur-sm" onClick={hide} />
-      <div className="relative w-full max-w-sm rounded-2xl border border-hairline/60 bg-bone-soft p-7 text-center shadow-card">
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="Sign in to continue" tabIndex={-1} className="relative w-full max-w-sm rounded-2xl border border-hairline/60 bg-bone-soft p-7 text-center shadow-card">
         <button
           onClick={hide}
           aria-label="Close"

@@ -143,9 +143,9 @@ export const contentPages = {
     intro:
       'Every artwork is inspected, packed carefully, and shipped with tracking support once dispatched.',
     heroStats: [
-      { label: 'Dispatch', value: '1-3 business days' },
-      { label: 'Metro delivery', value: '6-10 business days' },
-      { label: 'Other locations', value: '10-12 business days' },
+      { label: 'Dispatch', value: '3–5 days' },
+      { label: 'Delivery', value: '7–10 days from order' },
+      { label: 'Coverage', value: 'Pan-India' },
     ],
     heroHighlights: [
       'Pan-India insured delivery',
@@ -155,7 +155,7 @@ export const contentPages = {
     // "Your Order's Journey" — the four numbered step cards.
     steps: [
       { title: 'Confirmed', text: 'Your order is logged and queued for fulfilment.' },
-      { title: 'Processing', text: 'Quality-checked and carefully packed within 1–3 days.' },
+      { title: 'Processing', text: 'Quality-checked and carefully packed within 3–5 days.' },
       { title: 'Dispatched', text: 'A tracking ID is sent to you by email or message.' },
       { title: 'Delivered', text: 'Your artwork arrives at the doorstep, ready to hang.' },
     ],
@@ -164,7 +164,7 @@ export const contentPages = {
         title: 'Shipping Information',
         bullets: [
           'Pan-India delivery across 19,000+ PIN codes',
-          'Orders are usually processed within 1-3 business days',
+          'Orders are usually dispatched within 3–5 days',
           'Delivery timelines may vary based on product size and delivery location',
           'Large-size artworks may require additional handling time',
           'Tracking details are shared once the order is dispatched',
@@ -173,8 +173,8 @@ export const contentPages = {
       {
         title: 'Estimated Delivery Time',
         cards: [
-          { title: 'Metro Cities', text: 'Usually delivered within 6-10 business days.' },
-          { title: 'Other Locations', text: 'Usually delivered within 10-12 business days.' },
+          { title: 'Metro Cities', text: 'Usually delivered within 7–10 days of your order.' },
+          { title: 'Other Locations', text: 'Usually delivered within 7–10 days of your order.' },
           {
             title: 'Extra Large / Premium Frames',
             text: 'Handling time and charges may vary depending on artwork size and frame type.',
@@ -268,7 +268,7 @@ export const contentPages = {
           {
             question: 'What are your delivery timelines across India?',
             answer:
-              'Artwork is inspected and prepared within 1–3 business days. Delivery typically takes 6–10 business days for metro cities and 10–12 business days for regional and tier-2/3 destinations.',
+              'Artwork is inspected and prepared within 3–5 days. Delivery typically takes 7–10 days from the date of your order, including dispatch.',
           },
           {
             question: 'How do I track my shipment once dispatched?',
@@ -366,7 +366,7 @@ export const contentPages = {
       {
         title: 'Shipping & Delivery',
         body: [
-          'We ship across India. Estimated delivery timelines for domestic orders are 6–10 business days from the date of dispatch for metro cities, and 10–12 business days for other locations. All artworks are carefully packaged using protective multi-layer materials to ensure damage-free delivery. A tracking number will be provided via email once your order has been dispatched. Dreamz Decor is not responsible for delays caused by courier partners or unforeseen circumstances beyond our control.',
+          'We ship across India. Estimated delivery timelines for domestic orders are 7–10 days from the date of your order across India, including 3–5 days for dispatch. All artworks are carefully packaged using protective multi-layer materials to ensure damage-free delivery. A tracking number will be provided via email once your order has been dispatched. Dreamz Decor is not responsible for delays caused by courier partners or unforeseen circumstances beyond our control.',
         ],
       },
       {
@@ -609,7 +609,7 @@ export const homeContent = {
     { icon: 'award', title: 'Premium quality', text: 'Artist-grade canvas, archival inks, and refined gold-foil finishing on every piece.' },
     { icon: 'madeIn', title: 'Made in India', text: 'Designed and produced in-house at our studio with strict quality checks before dispatch.' },
     { icon: 'package', title: 'Secure packaging', text: 'Foam-cornered and bubble-wrapped so your art arrives without a single mark.' },
-    { icon: 'truck', title: 'Pan-India delivery', text: 'Standard 7–10 day shipping with end-to-end order tracking across India.' },
+    { icon: 'truck', title: 'Pan-India delivery', text: 'Delivered within 7–10 days of your order, with end-to-end tracking across India.' },
   ],
   featureTitle: 'Designed to feel curated from the first glance.',
   featureEyebrow: 'Why Dreamz Decor',

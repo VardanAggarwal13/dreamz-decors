@@ -4,6 +4,7 @@ import {
   listCustomers,
   updateUserRole,
   listAllProducts,
+  getPriceList,
   listAllCategories,
   listSubscribers,
   removeSubscriber,
@@ -20,6 +21,7 @@ router.use(protect, adminOnly);
 
 router.get('/overview', overview);
 router.get('/products', listAllProducts);
+router.get('/price-list', getPriceList);
 router.get('/categories', listAllCategories);
 router.get('/customers', listCustomers);
 router.patch('/customers/:id/role', updateUserRole);

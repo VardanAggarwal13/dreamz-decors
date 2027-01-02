@@ -41,14 +41,14 @@ export default function ForgotPassword() {
         <div>
           <p className="eyebrow-gold">Reset</p>
           <span className="gold-rule" />
-          <h2 className="mt-4 font-display text-3xl text-ink">Reset password.</h2>
+          <h2 className="mt-2 font-display text-2xl text-ink sm:mt-4 sm:text-3xl">Reset password.</h2>
           <p className="mt-2 text-sm leading-6 text-ink-soft">
             Enter your account email and we'll send a reset link.
           </p>
         </div>
 
         {sent ? (
-          <div className="mt-7 rounded-xl border border-gold/30 bg-gold/[0.07] px-5 py-6 text-center">
+          <div className="mt-4 rounded-xl sm:mt-7 border border-gold/30 bg-gold/[0.07] px-5 py-6 text-center">
             <FiMail className="mx-auto text-gold-deep" size={24} />
             <p className="mt-3 text-sm font-medium text-ink">Check your inbox</p>
             <p className="mt-1 text-sm leading-6 text-ink-soft">
@@ -57,7 +57,7 @@ export default function ForgotPassword() {
             </p>
           </div>
         ) : (
-          <form onSubmit={onSubmit} className="mt-7 space-y-5">
+          <form onSubmit={onSubmit} className="mt-4 space-y-3.5 sm:mt-7 sm:space-y-5">
             {error && (
               <div className="rounded-xl border border-sale/25 bg-sale/8 px-4 py-3 text-sm text-sale">
                 {error}
@@ -81,7 +81,7 @@ export default function ForgotPassword() {
           </form>
         )}
 
-        <p className="mt-7 text-center text-sm text-ink-soft">
+        <p className="mt-4 text-center text-sm text-ink-soft sm:mt-7">
           <Link to="/login" className="inline-flex items-center gap-1.5 font-medium text-accent hover:text-accent-deep">
             <FiArrowLeft size={13} /> Back to sign in
           </Link>

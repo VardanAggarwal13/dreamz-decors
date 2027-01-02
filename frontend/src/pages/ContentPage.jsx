@@ -1250,28 +1250,28 @@ function ShippingPage({ page }) {
     {
       zone: 'Metro Cities',
       cities: 'Delhi NCR, Mumbai, Bengaluru, Hyderabad, Pune, Kolkata, Chennai, Ahmedabad',
-      days: '4–6 Business Days',
+      days: '7–10 Days',
       mode: 'Express Air Priority',
       badge: 'Priority Air',
     },
     {
       zone: 'Northern & Central Hubs',
       cities: 'Chandigarh, Jaipur, Lucknow, Indore, Bhopal, Dehradun, Agra, Kanpur',
-      days: '4–7 Business Days',
+      days: '7–10 Days',
       mode: 'Express Surface & Air',
       badge: 'High Frequency',
     },
     {
       zone: 'Tier 2, Tier 3 & Rest of India',
       cities: 'State Capitals, Tier 2 & Tier 3 cities across all 28 States & Union Territories',
-      days: '6–9 Business Days',
+      days: '7–10 Days',
       mode: 'Tracked Direct Transit',
       badge: '19,000+ PIN Codes',
     },
     {
       zone: 'Oversized & Custom Collections',
       cities: 'Canvases over 36 inches & multi-piece triptych gallery sets requiring specialized timber crating',
-      days: '8–12 Business Days',
+      days: '7–10 Days',
       mode: 'Reinforced Timber Crate',
       badge: 'Special Handling',
     },
@@ -1380,7 +1380,7 @@ function ShippingPage({ page }) {
                       <Clock size={19} />
                     </span>
                     <div>
-                      <p className="text-sm font-semibold text-ink">1–3 Days Studio Dispatch</p>
+                      <p className="text-sm font-semibold text-ink">3–5 Days Studio Dispatch</p>
                       <p className="text-xs text-ink-muted leading-relaxed mt-0.5">
                         Hand-checked for canvas tension, gold foil luster, and frame miter joins before sealing.
                       </p>
@@ -1392,7 +1392,7 @@ function ShippingPage({ page }) {
                       <Truck size={19} />
                     </span>
                     <div>
-                      <p className="text-sm font-semibold text-ink">4–7 Days Pan-India Transit</p>
+                      <p className="text-sm font-semibold text-ink">Delivered 7–10 Days From Order</p>
                       <p className="text-xs text-ink-muted leading-relaxed mt-0.5">
                         Direct priority transit connectivity across 19,000+ PIN codes in all 28 states.
                       </p>

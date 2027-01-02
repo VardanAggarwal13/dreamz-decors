@@ -1,4 +1,5 @@
 import asyncHandler from 'express-async-handler';
+import { buildVariants } from '../config/priceList.js';
 import Order from '../models/Order.js';
 import WebhookEvent from '../models/WebhookEvent.js';
 import Product from '../models/Product.js';
@@ -11,6 +12,12 @@ import { unsubscribeUrlFor } from './newsletterController.js';
 import { buildPagination, buildPaginationMeta, escapeRegex } from '../utils/query.js';
 
 // GET /api/admin/products — ALL products (incl. inactive), for the admin table
+// The client's price list as variants, to start a new product from.
+export const getPriceList = (req, res) => {
+  const data = buildVariants('').map(({ size, frame, price, stock }) => ({ size, frame, price, stock }));
+  res.json({ success: true, data });
+};
+
 export const listAllProducts = asyncHandler(async (req, res) => {
   const { page, limit, skip } = buildPagination(req.query.page, req.query.limit, {
     defaultLimit: 20,

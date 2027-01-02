@@ -7,6 +7,7 @@ import api from '@/lib/api';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import useBodyScrollLock from '@/hooks/useBodyScrollLock';
+import useDialog from '@/hooks/useDialog';
 
 function Stars({ value, size = 18, onSelect }) {
   const [hovered, setHovered] = useState(0);
@@ -66,6 +67,8 @@ function ReviewModal({ open, onClose, order, item, existingReview, onSuccess }) 
     }
   }, [existingReview, open]);
 
+  const dialogRef = useDialog(Boolean(open && item), onClose);
+
   if (!open || !item) return null;
 
   const productId = item.product?._id || item.product || item.productId;
@@ -106,6 +109,7 @@ function ReviewModal({ open, onClose, order, item, existingReview, onSuccess }) 
       onClick={onClose}
     >
       <div
+        ref={dialogRef} role="dialog" aria-modal="true" aria-label="Review your artwork" tabIndex={-1}
         className="relative w-full max-w-lg rounded-2xl border border-hairline/80 bg-bone p-5 sm:p-7 shadow-xl max-h-[90vh] overflow-y-auto overscroll-contain"
         onClick={(e) => e.stopPropagation()}
       >

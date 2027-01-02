@@ -169,3 +169,20 @@
   100% { transform: scale(1.04) translateX(-1.5%) translateY(-0.5%); }
 }
 
+/* Phones and tablets. Outside @layer on purpose, so it is never purged. */
+@media (pointer: coarse) {
+  /* iOS zooms the page when a field with text under 16px is tapped. */
+  :root input, :root select, :root textarea { font-size: 1rem; }
+
+  /* WCAG 2.2: targets at least 24px. Inline links in text are not affected. */
+  a, button:not([role='switch']), select,
+  input:not([type='checkbox']):not([type='radio']):not([type='range']) {
+    min-height: 1.5rem;
+    min-width: 1.5rem;
+  }
+}
+
+/* A phone held sideways: a fixed header would cover a third of the screen. */
+@media (max-height: 31rem) and (orientation: landscape) {
+  header.sticky { position: static; }
+}

@@ -202,7 +202,7 @@ export default function TestimonialGrid({ items = [] }) {
             <FiChevronLeft size={15} />
           </button>
 
-          <div className="flex items-center sm:gap-1.5">
+          <div className="flex min-w-0 flex-wrap items-center justify-center sm:gap-1.5">
             {items.map((_, i) => (
               <button
                 key={i}

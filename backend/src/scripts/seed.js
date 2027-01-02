@@ -392,7 +392,7 @@ const run = async () => {
         variants,
         description:
           p.description ||
-          "Premium giclée print on artist-grade canvas. Sustainably packaged. Ships in 7–10 days from our studio.",
+          "Premium giclée print on artist-grade canvas. Sustainably packaged. Ships in 3–5 days from our studio.",
         rating: 4.7 + Math.random() * 0.2,
         reviewsCount: Math.floor(Math.random() * 200) + 30,
         stock: 50,

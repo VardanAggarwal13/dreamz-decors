@@ -19,7 +19,7 @@ const DEFAULT_POINTS = [
   { icon: 'award', title: 'Premium quality', text: 'Artist-grade canvas, archival inks, and refined gold-foil finishing on every piece.' },
   { icon: 'madeIn', title: 'Made in India', text: 'Designed and produced in-house at our studio with strict quality checks before dispatch.' },
   { icon: 'package', title: 'Secure packaging', text: 'Foam-cornered and bubble-wrapped so your art arrives without a single mark.' },
-  { icon: 'truck', title: 'Pan-India delivery', text: 'Standard 7–10 day shipping with end-to-end order tracking across India.' },
+  { icon: 'truck', title: 'Pan-India delivery', text: 'Delivered within 7–10 days of your order, with end-to-end tracking across India.' },
 ];
 
 // Accept either rich objects {icon,title,text} or plain strings (legacy/simple).
@@ -64,17 +64,17 @@ export default function FeatureSplit({
         </div>
 
         {/* ── Feature cards ──────────────────────────────────── */}
-        <div className="mt-5 sm:mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 sm:gap-5">
+        <div className="mt-5 sm:mt-6 grid grid-cols-2 gap-2.5 sm:gap-5 lg:grid-cols-4">
           {cards.map(({ Icon, title: cardTitle, text }, i) => (
             <div
               key={`${cardTitle}-${i}`}
-              className="rounded-2xl border border-hairline/60 bg-bone-soft p-5 sm:p-6 transition-shadow hover:shadow-card"
+              className="rounded-2xl border border-hairline/60 bg-bone-soft p-3 sm:p-6 transition-shadow hover:shadow-card"
             >
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-gold/25 bg-gold/10">
+              <div className="flex h-9 w-9 items-center justify-center sm:h-10 sm:w-10 rounded-xl border border-gold/25 bg-gold/10">
                 <Icon size={18} className="text-gold-deep" />
               </div>
-              <h3 className="mt-4 text-[0.875rem] sm:text-[0.9375rem] font-medium text-ink">{cardTitle}</h3>
-              {text && <p className="mt-1.5 text-xs sm:text-sm leading-relaxed sm:leading-6 text-ink-soft">{text}</p>}
+              <h3 className="mt-3 text-[0.8125rem] leading-snug sm:mt-4 sm:text-[0.9375rem] font-medium text-ink">{cardTitle}</h3>
+              {text && <p className="mt-1.5 text-[0.6875rem] leading-relaxed sm:text-sm sm:leading-6 text-ink-soft">{text}</p>}
             </div>
           ))}
         </div>

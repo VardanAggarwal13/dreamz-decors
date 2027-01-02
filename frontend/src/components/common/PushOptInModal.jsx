@@ -4,6 +4,7 @@ import { FiX, FiBell } from 'react-icons/fi';
 import { toast } from 'sonner';
 import { useAuthStore } from '@/store/authStore';
 import { isPushSupported, isSubscribed, enablePush, pushPermission } from '@/lib/push';
+import useDialog from '@/hooks/useDialog';
 
 // Per-user dismissal flag (localStorage) — the opt-in prompt is shown to a
 // logged-in user ONCE, the first time. After that we never nag again; they can
@@ -78,20 +79,14 @@ export default function PushOptInModal() {
     }
   };
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e) => e.key === 'Escape' && dismiss();
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open]);
+  const dialogRef = useDialog(open, dismiss);
 
   if (!open) return null;
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-ink/50 backdrop-blur-sm" onClick={dismiss} />
-      <div className="relative w-full max-w-sm rounded-2xl border border-hairline/60 bg-bone-soft p-7 text-center shadow-card">
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="Stay in the loop" tabIndex={-1} className="relative w-full max-w-sm rounded-2xl border border-hairline/60 bg-bone-soft p-7 text-center shadow-card">
         <button
           onClick={dismiss}
           aria-label="Close"

@@ -73,7 +73,7 @@ export default function Register() {
         <div>
           <p className="eyebrow-gold">Create Account</p>
           <span className="gold-rule" />
-          <h2 className="mt-4 font-display text-3xl text-ink">Join Dreamz Decor.</h2>
+          <h2 className="mt-2 font-display text-2xl text-ink sm:mt-4 sm:text-3xl">Join Dreamz Decor.</h2>
           <p className="mt-2 text-sm leading-6 text-ink-soft">
             Thousands of homeowners are already styling with us.
           </p>
@@ -98,7 +98,7 @@ export default function Register() {
         )}
 
         {/* Form */}
-        <form onSubmit={onSubmit} className="mt-7 space-y-5">
+        <form onSubmit={onSubmit} className="mt-4 space-y-3.5 sm:mt-7 sm:space-y-5">
           <div>
             <FieldLabel>Full name</FieldLabel>
             <Input
@@ -143,7 +143,7 @@ export default function Register() {
         </form>
 
         {/* Divider */}
-        <div className="my-6 flex items-center gap-4">
+        <div className="my-4 flex items-center gap-4 sm:my-6">
           <span className="h-px flex-1 bg-hairline" />
           <span className="text-xs text-ink-muted">or</span>
           <span className="h-px flex-1 bg-hairline" />
@@ -152,7 +152,7 @@ export default function Register() {
         <GoogleButton label="Sign up with Google" redirectTo={from} />
 
         {/* Switch */}
-        <p className="mt-7 text-center text-sm text-ink-soft">
+        <p className="mt-4 text-center text-sm text-ink-soft sm:mt-7">
           Already a member?{' '}
           <Link to={loginUrl} className="font-medium text-accent hover:text-accent-deep">
             Sign in

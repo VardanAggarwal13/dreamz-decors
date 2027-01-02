@@ -49,19 +49,19 @@ export function homeScreen(hero, products) {
   const frame = 'relative aspect-[4/5] w-full overflow-hidden border border-hairline/70 bg-bone-soft';
   // <picture> so that only the image for this screen is downloaded.
   const picture = `<picture><source media="${DESKTOP_QUERY}" srcset="${esc(desktop.srcSet || desktop.src)}" sizes="${desktop.sizes}" /><img src="${esc(mobile.src)}" srcset="${esc(mobile.srcSet || '')}" sizes="${mobile.sizes}" alt="Framed canvas artwork displayed in a living room" fetchpriority="high" class="h-full w-full object-cover object-[center_38%] lg:object-[center_12%]" /></picture>`;
-  const button = 'flex min-h-12 flex-1 items-center justify-center rounded-full px-3 text-center text-[0.75rem] font-semibold uppercase tracking-[0.08em] sm:flex-none sm:px-8 sm:text-sm';
+  const button = 'flex min-h-12 items-center justify-center rounded-full px-2 py-2 text-center text-[0.75rem] font-semibold uppercase leading-tight tracking-[0.04em] sm:flex-none sm:px-8 sm:text-sm';
   return `<section class="border-b border-hairline/60 bg-bone"><div class="container-page py-section-sm"><div class="grid grid-cols-1 items-center gap-7 sm:gap-9 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12"><div class="flex flex-col"><div class="flex items-center gap-3"><span class="eyebrow-gold">${esc(hero.eyebrow)}</span><span class="gold-rule"></span></div><h1 class="mt-3.5 font-display text-3xl font-bold leading-[1.02] text-ink sm:text-5xl sm:leading-[0.96] lg:text-[4.25rem]">${esc(hero.titleLead)} <span class="text-gold-shimmer">${esc(hero.titleHighlight)}</span>${(hero.titleRest || [])
     .map((line) => `<br class="hidden sm:inline" /> <span class="text-ink/60">${esc(line)}</span>`)
-    .join('')}</h1><p class="mt-3 max-w-lg text-xs leading-relaxed text-ink-soft sm:mt-4 sm:text-sm sm:leading-7">${esc(hero.description)}</p><div class="mt-4 lg:hidden"><div class="${frame} max-h-[26.25rem] rounded-2xl">${picture}</div></div><div class="mt-5 flex gap-2.5 sm:mt-6 sm:gap-3"><a href="/shop" class="${button} bg-gold-deep text-bone">${esc(hero.primaryCta?.label)}</a><a href="/shop?sort=bestselling" class="${button} border border-hairline text-ink">${esc(hero.secondaryCta?.label)}</a></div></div><div class="hidden lg:block"><div class="${frame} max-h-[35rem] rounded-3xl">${picture}</div></div></div></div></section><div class="container-page py-10">${grid(products)}</div>`;
+    .join('')}</h1><p class="mt-3 max-w-lg text-xs leading-relaxed text-ink-soft sm:mt-4 sm:text-sm sm:leading-7">${esc(hero.description)}</p><div class="mt-4 lg:hidden"><div class="${frame} max-h-[26.25rem] rounded-2xl">${picture}</div></div><div class="mt-5 grid auto-cols-fr grid-flow-col gap-2 sm:mt-6 sm:flex sm:gap-3"><a href="/shop" class="${button} bg-gold-deep text-bone">${esc(hero.primaryCta?.label)}</a><a href="/shop?sort=bestselling" class="${button} border border-hairline text-ink">${esc(hero.secondaryCta?.label)}</a></div></div><div class="hidden lg:block"><div class="${frame} max-h-[35rem] rounded-3xl">${picture}</div></div></div></div></section><div class="container-page py-10">${grid(products)}</div>`;
 }
 
+// `categories: null` leaves out the category chips.
 export const listScreen = ({ heading, blurb, categories, products, intro = [] }) =>
-  `<div class="border-b border-hairline/60 py-7 text-center sm:py-9"><div class="container-page"><p class="eyebrow-gold">Handcrafted in India</p><h1 class="mt-2 font-display text-2xl leading-tight text-ink sm:text-3xl lg:text-4xl">${esc(heading)}</h1><p class="mx-auto mt-2.5 max-w-md text-xs leading-relaxed text-ink-soft sm:text-sm">${esc(blurb)}</p></div></div><div class="border-b border-hairline/60 py-2.5"><div class="container-page scrollbar-hide flex gap-2 overflow-x-auto">${[
-    { slug: 'shop', title: 'All' },
-    ...categories,
-  ]
-    .map((c) => `<a href="/${esc(c.slug)}" class="shrink-0 whitespace-nowrap rounded-full border border-hairline px-3.5 py-1 text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-ink-soft">${esc(c.title)}</a>`)
-    .join('')}</div></div><div class="container-page py-section-sm"><h2 class="sr-only">Artworks</h2>${grid(products, 4)}<div class="mx-auto mt-10 max-w-2xl space-y-3 text-center text-sm leading-7 text-ink-soft">${intro
+  `<div class="border-b border-hairline/60 py-7 text-center sm:py-9"><div class="container-page"><p class="eyebrow-gold">Handcrafted in India</p><h1 class="mt-2 font-display text-2xl leading-tight text-ink sm:text-3xl lg:text-4xl">${esc(heading)}</h1><p class="mx-auto mt-2.5 max-w-md text-xs leading-relaxed text-ink-soft sm:text-sm">${esc(blurb)}</p></div></div>${categories
+    ? `<div class="border-b border-hairline/60 py-2.5"><div class="container-page scrollbar-hide flex gap-2 overflow-x-auto">${[{ slug: 'shop', title: 'All' }, ...categories]
+        .map((c) => `<a href="/${esc(c.slug)}" class="shrink-0 whitespace-nowrap rounded-full border border-hairline px-3.5 py-1 text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-ink-soft">${esc(c.title)}</a>`)
+        .join('')}</div></div>`
+    : ''}<div class="container-page py-section-sm"><h2 class="sr-only">Artworks</h2>${grid(products, 4)}<div class="mx-auto mt-10 max-w-2xl space-y-3 text-center text-sm leading-7 text-ink-soft">${intro
     .map((text) => `<p>${esc(text)}</p>`)
     .join('')}<a href="/size-guide" class="inline-block py-1 font-semibold text-gold-deep underline">See the size guide</a></div></div>`;
 
@@ -78,5 +78,5 @@ export function productScreen(product) {
   return `<div class="container-page py-section-sm">${crumbs}<div class="mt-6 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12"><div class="lg:col-span-6">${gallery}</div><div class="space-y-5 lg:col-span-6 lg:pl-2"><div><span class="text-[0.75rem] font-bold uppercase tracking-[0.24em] text-gold-deep">${esc(category?.title || '')}</span><h1 class="mt-1 font-display text-2xl font-bold leading-tight text-ink sm:text-3xl lg:text-4xl">${esc(product.title)}</h1></div><div class="rounded-2xl border border-hairline/80 bg-bone-soft p-4 sm:p-5"><span class="font-display text-3xl font-bold text-ink sm:text-4xl">${inr(product.price)}</span><p class="mt-1.5 text-xs text-ink-muted">Inclusive of all taxes · Free Express Delivery across India</p></div><p class="text-sm leading-relaxed text-ink-soft">${esc(product.description || '')}</p></div></div></div>`;
 }
 
-export const textScreen = ({ heading, intro, body = '' }) =>
-  `<div class="container-page max-w-3xl py-section-sm"><h1 class="font-display text-3xl text-ink sm:text-4xl">${esc(heading)}</h1><p class="mt-3 text-sm leading-7 text-ink-soft">${esc(intro)}</p><div class="space-y-3 text-sm leading-7 text-ink-soft">${body}</div></div>`;
+export const textScreen = ({ heading, intro, body = '', width = 'max-w-3xl' }) =>
+  `<div class="container-page ${width} py-section-sm"><h1 class="font-display text-3xl text-ink sm:text-4xl">${esc(heading)}</h1><p class="mt-3 text-sm leading-7 text-ink-soft">${esc(intro)}</p><div class="space-y-3 text-sm leading-7 text-ink-soft">${body}</div></div>`;
